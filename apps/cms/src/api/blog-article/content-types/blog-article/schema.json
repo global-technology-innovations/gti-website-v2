@@ -4,7 +4,7 @@
   "info": {
     "singularName": "blog-article",
     "pluralName": "blog-articles",
-    "displayName": "BlogArticle",
+    "displayName": "Статті блогу",
     "description": ""
   },
   "options": {

@@ -1,0 +1,17 @@
+.git
+.idea
+backups
+content
+docs
+**/node_modules
+**/.next
+**/.turbo
+**/.tmp
+**/.cache
+**/.env*
+apps/cms/.strapi
+apps/cms/build
+apps/cms/dist
+apps/cms/public/uploads/*
+apps/web
+!apps/web/package.json

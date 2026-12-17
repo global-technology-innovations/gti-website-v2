@@ -4,7 +4,7 @@
   "info": {
     "singularName": "application",
     "pluralName": "applications",
-    "displayName": "Заявка на вакансію",
+    "displayName": "Заявки на вакансії",
     "description": "Надходить із форми. CV не зберігається, воно йде вкладенням на пошту."
   },
   "options": {

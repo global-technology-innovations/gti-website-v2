@@ -23,6 +23,9 @@ module.exports = ({ env }) => {
               },
               endpoint: env('SPACES_ENDPOINT'),
               region: env('SPACES_REGION', 'fra1'),
+              // Нові контрольні суми AWS не всі S3-сумісні сховища приймають: файли понад 5 МБ не завантажувалися.
+              requestChecksumCalculation: 'WHEN_REQUIRED',
+              responseChecksumValidation: 'WHEN_REQUIRED',
               params: { ACL: 'public-read', Bucket: bucket },
             },
           },

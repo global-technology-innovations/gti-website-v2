@@ -4,7 +4,7 @@
   "info": {
     "singularName": "job",
     "pluralName": "jobs",
-    "displayName": "Job",
+    "displayName": "Вакансії",
     "description": "Словацький закон вимагає вказувати основну зарплату в оголошенні."
   },
   "options": {
