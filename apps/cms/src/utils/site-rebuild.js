@@ -17,7 +17,8 @@ const createRebuilder = ({ apiUrl, appId, token, delayMs, store, notify, fetch =
     const response = await fetch(`${apiUrl}/v2/apps/${appId}/deployments`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: '{}',
+      // Код сайту не змінився, тому без force_build платформа взяла б попередню збірку зі старим контентом.
+      body: JSON.stringify({ force_build: true }),
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

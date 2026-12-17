@@ -3,14 +3,12 @@ import { generateCanonicalUrl, generateHreflangUrls } from "@/components/seo/Pag
 import { siteConfig } from "@/config/site";
 import { HtmlDocument } from "@/components/layout/HtmlDocument";
 import { routing } from "@/i18n/routing";
+import { hasAnalytics } from "@/lib/analytics";
 import { getFilledSections } from "@/lib/content";
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-
-// Без аналітики сайт ставить лише необхідні cookie, тому й питати згоду немає про що.
-const hasAnalytics = Boolean(process.env.NEXT_PUBLIC_GA_ID);
 
 export const dynamicParams = false;
 

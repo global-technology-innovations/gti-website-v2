@@ -113,12 +113,15 @@ body {
 	}
 }
 
-.animate-slide-left,
-.animate-slide-up,
-.animate-slide-bottom,
-.animate-slide-right {
-	opacity: 0;
-	will-change: opacity, transform;
+/* Без скриптів анімація не запуститься, тому текст не ховаємо. */
+@media (scripting: enabled) {
+	.animate-slide-left,
+	.animate-slide-up,
+	.animate-slide-bottom,
+	.animate-slide-right {
+		opacity: 0;
+		will-change: opacity, transform;
+	}
 }
 
 .animate-slide-left.animate-in-view {

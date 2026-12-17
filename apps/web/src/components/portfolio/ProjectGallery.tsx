@@ -47,7 +47,8 @@ export function ProjectGallery({ images, title, navigationPrevEl, navigationNext
 					alt: item.alt || title,
 					width: item.width ?? undefined,
 					height: item.height ?? undefined,
-					srcSet: item.sources.map(({ src, width }) => ({
+					// На весь екран потрібен і оригінал: зменшені копії не ширші за 1000 px.
+					srcSet: [...item.sources, ...(item.width ? [{ src: item.src, width: item.width }] : [])].map(({ src, width }) => ({
 						src,
 						width,
 						height: Math.round((width * (item.height ?? 1)) / (item.width ?? 1)),

@@ -9,7 +9,8 @@ import {
 	generatePageMetadata,
 } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { BarChart3, Megaphone, Settings, Shield } from "lucide-react";
+import { hasAnalytics } from "@/lib/analytics";
+import { BarChart3, Shield } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -48,24 +49,16 @@ function CookiePolicyContent() {
 			required: true,
 			badge: t("categories.necessary.badge"),
 		},
-		{
-			icon: Settings,
-			title: t("categories.functional.title"),
-			description: t("categories.functional.description"),
-			required: false,
-		},
-		{
-			icon: BarChart3,
-			title: t("categories.analytics.title"),
-			description: t("categories.analytics.description"),
-			required: false,
-		},
-		{
-			icon: Megaphone,
-			title: t("categories.marketing.title"),
-			description: t("categories.marketing.description"),
-			required: false,
-		},
+		...(hasAnalytics
+			? [
+					{
+						icon: BarChart3,
+						title: t("categories.analytics.title"),
+						description: t("categories.analytics.description"),
+						required: false,
+					},
+				]
+			: []),
 	];
 
 	return (
@@ -112,15 +105,17 @@ function CookiePolicyContent() {
 							</div>
 						</section>
 
-						<Card variant="outline" className="border-secondary/20 bg-secondary/10 p-0 shadow-none">
-							<CardContent className="p-8 md:p-10">
-								<h2 className={headingClassName}>{t("management.title")}</h2>
-								<p className={`mt-5 ${textClassName}`}>{t("management.description")}</p>
-								<div className="mt-6 flex justify-center">
-									<ChangeConsentButton />
-								</div>
-							</CardContent>
-						</Card>
+						{hasAnalytics ? (
+							<Card variant="outline" className="border-secondary/20 bg-secondary/10 p-0 shadow-none">
+								<CardContent className="p-8 md:p-10">
+									<h2 className={headingClassName}>{t("management.title")}</h2>
+									<p className={`mt-5 ${textClassName}`}>{t("management.description")}</p>
+									<div className="mt-6 flex justify-center">
+										<ChangeConsentButton />
+									</div>
+								</CardContent>
+							</Card>
+						) : null}
 
 						<Card variant="outline" className={baseCardClassName}>
 							<CardContent className={baseContentClassName}>

@@ -520,7 +520,7 @@
 			},
 			"4": {
 				"title": "4. Cookies and analytics",
-				"text": "We use essential cookies for site operation and analytical/marketing cookies with your consent. You can manage consent through the cookie banner or browser settings. See 'Cookie settings' section or separate Cookie Policy (if available) for details."
+				"text": "The website uses only the technologies it needs to work. Analytics cookies are switched on only after your consent, which you can change at any time. See the Cookie Policy for details."
 			},
 			"5": {
 				"title": "5. Who we share data with",
@@ -782,5 +782,10 @@
 		"description": "It may have been moved, or there is a mistake in the address. Go to the home page or write to us.",
 		"home": "Home page",
 		"contact": "Contact"
+	},
+	"ErrorPage": {
+		"title": "Something went wrong",
+		"description": "Reload the page. If that does not help, call us.",
+		"reload": "Reload the page"
 	}
 }

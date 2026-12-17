@@ -49,7 +49,8 @@ export default function PhoneInputField({
 
 	return (
 		<PhoneInput
-			value={value}
+			// Порожній рядок бібліотека вважає новим значенням і стирає вже набраний код країни.
+			value={value || undefined}
 			onChange={onChange}
 			defaultCountry={countryByLocale[locale] ?? "SK"}
 			placeholder={placeholder}

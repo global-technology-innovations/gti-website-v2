@@ -5,42 +5,75 @@
 - **gti-cms** — Strapi 5, база Postgres, файли у Spaces;
 - **gti-site** — готові сторінки. Збирається сам після публікації в CMS.
 
-Орієнтовно $30 на місяць без податків: CMS $10, база $15, Spaces $5, сайт безкоштовно.
+Орієнтовно $30 на місяць без податків: CMS $10, база $15, Spaces $5, сайт безкоштовно
+(понад 1 ГіБ трафіку на місяць — $0.02 за ГіБ).
 
 ## 1. Підготовка
 
 1. Акаунт DigitalOcean на пошту й картку клієнта. Вас додати в команду.
 2. GitHub: користувач, який підключає DigitalOcean, повинен мати роль Maintainer або Owner.
-3. Код має бути в гілці `main`.
-4. Акаунт Resend на пошту клієнта.
+3. Vercel → Settings → Git: **від'єднати репозиторій**, щоб новий код не потрапив на старий хостинг.
+   Сам сайт там далі працює.
+4. Злити код у гілку `main`.
+5. Акаунт Resend на пошту клієнта.
+6. Namecheap → Advanced DNS: зробити знімок усіх записів. Він знадобиться, якщо треба буде повернутися.
 
 ## 2. База, файли, пошта
 
-1. **Databases → Create**: PostgreSQL, регіон Frankfurt, найменший розмір, назва `gti-db`.
+1. **Databases → Create**: PostgreSQL, **Standard Edition, 1 GiB RAM, один вузол, $15**, регіон Frankfurt, назва `gti-db`.
+   Не Advanced Edition: вона від $130 і не дає потрібного сертифіката.
 2. **Spaces → Create**: Frankfurt, назва `gti-media`, CDN увімкнути, список файлів закрити (Restrict File Listing).
-   Якщо назва зайнята, візьміть іншу і змініть `SPACES_BUCKET` та `SPACES_CDN_URL` у `.do/cms.app.yaml`.
+   Якщо назва зайнята, візьміть іншу і змініть `SPACES_BUCKET` та `SPACES_CDN_URL`.
 3. **Spaces → Access Keys**: ключ лише для цього сховища, права Read/Write/Delete.
-4. **Resend → Domains**: додати `global-technology-innovations.com`. Записи, які покаже Resend, внести в Namecheap
-   (Domain List → Manage → Advanced DNS). Наявні записи MX і SPF для `privateemail.com` не видаляти.
+4. **Resend → Domains**: додати `global-technology-innovations.com` і внести показані записи в Namecheap.
+
+   > **Увага, тут можна зупинити пошту `info@`.** Для запису MX від Resend Namecheap просить перемкнути
+   > Mail Settings на **Custom MX**. Якщо зараз там стоїть **Private Email**, записи скриньки після цього зникнуть.
+   > Одразу додайте їх вручну:
+   >
+   > | Тип | Host | Значення | Priority |
+   > |---|---|---|---|
+   > | MX | `@` | `mx1.privateemail.com` | 10 |
+   > | MX | `@` | `mx2.privateemail.com` | 10 |
+   > | TXT | `@` | `v=spf1 include:spf.privateemail.com ~all` | |
+   >
+   > а також запис DKIM скриньки, якщо він був на знімку. MX від Resend має Host `send`.
+   > Потім надішліть лист на `info@` зі сторонньої пошти й переконайтеся, що він дійшов.
+
    Дочекатися статусу Verified і створити API-ключ із правом Sending access.
 
 ## 3. CMS
 
-1. Згенерувати секрети. Для `APP_KEYS` потрібні два значення через кому, для решти по одному:
+1. Встановити `doctl` і ввійти (токен тимчасовий, з повними правами, потім видалити):
+   ```bash
+   brew install doctl
+   ```
+   ```bash
+   doctl auth init
+   ```
+2. У панелі DigitalOcean почати Create App → GitHub, дати доступ лише до цього репозиторію і закрити створення.
+3. Згенерувати секрети. Для `APP_KEYS` потрібні два значення через кому, для решти по одному:
    ```bash
    openssl rand -hex 32
    ```
-2. **Apps → Create App → Upload App Spec**, файл `.do/cms.app.yaml`. Заповнити всі поля SECRET.
-   `DO_API_TOKEN` і `DO_SITE_APP_ID` поки порожні, заповнимо в кроці 5.
-3. Поки домен не підключено, тимчасово вказати в `PUBLIC_URL` адресу `https://….ondigitalocean.app` і зробити Deploy:
-   адреса вшивається в адмінку під час збірки.
-4. **Одразу** відкрити `/admin` і створити адміністратора. Доти це може зробити будь-хто.
+4. Скопіювати `.do/cms.app.yaml` **за межі репозиторію**, вписати в копії секрети як `value: "…"`.
+   Блок `domains` поки прибрати. `SITE_URL` лишити, `DO_API_TOKEN` і `DO_SITE_APP_ID` поки без значень.
+5. Створити застосунок:
+   ```bash
+   doctl apps create --spec ~/cms.app.yaml
+   ```
+6. **Одразу** після запуску відкрити `https://….ondigitalocean.app/admin` і створити адміністратора.
+   Доти це може зробити будь-хто.
+7. У Settings → Environment Variables записати в `PUBLIC_URL` тимчасову адресу CMS.
+
+Далі змінюйте значення лише в панелі. Файл із репозиторію на робочий застосунок не накладайте: секрети в ньому порожні.
 
 ## 4. Контент
 
 Виконується один раз із комп'ютера, де є папки `content` і `backups/videos-web`.
 
-1. База → Settings → Trusted Sources: тимчасово додати свою IP-адресу.
+1. База → **Network Access** → Add Trusted Sources: **спершу застосунок `gti-cms`**, потім своя IP-адреса.
+   Якщо додати лише свою адресу, CMS втратить доступ до бази.
 2. Задати в терміналі через `export` змінні бази з публічним хостом: `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`,
    `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `DATABASE_CA` (вміст файлу CA certificate з панелі бази), а також
    `SPACES_KEY`, `SPACES_SECRET`, `SPACES_ENDPOINT`, `SPACES_REGION`, `SPACES_BUCKET`, `SPACES_CDN_URL`. Потім:
@@ -48,23 +81,31 @@
    pnpm --filter cms-gti import-content
    ```
    Якщо імпорт перервався, запустіть його ще раз: він продовжить із того самого місця.
-3. Прибрати свою IP-адресу, лишити доступ тільки для застосунку `gti-cms`.
+3. Прибрати свою IP-адресу. Застосунок `gti-cms` у списку лишити.
 
 Послуги з'являться опублікованими, об'єкти портфоліо — чернетками: у них бракує фактів від клієнта.
 
 ## 5. Сайт
 
-1. **Create App → Upload App Spec**, файл `.do/site.app.yaml`. `CMS_API_TOKEN` — те саме значення, що `SITE_API_TOKEN` у CMS.
-   `NEXT_PUBLIC_CMS_URL` поки вказує на тимчасову адресу CMS.
+1. Скопіювати `.do/site.app.yaml` за межі репозиторію. `CMS_API_TOKEN` — те саме значення, що `SITE_API_TOKEN` у CMS,
+   `NEXT_PUBLIC_CMS_URL` — тимчасова адреса CMS. Блок `domains` і перше правило в `ingress` поки прибрати. Створити:
+   ```bash
+   doctl apps create --spec ~/site.app.yaml
+   ```
 2. Додати тимчасову адресу сайту в `SITE_URL` у CMS через кому, інакше форми не працюватимуть.
-3. **API → Tokens**: токен лише з правами `app:read` і `app:update`, строк дії **No expiry**. Прострочений токен означає,
-   що сайт перестане оновлюватися; тоді CMS надішле лист на `FORMS_TO_EMAIL`. Записати в CMS як `DO_API_TOKEN`,
-   а ID застосунку сайту (з адреси сторінки в панелі) як `DO_SITE_APP_ID`.
-4. Опублікувати щось у CMS і переконатися, що за хвилину в `gti-site` почалася нова збірка.
+3. **API → Tokens**: Custom Scopes, право `app:update` (панель сама додасть потрібні права на читання), строк дії **No expiry**.
+   Прострочений токен означає, що сайт перестане оновлюватися; тоді CMS надішле лист на `FORMS_TO_EMAIL`.
+   Записати токен у CMS як `DO_API_TOKEN`, а ID застосунку сайту як `DO_SITE_APP_ID`. ID показує:
+   ```bash
+   doctl apps list
+   ```
+4. Змінити текст будь-якої послуги, натиснути Publish і дочекатися, поки **новий текст з'явиться на сайті**.
+   Самого запуску збірки недостатньо.
+5. Видалити копії файлів із секретами й тимчасовий токен `doctl`.
 
 ## 6. Перевірка до зміни домену
 
-- [ ] Сторінки відкриваються всіма мовами, зокрема адреси без риски в кінці (`/about`).
+- [ ] Сторінки відкриваються всіма мовами, зокрема адреси без риски в кінці (`/about`), меню працює.
 - [ ] Лист із форми дійшов на `info@` і не потрапив у спам.
 - [ ] CV у PDF прийшло вкладенням.
 - [ ] Фото, завантажене в CMS, лишається після повторного деплою CMS.
@@ -76,32 +117,38 @@
 
 ## 7. Домен
 
-У Namecheap → Advanced DNS замінити записи Vercel на ті, які покаже App Platform у Settings → Domains:
-`www` і `cms` через CNAME, корінь через A-записи. DNSSEC має бути вимкнений. MX і TXT не чіпати.
+1. За день до зміни зменшити TTL записів `@` і `www` до 5 хвилин.
+2. У кожному застосунку **Networking → Domains**: для CMS `cms.…`, для сайту `www.…` (основний) і адреса без `www`.
+   Адреса без `www` має перенаправляти на `www`: це перше правило `ingress` у `.do/site.app.yaml`.
+3. У Namecheap замінити записи Vercel для `@` і `www` на ті, які покаже App Platform, і додати `cms`.
+   `www` і `cms` — CNAME, корінь — A-записи. DNSSEC має бути вимкнений. Записи MX і TXT не чіпати.
+   Якщо є записи CAA, вони мають дозволяти `letsencrypt.org` і `pki.goog` (17.12.2026 їх не було).
+4. Кілька хвилин, доки видаються сертифікати, сайт може не відкриватися. Робіть це ввечері.
+5. Повернути в `PUBLIC_URL`, `SITE_URL` і `NEXT_PUBLIC_CMS_URL` постійні адреси і перезібрати обидва застосунки.
 
-Потім повернути в `PUBLIC_URL`, `SITE_URL` і `NEXT_PUBLIC_CMS_URL` постійні адреси і перезібрати обидва застосунки.
-
-Якщо щось пішло не так, поверніть старі записи: сайт на Vercel лишається запасним щонайменше 2 тижні.
+Якщо щось пішло не так, поверніть записи зі знімка: сайт на Vercel лишається запасним щонайменше 2 тижні.
 
 ## 8. Після запуску
 
-- **Uptime**: перевірки головної сторінки та `https://cms…/_health`, сповіщення на пошту.
+- **Uptime**: перевірки головної сторінки та `https://cms…/admin/init`, сповіщення на пошту.
+  Адреса `/_health` не помічає, що впала база.
 - **GitHub → Settings → Code security**: увімкнути Dependabot alerts.
 - Раз на місяць: тестова заявка з форми й оновлення Strapi, якщо є критична вразливість.
 - Пошта й картка акаунта DigitalOcean мають бути чинні: за несплату ресурси видаляють.
 
 ## Локальний запуск
 
-```bash
-pnpm install
-```
-
-```bash
-pnpm --filter cms-gti dev
-```
-
-Сайт: скопіювати `apps/web/.env.example` у `apps/web/.env.local`, вписати `CMS_API_TOKEN` (те саме значення, що `SITE_API_TOKEN` у CMS), потім:
-
-```bash
-pnpm --filter gti-web dev
-```
+1. ```bash
+   pnpm install
+   ```
+2. Скопіювати `apps/cms/.env.example` у `apps/cms/.env`. Заповнити п'ять секретів Strapi і `SITE_API_TOKEN` випадковими значеннями.
+3. ```bash
+   pnpm --filter cms-gti import-content
+   ```
+4. ```bash
+   pnpm --filter cms-gti dev
+   ```
+5. Скопіювати `apps/web/.env.example` у `apps/web/.env.local`, вписати `CMS_API_TOKEN` (те саме, що `SITE_API_TOKEN`), потім:
+   ```bash
+   pnpm --filter gti-web dev
+   ```

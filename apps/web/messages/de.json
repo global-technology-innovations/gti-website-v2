@@ -520,7 +520,7 @@
 			},
 			"4": {
 				"title": "4. Cookies und Analytik",
-				"text": "Wir verwenden wesentliche Cookies für den Website-Betrieb und analytische/Marketing-Cookies mit Ihrer Einwilligung. Sie können die Einwilligung über das Cookie-Banner oder Browser-Einstellungen verwalten. Details finden Sie im Abschnitt 'Cookie-Einstellungen' oder in separaten Cookie-Richtlinien (falls vorhanden)."
+				"text": "Die Website verwendet nur Technologien, die für den Betrieb notwendig sind. Analyse-Cookies werden erst nach Ihrer Einwilligung aktiviert, die Sie jederzeit ändern können. Näheres in der Cookie-Richtlinie."
 			},
 			"5": {
 				"title": "5. Mit wem wir Daten teilen",
@@ -782,5 +782,10 @@
 		"description": "Vielleicht wurde sie verschoben oder die Adresse enthält einen Fehler. Gehen Sie zur Startseite oder schreiben Sie uns.",
 		"home": "Zur Startseite",
 		"contact": "Kontakt"
+	},
+	"ErrorPage": {
+		"title": "Ein Fehler ist aufgetreten",
+		"description": "Laden Sie die Seite neu. Wenn das nicht hilft, rufen Sie uns an.",
+		"reload": "Seite neu laden"
 	}
 }

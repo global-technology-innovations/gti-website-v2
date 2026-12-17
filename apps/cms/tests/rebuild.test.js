@@ -37,6 +37,7 @@ test('ten publishes in a row cause one rebuild', async () => {
   assert.equal(state.calls[0].url, 'https://api.example.test/v2/apps/app-1/deployments');
   assert.equal(state.calls[0].request.method, 'POST');
   assert.equal(state.calls[0].request.headers.Authorization, 'Bearer secret');
+  assert.deepEqual(JSON.parse(state.calls[0].request.body), { force_build: true });
   assert.equal(state.saved, null);
 });
 

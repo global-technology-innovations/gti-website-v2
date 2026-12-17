@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import test from "node:test";
-import { collectContent, createClient, LOCALES } from "../scripts/fetch-content.mjs";
+import { assertNotEmpty, collectContent, createClient, LOCALES } from "../scripts/fetch-content.mjs";
 
 const image = {
 	documentId: "img",
@@ -107,4 +107,28 @@ test("a short outage is survived", async () => {
 		return calls === 1 ? { status: 502 } : ukServices([service(1)])(url);
 	}, collectContent);
 	assert.equal(content.locales.uk.services.length, 1);
+});
+
+test("an empty CMS never replaces a working site", async () => {
+	assert.throws(() => assertNotEmpty({ locales: { uk: { services: [] }, sk: { services: [] } } }), /немає жодної/);
+	assertNotEmpty({ locales: { uk: { services: [{}] }, sk: { services: [] } } });
+});
+
+test("a record with an address that cannot be a folder is skipped", async () => {
+	const slugs = [".", "..", "index.html", "_", "a/b", "x".repeat(250), "ok-1"];
+	const content = await withCms(ukServices(slugs.map((slug, index) => service(index, { slug }))), collectContent);
+	assert.deepEqual(
+		content.locales.uk.services.map(({ slug }) => slug),
+		["ok-1"]
+	);
+});
+
+test("links to /uk/ lead to the root, other links stay as they are", async () => {
+	const link = (url) => ({ type: "paragraph", children: [{ type: "link", url, children: [{ type: "text", text: "x" }] }] });
+	const urls = ["/uk/about/", "/uk", "https://www.example.test/uk/blog/", "/ukraine/", "/sk/about/", "https://example.test/a"];
+	const content = await withCms(ukServices([service(1, { description: urls.map(link) })]), collectContent);
+	assert.deepEqual(
+		content.locales.uk.services[0].description.map((block) => block.children[0].url),
+		["/about/", "/", "https://www.example.test/blog/", "/ukraine/", "/sk/about/", "https://example.test/a"]
+	);
 });

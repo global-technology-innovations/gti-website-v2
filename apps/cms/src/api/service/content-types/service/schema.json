@@ -33,7 +33,8 @@
       },
       "type": "uid",
       "targetField": "title",
-      "required": true
+      "required": true,
+      "regex": "^[A-Za-z0-9][A-Za-z0-9_-]{0,149}$"
     },
     "shortDescription": {
       "pluginOptions": {

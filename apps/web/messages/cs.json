@@ -520,7 +520,7 @@
 			},
 			"4": {
 				"title": "4. Soubory cookies a analytika",
-				"text": "Používáme povinné cookies pro fungování stránky a analytické/marketingové cookies s vaším souhlasem. Souhlas můžete spravovat prostřednictvím banneru cookies nebo nastavení prohlížeče. Podrobnosti viz sekce 'Nastavení cookies' nebo samostatné Zásady cookies (pokud existují)."
+				"text": "Stránka používá pouze technologie nezbytné pro její fungování. Analytické cookies se zapnou až po Vašem souhlasu, který můžete kdykoli změnit. Více v Zásadách používání cookies."
 			},
 			"5": {
 				"title": "5. S kým sdílíme údaje",
@@ -782,5 +782,10 @@
 		"description": "Možná byla přesunuta nebo je v adrese chyba. Přejděte na úvodní stránku nebo nám napište.",
 		"home": "Na úvod",
 		"contact": "Kontakt"
+	},
+	"ErrorPage": {
+		"title": "Došlo k chybě",
+		"description": "Obnovte stránku. Pokud to nepomůže, zavolejte nám.",
+		"reload": "Obnovit stránku"
 	}
 }

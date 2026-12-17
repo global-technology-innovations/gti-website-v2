@@ -520,7 +520,7 @@
 			},
 			"4": {
 				"title": "4. Cookies et analytique",
-				"text": "Nous utilisons des cookies essentiels pour le fonctionnement du site et des cookies analytiques/marketing avec votre consentement. Vous pouvez gérer le consentement via la bannière de cookies ou les paramètres du navigateur. Voir la section 'Paramètres de cookies' ou la Politique de cookies séparée (si disponible) pour plus de détails."
+				"text": "Le site n'utilise que les technologies nécessaires à son fonctionnement. Les cookies analytiques ne sont activés qu'après votre consentement, modifiable à tout moment. Plus de détails dans la Politique de cookies."
 			},
 			"5": {
 				"title": "5. Avec qui nous partageons les données",
@@ -782,5 +782,10 @@
 		"description": "Elle a peut-être été déplacée ou l'adresse contient une erreur. Revenez à l'accueil ou écrivez-nous.",
 		"home": "Accueil",
 		"contact": "Contact"
+	},
+	"ErrorPage": {
+		"title": "Une erreur est survenue",
+		"description": "Rechargez la page. Si cela ne suffit pas, appelez-nous.",
+		"reload": "Recharger la page"
 	}
 }

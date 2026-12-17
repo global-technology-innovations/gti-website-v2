@@ -1,6 +1,8 @@
 # Сайт: готові сторінки без сервера. Як створити застосунок — docs/deploy.md
 name: gti-site
 region: fra
+# Інакше платформа переписує e-mail адреси в HTML готових сторінок.
+disable_email_obfuscation: true
 
 static_sites:
   - name: site
@@ -10,7 +12,8 @@ static_sites:
       deploy_on_push: true
     source_dir: /
     environment_slug: node-js
-    build_command: pnpm --filter gti-web build
+    # Без build_command: платформа виконує його вже після видалення devDependencies, і збірка падає.
+    # Сайт збирає скрипт heroku-postbuild у кореневому package.json.
     output_dir: apps/web/out
     index_document: index.html
     error_document: 404.html

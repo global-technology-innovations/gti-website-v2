@@ -10,7 +10,8 @@
     "build": "node ./scripts/with-node.cjs turbo build",
     "lint": "node ./scripts/with-node.cjs turbo lint",
     "typecheck": "node ./scripts/with-node.cjs turbo typecheck",
-    "test": "node ./scripts/with-node.cjs turbo test"
+    "test": "node ./scripts/with-node.cjs turbo test",
+    "heroku-postbuild": "pnpm --filter gti-web build"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

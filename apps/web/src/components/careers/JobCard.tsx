@@ -14,6 +14,13 @@ export function JobCard({ job }: { job: Job }) {
 		<ApplicationFormModal jobTitle={job.title} title={t("apply", { title: job.title })}>
 			<Card
 				variant="outline"
+				role="button"
+				tabIndex={0}
+				onKeyDown={(event) => {
+					if (event.key !== "Enter" && event.key !== " ") return;
+					event.preventDefault();
+					event.currentTarget.click();
+				}}
 				className="group flex h-full cursor-pointer flex-col justify-between rounded-[28px] bg-white p-6 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 animate-slide-left"
 			>
 				<CardHeader className="block">

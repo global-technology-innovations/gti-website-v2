@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 export const LOCALES = ["uk", "sk", "cs", "en", "de", "fr"];
 
 const PAGE_SIZE = 100;
+// Адреса стає назвою папки, тому приймаємо лише безпечні значення.
+const SLUG = /^[A-Za-z0-9][A-Za-z0-9_-]{0,149}$/;
 const FORMAT_ORDER = ["thumbnail", "small", "medium", "large"];
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -74,20 +76,19 @@ const toMedia = (file, absolute) => {
 	};
 };
 
-const toBlocks = (value, absolute) => {
-	if (!Array.isArray(value)) return [];
+const toBlock = (node, absolute) => {
+	if (node?.type === "image" && node.image?.url) {
+		return { type: "image", media: toMedia(node.image, absolute), caption: node.image.caption || null, children: [] };
+	}
 
-	return value.map((node) =>
-		node?.type === "image" && node.image?.url
-			? {
-					type: "image",
-					media: toMedia(node.image, absolute),
-					caption: node.image.caption || null,
-					children: [],
-				}
-			: node
-	);
+	const block = { ...node };
+	// Українські сторінки живуть у корені, адреси /uk/… на сайті немає.
+	if (typeof block.url === "string") block.url = block.url.replace(/^(https?:\/\/[^/]+)?\/uk(?=\/|$)\/?/, "$1/");
+	if (Array.isArray(block.children)) block.children = block.children.map((child) => toBlock(child, absolute));
+	return block;
 };
+
+const toBlocks = (value, absolute) => (Array.isArray(value) ? value.map((node) => toBlock(node, absolute)) : []);
 
 const toTranslations = (item) =>
 	Object.fromEntries((item.localizations ?? []).filter((entry) => entry.slug).map((entry) => [entry.locale, entry.slug]));
@@ -176,11 +177,10 @@ export async function collectContent(client) {
 		for (const [name, { path, populate, required, map, sort }] of Object.entries(COLLECTIONS)) {
 			const items = await client.all(path, locale, populate);
 			const complete = items.filter((item) => {
-				const missing = required.filter((field) => !item[field]);
-				if (missing.length) {
-					console.warn(`Пропускаю ${path}/${item.documentId} (${locale}): не заповнено ${missing.join(", ")}`);
-				}
-				return missing.length === 0;
+				const problems = required.filter((field) => !item[field]).map((field) => `не заповнено ${field}`);
+				if (item.slug && !SLUG.test(item.slug)) problems.push(`неприпустима адреса «${item.slug.slice(0, 40)}»`);
+				if (problems.length) console.warn(`Пропускаю ${path}/${item.documentId} (${locale}): ${problems.join(", ")}`);
+				return problems.length === 0;
 			});
 
 			content.locales[locale][name] = complete.map((item) => map(item, client.absolute)).sort(sort(locale));
@@ -188,6 +188,13 @@ export async function collectContent(client) {
 	}
 
 	return content;
+}
+
+/** Порожня CMS відповідає без помилок, наприклад після підключення не тієї бази. Такий сайт публікувати не можна. */
+export function assertNotEmpty(content) {
+	if (Object.values(content.locales).every(({ services }) => services.length === 0)) {
+		throw new Error("у CMS немає жодної опублікованої послуги. Для навмисно порожнього сайту задайте ALLOW_EMPTY_CONTENT=true.");
+	}
 }
 
 async function main() {
@@ -201,6 +208,7 @@ async function main() {
 	}
 
 	const content = await collectContent(createClient({ url, token }));
+	if (process.env.ALLOW_EMPTY_CONTENT !== "true") assertNotEmpty(content);
 
 	const file = join(dirname(fileURLToPath(import.meta.url)), "../.content/content.json");
 	await mkdir(dirname(file), { recursive: true });

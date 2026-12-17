@@ -1,6 +1,5 @@
 "use client";
 
-import Logo from "@/../public/logo.png";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -12,6 +11,8 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+// Зменшена копія: великий logo.png потрібен лише пошуковикам.
+import Logo from "./logo.png";
 import { getNavigation } from "./navigation";
 
 const PATHS_WITH_BACKGROUND = [
