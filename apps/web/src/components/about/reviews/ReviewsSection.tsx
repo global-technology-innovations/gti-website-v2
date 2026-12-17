@@ -9,7 +9,7 @@ import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ReviewCard, type Review } from "./ReviewCard";
 
-const reviewKeys = ["muller", "schneider", "becker", "muller", "schneider", "becker"] as const;
+const reviewKeys = ["muller", "schneider", "becker"] as const;
 
 export function ReviewsSection() {
 	const t = useTranslations("AboutPage.ReviewsSection");

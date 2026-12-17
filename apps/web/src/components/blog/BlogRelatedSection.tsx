@@ -1,6 +1,6 @@
 "use client";
 
-import type { BlogArticle } from "@/lib/services/blog";
+import type { BlogArticle } from "@/types/content";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import "swiper/css";

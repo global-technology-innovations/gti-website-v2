@@ -6,7 +6,8 @@ import {
 	OrganizationSchema,
 	ServicesList,
 } from "@/components";
-import { getTranslations } from "next-intl/server";
+import { getContent } from "@/lib/content";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
+	setRequestLocale(locale);
+
 	const t = await getTranslations({ locale, namespace: "OurServicesPage" });
 
 	return (
@@ -35,7 +38,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 				</h1>
 				<p className="text-primary-foreground mt-4 text-center">{t("Hero.description")}</p>
 			</div>
-			<ServicesList />
+			<ServicesList services={getContent(locale).services} />
 			<ContactSection />
 		</>
 	);

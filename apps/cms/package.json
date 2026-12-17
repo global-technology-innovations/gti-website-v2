@@ -11,7 +11,8 @@
     "build": "node ../../scripts/with-node.cjs strapi build",
     "start": "node ../../scripts/with-node.cjs strapi start",
     "strapi": "node ../../scripts/with-node.cjs strapi",
-    "test": "node ../../scripts/with-node.cjs node --test --test-timeout=120000 --test-force-exit \"tests/*.test.js\""
+    "test": "node ../../scripts/with-node.cjs node --test --test-timeout=120000 --test-force-exit \"tests/*.test.js\"",
+    "import-content": "node ../../scripts/with-node.cjs node scripts/import-content.js"
   },
   "dependencies": {
     "@strapi/provider-upload-aws-s3": "5.67.0",

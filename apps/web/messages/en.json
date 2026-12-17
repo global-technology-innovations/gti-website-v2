@@ -35,11 +35,11 @@
 	"Footer": {
 		"privacy": "Privacy Policy",
 		"cookies": "Cookie Policy",
-		"rights": "© 2025 Global Technology Innovations. All rights reserved."
+		"rights": "© {year} Global Technology Innovations. All rights reserved."
 	},
 	"Layout": {
 		"meta": {
-			"description": "Global Technology Innovations provides construction, renovation, fit-out, project execution, and outstaffing services for residential and commercial spaces across Slovakia and Europe."
+			"description": "Full-cycle construction company"
 		}
 	},
 	"HomePage": {
@@ -162,7 +162,11 @@
 			"headingHighlight": "spaces,",
 			"headingEnd": "people trust",
 			"descriptionFull": "Global Technology Innovations is a full-cycle construction company. Since 2009, we have delivered residential, commercial, and industrial projects with consistent quality, safety, and respect for deadlines.",
-			"badges": ["Turnkey solutions", "Quality control at every stage", "Efficiency in every project"]
+			"badges": [
+				"Turnkey solutions",
+				"Quality control at every stage",
+				"Efficiency in every project"
+			]
 		},
 		"OurValues": {
 			"description": "Our core values shape the company culture and determine the quality of our services.",
@@ -241,7 +245,8 @@
 			"title": "Careers - Work with Us",
 			"description": "Looking for a job in construction? Check out current openings at Global Technology Innovations and become part of our team.",
 			"keywords": "careers, jobs, vacancies, construction, employment, work"
-		}
+		},
+		"salary": "Base salary"
 	},
 	"BlogPage": {
 		"title": "Construction articles",
@@ -355,7 +360,7 @@
 		"namePlaceholder": "Your name *",
 		"nameError": "Name is required",
 		"phoneErrorRequired": "Phone number is required",
-		"phoneErrorPattern": "Invalid phone number format",
+		"phoneErrorPattern": "Invalid number. Choose a country or start with the code, for example +421",
 		"emailPlaceholder": "E-mail *",
 		"emailErrorRequired": "Email is required",
 		"emailError": "Invalid email format",
@@ -379,16 +384,16 @@
 		"namePlaceholder": "Your name *",
 		"nameError": "Name is required",
 		"phoneErrorRequired": "Phone number is required",
-		"phoneErrorPattern": "Invalid phone number format",
+		"phoneErrorPattern": "Invalid number. Choose a country or start with the code, for example +421",
 		"emailPlaceholder": "E-mail",
 		"emailError": "Invalid email format",
 		"coverPlaceholder": "Cover Letter *",
 		"coverError": "Cover letter is required",
 		"fileInput": {
-			"dragDropText": "Drag and drop your CV here, or click to browse",
+			"dragDropText": "Drag and drop your CV here, or click to browse (PDF, up to 5 MB)",
 			"fileSelected": "File selected: {fileName}",
-			"fileTooLarge": "File is too large (max 10MB)",
-			"invalidFileType": "Please select a PDF, DOC, or DOCX file"
+			"fileTooLarge": "File is too large (up to 5 MB)",
+			"invalidFileType": "Please select a PDF file"
 		},
 		"privacyConsentStart": "I agree to the processing of my personal data in accordance with the",
 		"privacyConsentEnd": "",
@@ -396,12 +401,12 @@
 		"privacyError": "You must accept privacy policy",
 		"submitButton": "Submit Application",
 		"sendingButton": "Sending...",
-		"errorMessage": "Application failed:",
 		"success": {
 			"title": "Application sent!",
 			"message": "Thank you for your application. We will contact you soon."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"phonePlaceholder": "+___ __ ___ __ __",
+		"cvNotDelivered": "We have received your application, but the CV file did not arrive. Please send it to {email}."
 	},
 	"CookiesPage": {
 		"Hero": {
@@ -488,20 +493,20 @@
 	},
 	"PrivacyPolicy": {
 		"title": "Privacy Policy",
-		"updated": "Updated: August 19, 2025",
-		"intro": "This Privacy Policy describes how Global Technology Innovations s. r. o., ID: 57 066 566, located at Jenisejská 45A, 040 12 Košice-Nad Jazerom (hereinafter 'Company', 'we'), processes personal data of website visitors innovations.sk in accordance with the General Data Protection Regulation (GDPR).",
+		"updated": "Updated: December 17, 2026",
+		"intro": "This Privacy Policy describes how Global Technology Innovations s. r. o., ID: 57 066 566, located at Jenisejská 45A, 040 12 Košice-Nad Jazerom (hereinafter 'Company', 'we'), processes personal data of website visitors www.global-technology-innovations.com in accordance with the General Data Protection Regulation (GDPR).",
 		"sections": {
 			"1": {
 				"title": "1. Who we are and contacts",
-				"text": "Data Controller: Global Technology Innovations s. r. o.\nAddress: Jenisejská 45A, 040 12 Košice-Nad Jazerom\nE-mail: info@global-technology-innovations.com\nPhone: +421 917 896 18"
+				"text": "Data Controller: Global Technology Innovations s. r. o.\nAddress: Jenisejská 45A, 040 12 Košice-Nad Jazerom\nE-mail: info@global-technology-innovations.com\nPhone: +421 917 089 618"
 			},
 			"2": {
 				"title": "2. What data we collect",
 				"list": [
 					"Form data (contact/estimate request/call order): name, e-mail, phone, message content and related metadata.",
-					"Candidate data (Career form): resume/portfolio, experience, contact details.",
+					"Candidate data (Career form): name, phone, e-mail, cover letter and CV. The website does not store the CV file, it goes straight to our mailbox.",
 					"Technical data: IP address, browser type/version, language settings, pages, access time, cookies.",
-					"Analytics: anonymized visit statistics (e.g., Google Analytics, Plausible, etc.)."
+					"Analytics: visit statistics, only if you have agreed to analytics cookies."
 				]
 			},
 			"3": {
@@ -509,7 +514,7 @@
 				"list": [
 					"Responding to inquiries/estimates — contract performance or steps toward its conclusion (Art. 6(1)(b) GDPR), as well as our legitimate interest in effective communication (Art. 6(1)(f)).",
 					"Personnel recruitment — legitimate interest (Art. 6(1)(f)); if we request additional data — by consent (Art. 6(1)(a)).",
-					"Analytics and site improvement — legitimate interest (Art. 6(1)(f)); for marketing/non-essential cookies — consent (Art. 6(1)(a)).",
+					"Analytics and marketing: only with your consent (Art. 6(1)(a)).",
 					"Legal obligations — fulfillment of legal obligations (Art. 6(1)(c))."
 				]
 			},
@@ -520,19 +525,19 @@
 			"5": {
 				"title": "5. Who we share data with",
 				"list": [
-					"IT service providers (hosting, e-mail, CRM, analytics) acting as processors under processing agreements.",
+					"IT service providers that process data on our behalf: DigitalOcean (hosting, database and files, servers in the EU), Resend (sending messages from forms), Namecheap (mailbox).",
 					"Partners/subcontractors if needed for estimate preparation or work execution (we provide only minimally necessary data).",
 					"Government agencies if required by law."
 				]
 			},
 			"6": {
 				"title": "6. International transfers",
-				"text": "If data is transferred outside the EEA, we will ensure appropriate safeguards (e.g., EC Standard Contractual Clauses)."
+				"text": "Some of our providers are based in the USA. If data is transferred outside the EEA, we rely on appropriate safeguards, in particular the EC Standard Contractual Clauses."
 			},
 			"7": {
 				"title": "7. Retention period",
 				"list": [
-					"Form inquiries: up to 12 months or longer during active dialogue/contract.",
+					"Form inquiries: up to 6 months, or longer if we have signed a contract or are still in contact.",
 					"Candidate data: up to 6 months (or longer with separate consent).",
 					"Contractual/accounting data: according to legal requirements (5-10 years depending on document type).",
 					"Analytics: according to service retention (e.g., 14-26 months)."
@@ -713,11 +718,6 @@
 			"keywords": "portfolio, construction projects, completed projects, residential buildings, commercial facilities"
 		}
 	},
-	"Layout": {
-		"meta": {
-			"description": "Full-cycle construction company"
-		}
-	},
 	"Common": {
 		"accessibility": {
 			"close": "Close",
@@ -771,5 +771,16 @@
 		"contactPage": {
 			"contactType": "customer service"
 		}
+	},
+	"FormError": {
+		"failed": "Sending failed. Your text is still in the form, so please try again or contact us directly:",
+		"tooMany": "Too many attempts in a row. Please wait 10 minutes or contact us directly:",
+		"invalid": "Please check the phone number and e-mail. If they are correct, contact us directly:"
+	},
+	"NotFoundPage": {
+		"title": "Page not found",
+		"description": "It may have been moved, or there is a mistake in the address. Go to the home page or write to us.",
+		"home": "Home page",
+		"contact": "Contact"
 	}
 }

@@ -6,8 +6,8 @@ import {
 	generateHreflangUrls,
 	generatePageMetadata,
 } from "@/components";
-import { getProjects } from "@/lib/services/projects";
-import { getTranslations } from "next-intl/server";
+import { getContent, getFilledSections } from "@/lib/content";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
@@ -19,13 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 		keywords: t("keywords"),
 		canonicalUrl: generateCanonicalUrl(locale, "/portfolio"),
 		hreflang: generateHreflangUrls("/portfolio"),
+		noIndex: !getFilledSections(locale).portfolio,
 		locale,
 	});
 }
 
 export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
-	const [t, projects] = await Promise.all([getTranslations({ locale, namespace: "PortfolioPage" }), getProjects(locale)]);
+	setRequestLocale(locale);
+
+	const t = await getTranslations({ locale, namespace: "PortfolioPage" });
+	const { projects } = getContent(locale);
 
 	return (
 		<>
@@ -36,7 +40,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
 				<p className="mt-5 text-center text-primary-foreground">{t("Hero.description")}</p>
 			</div>
 			<PortfolioListSection projects={projects} />
-			<PortfolioCTASection locale={locale} />
+			<PortfolioCTASection />
 			<ContactSection />
 		</>
 	);

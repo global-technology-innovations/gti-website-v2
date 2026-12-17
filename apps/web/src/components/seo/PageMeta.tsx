@@ -27,6 +27,11 @@ function normalizePath(path: string = "") {
 	return path.startsWith("/") ? path : `/${path}`;
 }
 
+// Сторінки лежать на сервері як папки, тому канонічна адреса закінчується на «/».
+function withTrailingSlash(path: string) {
+	return path.endsWith("/") ? path : `${path}/`;
+}
+
 export function resolveAbsoluteUrl(pathOrUrl: string) {
 	if (pathOrUrl.startsWith("http://") || pathOrUrl.startsWith("https://")) {
 		return pathOrUrl;
@@ -41,10 +46,10 @@ export function generateCanonicalUrl(locale: string, path: string = ""): string 
 
 	// For default locale, don't include locale in URL
 	if (locale === siteConfig.defaultLocale) {
-		return resolveAbsoluteUrl(normalizedPath || "/");
+		return resolveAbsoluteUrl(withTrailingSlash(normalizedPath));
 	}
 
-	return resolveAbsoluteUrl(`/${locale}${normalizedPath}`);
+	return resolveAbsoluteUrl(withTrailingSlash(`/${locale}${normalizedPath}`));
 }
 
 // Helper function to generate hreflang URLs
@@ -66,7 +71,7 @@ export function generatePageMetadata({
 	title,
 	description,
 	keywords,
-	ogImage = "/opengraph-image",
+	ogImage = "/og.png",
 	canonicalUrl,
 	hreflang = {},
 	locale = "uk",

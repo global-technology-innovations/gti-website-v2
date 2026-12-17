@@ -1,7 +1,7 @@
 import { routing } from "@/i18n/routing";
 
-const FALLBACK_SITE_URL = "https://global-technology-innovations.com";
-const CONFIGURED_SITE_URL = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || FALLBACK_SITE_URL;
+// З www: адреса без www лише перенаправляє сюди.
+const CONFIGURED_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.global-technology-innovations.com";
 
 function normalizeSiteUrl(value: string) {
 	return value.endsWith("/") ? value.slice(0, -1) : value;
@@ -11,6 +11,11 @@ export const siteConfig = {
 	name: "Global Technology Innovations",
 	legalName: "Global Technology Innovations s. r. o.",
 	shortName: "GTI",
+	company: {
+		ico: "57 066 566",
+		// Обов'язково за § 3a Obchodného zákonníka: суд, розділ і номер запису. Дані дає власник.
+		register: "",
+	},
 	url: normalizeSiteUrl(CONFIGURED_SITE_URL),
 	defaultLocale: routing.defaultLocale,
 	locales: [...routing.locales],

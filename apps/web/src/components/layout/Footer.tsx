@@ -1,10 +1,13 @@
 "use client";
 
+import { siteConfig } from "@/config/site";
 import { siteContact } from "@/config/site-contact";
 import { Link as LocaleLink } from "@/i18n/navigation";
+import type { FilledSections } from "@/types/content";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { FaFacebook, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { getNavigation } from "./navigation";
 
 const socialIcons = {
 	whatsapp: FaWhatsapp,
@@ -12,10 +15,12 @@ const socialIcons = {
 	tiktok: FaTiktok,
 };
 
-export const Footer = () => {
+export const Footer = ({ sections }: { sections: FilledSections }) => {
 	const t = useTranslations("Footer");
 	const tHeader = useTranslations("Header");
 	const tContact = useTranslations("ContactPage.contacts");
+	const navigation = getNavigation(sections).filter(({ key }) => key !== "home" && key !== "outstaffing");
+	const { ico, register } = siteConfig.company;
 
 	return (
 		<footer className="relative mx-4 bg-primary rounded-3xl py-12 px-4 mt-4">
@@ -23,21 +28,11 @@ export const Footer = () => {
 				{/* mobile */}
 				<div className="flex justify-around md:hidden">
 					<div className="flex flex-col items-center md:justify-around md:items-start gap-2">
-						<LocaleLink href="/about" className="!font-normal text-base md:text-sm !text-white">
-							{tHeader("nav.about")}
-						</LocaleLink>
-						<LocaleLink href="/our-services" className="!font-normal text-base md:text-sm !text-white">
-							{tHeader("nav.services")}
-						</LocaleLink>
-						<LocaleLink href="/portfolio" className="!font-normal text-base md:text-sm !text-white">
-							{tHeader("nav.portfolio")}
-						</LocaleLink>
-						<LocaleLink href="/careers" className="!font-normal text-base md:text-sm !text-white">
-							{tHeader("nav.careers")}
-						</LocaleLink>
-						<LocaleLink href="/contact" className="!font-normal text-base md:text-sm !text-white">
-							{tHeader("nav.contact")}
-						</LocaleLink>
+						{navigation.map(({ href, key }) => (
+							<LocaleLink key={href} href={href} className="!font-normal text-base md:text-sm !text-white">
+								{tHeader(`nav.${key}`)}
+							</LocaleLink>
+						))}
 					</div>
 
 					<div className="flex flex-col justify-around">
@@ -62,21 +57,11 @@ export const Footer = () => {
 
 				{/* desktop */}
 				<div className="hidden md:flex items-center md:justify-around md:items-start gap-8">
-					<LocaleLink href="/about" className="text-white font-semibold text-[16px] underline-animate">
-						{tHeader("nav.about")}
-					</LocaleLink>
-					<LocaleLink href="/our-services" className="text-white font-semibold text-[16px] underline-animate">
-						{tHeader("nav.services")}
-					</LocaleLink>
-					<LocaleLink href="/portfolio" className="text-white font-semibold text-[16px] underline-animate">
-						{tHeader("nav.portfolio")}
-					</LocaleLink>
-					<LocaleLink href="/careers" className="text-white font-semibold text-[16px] underline-animate">
-						{tHeader("nav.careers")}
-					</LocaleLink>
-					<LocaleLink href="/contact" className="text-white font-semibold text-[16px] underline-animate">
-						{tHeader("nav.contact")}
-					</LocaleLink>
+					{navigation.map(({ href, key }) => (
+						<LocaleLink key={href} href={href} className="text-white font-semibold text-[16px] underline-animate">
+							{tHeader(`nav.${key}`)}
+						</LocaleLink>
+					))}
 				</div>
 
 				<div className="hidden md:flex gap-4 justify-around">
@@ -104,7 +89,12 @@ export const Footer = () => {
 			<div className="border-t border-white/10 my-10 container mx-auto"></div>
 
 			<div className="flex flex-col flex-col-reverse lg:flex-row justify-between items-center container mx-auto gap-6 lg:gap-0 px-4 lg:px-0">
-				<div className="text-[15px] font-semibold text-white/60 text-center md:text-left">{t("rights")}</div>
+				<div className="text-center text-[15px] font-semibold text-white/60 md:text-left">
+					<p className="!text-[15px]">{t("rights", { year: String(new Date().getFullYear()) })}</p>
+					<p className="mt-1 !text-[13px] font-normal">
+						{[siteConfig.legalName, siteContact.address, `IČO: ${ico}`, register].filter(Boolean).join(", ")}
+					</p>
+				</div>
 
 				<div className="flex flex-col md:flex-row items-center gap-3 text-center text-white w-full md:w-auto font-light">
 					<LocaleLink href="/privacy-policy" className="underline-animate text-[15px] font-semibold">

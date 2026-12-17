@@ -1,22 +1,26 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useLocale } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 import { ControllerRenderProps } from "react-hook-form";
+import type { Country } from "react-phone-number-input";
 import { FormData } from "./ContactForm";
 import styles from "./PhoneInputField.module.css";
 
 const DEFAULT_PHONE_PLACEHOLDER = "+___ __ ___ __ __";
 
+// Номер без коду країни вважаємо місцевим для мови сторінки. Номер із «+» визначається сам.
+const countryByLocale: Record<string, Country> = { uk: "UA", sk: "SK", cs: "CZ", en: "SK", de: "DE", fr: "FR" };
+
 // Динамічний імпорт PhoneInput без SSR
-const PhoneInput = dynamic(() => import("react-phone-number-input"), {
+const PhoneInput = dynamic(() => import("./PhoneInputWithFlags"), {
 	ssr: false,
 	loading: () => (
 		<input
 			type="tel"
 			placeholder={DEFAULT_PHONE_PLACEHOLDER}
-			className="mt-3 w-full rounded-md border border-input px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/20"
+			className="w-full rounded-2xl border border-input px-4 py-3 text-sm placeholder:text-primary-foreground"
 			disabled
 		/>
 	),
@@ -41,34 +45,13 @@ export default function PhoneInputField({
 	className,
 	placeholder = DEFAULT_PHONE_PLACEHOLDER,
 }: PhoneInputFieldProps) {
-	const [isMounted, setIsMounted] = useState(false);
-
-	useEffect(() => {
-		setIsMounted(true);
-	}, []);
-
-	if (!isMounted) {
-		return (
-			<input
-				type="tel"
-				id={id}
-				placeholder={placeholder}
-				aria-invalid={ariaInvalid}
-				aria-describedby={ariaDescribedBy}
-				className={`w-full rounded-2xl border px-4 py-3 text-sm text-primary-foreground placeholder:text-primary-foreground focus:outline-none ${
-					hasError ? "border-destructive focus:ring-2 focus:ring-destructive/30" : "border-input focus:ring-2 focus:ring-ring/20"
-				} ${className || ""}`}
-				readOnly
-			/>
-		);
-	}
+	const locale = useLocale();
 
 	return (
 		<PhoneInput
 			value={value}
 			onChange={onChange}
-			international
-			defaultCountry="UA"
+			defaultCountry={countryByLocale[locale] ?? "SK"}
 			placeholder={placeholder}
 			id={id}
 			aria-invalid={ariaInvalid}

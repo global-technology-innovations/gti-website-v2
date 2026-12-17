@@ -2,7 +2,12 @@
 
 import { siteConfig } from "@/config/site";
 import { useTranslations } from "next-intl";
-import Script from "next/script";
+import { siteContact } from "@/config/site-contact";
+
+function JsonLd({ data }: { data: object }) {
+	// «<» екрануємо, щоб текст із CMS не міг закрити тег script.
+	return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
 
 interface OrganizationSchemaProps {
 	type?: "Organization" | "LocalBusiness" | "ConstructionCompany";
@@ -22,7 +27,7 @@ export function OrganizationSchema({ type = "ConstructionCompany" }: Organizatio
 		description: t("description"),
 		url: siteUrl,
 		logo: `${siteUrl}/logo.png`,
-		image: `${siteUrl}/opengraph-image`,
+		image: `${siteUrl}/og.png`,
 		foundingDate: "2009",
 		founders: [
 			{
@@ -30,8 +35,8 @@ export function OrganizationSchema({ type = "ConstructionCompany" }: Organizatio
 				name: t("founder"),
 			},
 		],
-		telephone: "+421021234567",
-		email: "info@global-technology-innovations.com",
+		telephone: siteContact.phones.sk,
+		email: siteContact.email,
 		address: {
 			"@type": "PostalAddress",
 			streetAddress: "Jenisejská 45A",
@@ -66,20 +71,10 @@ export function OrganizationSchema({ type = "ConstructionCompany" }: Organizatio
 			tExpertise("projectManagement"),
 			tExpertise("architecturalServices"),
 		],
-		sameAs: [
-			"https://www.linkedin.com/company/global-technology-innovations",
-			"https://www.facebook.com/gti.innovations",
-			"https://www.instagram.com/gti.innovations",
-		],
+		sameAs: siteContact.socials.filter(({ key }) => key !== "whatsapp").map(({ href }) => href),
 	};
 
-	return (
-		<Script
-			id="organization-schema"
-			type="application/ld+json"
-			dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-		/>
-	);
+	return <JsonLd data={organizationSchema} />;
 }
 
 interface FAQSchemaProps {
@@ -103,7 +98,7 @@ export function FAQSchema({ faqs }: FAQSchemaProps) {
 		})),
 	};
 
-	return <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />;
+	return <JsonLd data={faqSchema} />;
 }
 
 interface BreadcrumbSchemaProps {
@@ -125,9 +120,7 @@ export function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
 		})),
 	};
 
-	return (
-		<Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-	);
+	return <JsonLd data={breadcrumbSchema} />;
 }
 
 interface ServiceSchemaProps {
@@ -149,8 +142,8 @@ export function ServiceSchema({ serviceType }: ServiceSchemaProps) {
 			"@type": "Organization",
 			name: siteConfig.legalName,
 			url: siteUrl,
-			telephone: "+421021234567",
-			email: "info@global-technology-innovations.com",
+			telephone: siteContact.phones.sk,
+			email: siteContact.email,
 		},
 		serviceType: t("serviceType"),
 		areaServed: [
@@ -170,18 +163,11 @@ export function ServiceSchema({ serviceType }: ServiceSchemaProps) {
 		offers: {
 			"@type": "Offer",
 			availability: "https://schema.org/InStock",
-			validFrom: new Date().toISOString(),
 			priceRange: "€€",
 		},
 	};
 
-	return (
-		<Script
-			id={`${serviceType}-service-schema`}
-			type="application/ld+json"
-			dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-		/>
-	);
+	return <JsonLd data={serviceSchema} />;
 }
 
 interface ContactPageSchemaProps {
@@ -202,9 +188,9 @@ export function ContactPageSchema({}: ContactPageSchemaProps = {}) {
 			logo: `${siteUrl}/logo.png`,
 			contactPoint: {
 				"@type": "ContactPoint",
-				telephone: "+421021234567",
+				telephone: siteContact.phones.sk,
 				contactType: t("contactType"),
-				email: "info@global-technology-innovations.com",
+				email: siteContact.email,
 				availableLanguage: [
 					tLanguages("sk"),
 					tLanguages("cs"),
@@ -225,13 +211,7 @@ export function ContactPageSchema({}: ContactPageSchemaProps = {}) {
 		},
 	};
 
-	return (
-		<Script
-			id="contact-page-schema"
-			type="application/ld+json"
-			dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
-		/>
-	);
+	return <JsonLd data={contactPageSchema} />;
 }
 
 interface AboutPageSchemaProps {
@@ -273,9 +253,7 @@ export function AboutPageSchema({}: AboutPageSchemaProps = {}) {
 		},
 	};
 
-	return (
-		<Script id="about-page-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }} />
-	);
+	return <JsonLd data={aboutPageSchema} />;
 }
 
 interface JobPostingSchemaProps {
@@ -329,9 +307,7 @@ export function JobPostingSchema({ job }: JobPostingSchemaProps) {
 			}),
 	};
 
-	return (
-		<Script id="job-posting-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingSchema) }} />
-	);
+	return <JsonLd data={jobPostingSchema} />;
 }
 
 interface ProjectSchemaProps {
@@ -376,7 +352,7 @@ export function ProjectSchema({ project }: ProjectSchemaProps) {
 		}),
 	};
 
-	return <Script id="project-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }} />;
+	return <JsonLd data={projectSchema} />;
 }
 
 interface ArticleSchemaProps {
@@ -398,7 +374,7 @@ export function ArticleSchema({ article }: ArticleSchemaProps) {
 		mainEntityOfPage: article.url,
 		headline: article.title,
 		description: article.description,
-		image: article.image || `${siteConfig.url}/opengraph-image`,
+		image: article.image || `${siteConfig.url}/og.png`,
 		datePublished: article.publishedAt,
 		dateModified: article.modifiedAt || article.publishedAt,
 		articleSection: article.category,
@@ -417,7 +393,7 @@ export function ArticleSchema({ article }: ArticleSchemaProps) {
 		},
 	};
 
-	return <Script id="article-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />;
+	return <JsonLd data={articleSchema} />;
 }
 
 interface WebPageSchemaProps {
@@ -449,7 +425,7 @@ export function WebPageSchema({ name, description, url, locale = "uk" }: WebPage
 		},
 	};
 
-	return <Script id="webpage-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />;
+	return <JsonLd data={webPageSchema} />;
 }
 
 const JsonLdSchema = {

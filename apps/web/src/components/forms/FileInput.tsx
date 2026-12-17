@@ -9,7 +9,7 @@ import { Button } from "../ui/button";
 export default function FileInput({
 	onFileSelect,
 	selectedFile,
-	maxSize = 10 * 1024 * 1024, // 10MB
+	maxSize = 5 * 1024 * 1024, // стільки ж приймає CMS
 	className,
 	dropzoneClassName,
 	selectedFileClassName,
@@ -49,8 +49,6 @@ export default function FileInput({
 		onDrop,
 		accept: {
 			"application/pdf": [".pdf"],
-			"application/msword": [".doc"],
-			"application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
 		},
 		maxSize,
 		multiple: false,

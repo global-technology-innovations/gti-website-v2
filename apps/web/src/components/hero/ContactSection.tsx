@@ -1,8 +1,10 @@
 "use client";
 
 import { ContactForm, FormData, SuccessMessage } from "@/components/forms";
+import { mapHref, phoneHref, siteContact } from "@/config/site-contact";
+import { useSubmission } from "@/hooks/useSubmission";
+import { sendContactForm } from "@/lib/forms";
 import { cn } from "@/lib/utils";
-import { useSendContactForm } from "@/queries/useSendContactForm";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
@@ -44,43 +46,38 @@ export function ContactSection({
 	const t = useTranslations("ContactFormSection");
 	const [isSubmitted, setIsSubmitted] = useState(false);
 
-	const mutation = useSendContactForm();
+	const { submit, isPending, error } = useSubmission(sendContactForm);
 
 	const defaultContactDetails: ContactDetailItem[] = [
-		{
+		...[siteContact.phones.sk, siteContact.phones.ua].map((phone) => ({
 			iconSrc: "/icons/phone-calling.svg",
 			label: t("phoneLabel"),
-			value: "+380 97 373 72 40",
-			href: "tel:+380973737240",
-		},
+			value: phone,
+			href: phoneHref(phone),
+		})),
 		{
 			iconSrc: "/icons/inbox.svg",
 			label: t("emailLabel"),
-			value: "info@global-technology-innovations.com",
-			href: "mailto:info@global-technology-innovations.com",
+			value: siteContact.email,
+			href: `mailto:${siteContact.email}`,
 		},
 		{
 			iconSrc: "/icons/map-point.svg",
 			label: t("addressLabel"),
 			value: t("address"),
-			href: "https://maps.google.com/?q=Jenisejská+45A,+040+12+Košice-Nad+Jazerom",
+			href: mapHref,
 			external: true,
 		},
 	];
 
 	const details = contactDetails ?? defaultContactDetails;
 
-	const handleSubmit = (data: FormData, reset: () => void) => {
-		mutation.mutate(data, {
-			onSuccess: () => {
-				reset();
-				setIsSubmitted(true);
+	const handleSubmit = async (data: FormData, reset: () => void) => {
+		if (!(await submit(data))) return;
 
-				setTimeout(() => {
-					setIsSubmitted(false);
-				}, 10000);
-			},
-		});
+		reset();
+		setIsSubmitted(true);
+		setTimeout(() => setIsSubmitted(false), 10000);
 	};
 
 	return (
@@ -142,7 +139,8 @@ export function ContactSection({
 					) : (
 						<ContactForm
 							onSubmitAction={handleSubmit}
-							isSubmitting={mutation.isPending}
+							isSubmitting={isPending}
+							error={error}
 							className={cn("max-w-none", formClassName)}
 						/>
 					)}

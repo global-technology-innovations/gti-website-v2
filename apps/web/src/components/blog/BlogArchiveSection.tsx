@@ -2,22 +2,23 @@
 
 import { SharedPagination } from "@/components/shared/SharedPagination";
 import { FilterChips } from "@/components/ui/filter-chips";
-import type { BlogArticle, BlogCategory } from "@/lib/services/blog";
+import type { BlogArticle } from "@/types/content";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { BlogGrid } from "./BlogGrid";
 
 const ARTICLES_PER_PAGE = 9;
 
-interface BlogArchiveSectionProps {
-	articles: BlogArticle[];
-	categories: BlogCategory[];
-}
-
-export function BlogArchiveSection({ articles, categories }: BlogArchiveSectionProps) {
+export function BlogArchiveSection({ articles }: { articles: BlogArticle[] }) {
 	const t = useTranslations("BlogPage");
 	const [activeCategoryId, setActiveCategoryId] = useState("all");
 	const [currentPage, setCurrentPage] = useState(1);
+
+	// Лише категорії, у яких є статті.
+	const categories = useMemo(
+		() => [...new Map(articles.flatMap(({ category }) => (category ? [[category.id, category] as const] : []))).values()],
+		[articles]
+	);
 
 	const filteredArticles = useMemo(() => {
 		if (activeCategoryId === "all") {
@@ -32,12 +33,6 @@ export function BlogArchiveSection({ articles, categories }: BlogArchiveSectionP
 		const start = (currentPage - 1) * ARTICLES_PER_PAGE;
 		return filteredArticles.slice(start, start + ARTICLES_PER_PAGE);
 	}, [currentPage, filteredArticles]);
-
-	useEffect(() => {
-		if (currentPage > totalPages) {
-			setCurrentPage(totalPages);
-		}
-	}, [currentPage, totalPages]);
 
 	return (
 		<div className="container mx-auto px-4 pb-16 pt-8 lg:pt-12">

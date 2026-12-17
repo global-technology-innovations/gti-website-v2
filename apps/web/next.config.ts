@@ -1,25 +1,11 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+// Сайт збирається у готові файли (папка out), сервер Next.js під час роботи не потрібен.
 const nextConfig: NextConfig = {
-	images: {
-		domains: [
-			"glowing-duck-95751bc0bf.media.strapiapp.com",
-			"glowing-duck-95751bc0bf.strapiapp.com",
-			"incredible-presence-5bff245248.media.strapiapp.com",
-			"incredible-presence-5bff245248.strapiapp.com",
-			"localhost",
-		],
-	},
-	webpack: (config, { dev }) => {
-		if (dev) {
-			// Avoid flaky filesystem cache writes in .next/cache during local development.
-			config.cache = false;
-		}
-
-		return config;
-	},
+	output: "export",
+	trailingSlash: true,
+	images: { unoptimized: true },
 };
 
-const withNextIntl = createNextIntlPlugin();
-export default withNextIntl(nextConfig);
+export default createNextIntlPlugin()(nextConfig);

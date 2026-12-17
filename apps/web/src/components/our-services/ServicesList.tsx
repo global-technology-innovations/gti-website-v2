@@ -2,19 +2,17 @@
 
 import { Button } from "@/components/ui/button";
 import { ServiceCard } from "./ServiceCard";
-import { ServiceCardSkeleton } from "@/components/ui/skeletons/service-card-skeleton";
-import { useServicesQuery } from "@/queries/useServiceQuery";
+import type { Service } from "@/types/content";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
 const INITIAL_COUNT = 9;
 
-export function ServicesList() {
+export function ServicesList({ services }: { services: Service[] }) {
 	const t = useTranslations("OurServicesPage");
 	const [expanded, setExpanded] = useState(false);
 	const sectionRef = useRef<HTMLDivElement>(null);
-	const { data: services, isLoading, error } = useServicesQuery();
 
 	const handleToggle = () => {
 		if (expanded) {
@@ -29,30 +27,16 @@ export function ServicesList() {
 		setExpanded(true);
 	};
 
-	if (error) return <p>{t("loadError")}</p>;
+	const hasMore = services.length > INITIAL_COUNT;
 
-	if (isLoading) {
-		return (
-			<div className="container mx-auto flex flex-col items-center px-4 py-6 lg:py-12 animate-slide-bottom">
-				<div className="grid w-full grid-cols-1 items-stretch gap-x-4 gap-y-8 lg:grid-cols-3">
-					{Array.from({ length: INITIAL_COUNT }).map((_, index) => (
-						<div key={index} className="h-full">
-							<ServiceCardSkeleton />
-						</div>
-					))}
-				</div>
-			</div>
-		);
-	}
-
-	const displayedServices = expanded ? (services ?? []) : (services ?? []).slice(0, INITIAL_COUNT);
-	const hasMore = (services?.length ?? 0) > INITIAL_COUNT;
+	if (services.length === 0) return null;
 
 	return (
 		<div ref={sectionRef} className="flex flex-col items-center lg:py-12 py-6 px-4 container mx-auto">
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-x-4 gap-y-8 w-full items-stretch">
-				{displayedServices.map((service) => (
-					<div key={service.slug} className="h-full animate-slide-bottom">
+				{/* Решта послуг є в HTML одразу, просто прихована: так їх бачить Google. */}
+				{services.map((service, index) => (
+					<div key={service.id} className="h-full animate-slide-bottom" hidden={!expanded && index >= INITIAL_COUNT}>
 						<ServiceCard
 							slug={service.slug}
 							title={service.title}

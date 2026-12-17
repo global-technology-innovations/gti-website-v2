@@ -15,3 +15,4 @@ export * from "./select";
 export * from "./sheet";
 export * from "./skeletons";
 export * from "./textarea";
+export * from "./cms-image";

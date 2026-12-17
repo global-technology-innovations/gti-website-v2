@@ -50,3 +50,13 @@ apps/cms/types/
 # Внутрішні матеріали: репозиторій публічний
 docs/audit/
 content/projects.json
+
+# Сайт: контент із CMS перед збіркою і результат збірки
+apps/web/.content/
+apps/web/out/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+
+# Локальні завантаження CMS: у роботі файли лежать у Spaces
+apps/cms/public/uploads/*
+!apps/cms/public/uploads/.gitkeep

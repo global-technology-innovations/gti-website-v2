@@ -1,8 +1,11 @@
 "use client";
 
+import { siteContact } from "@/config/site-contact";
+import { useSubmission } from "@/hooks/useSubmission";
 import { Link } from "@/i18n/navigation";
+import { sendApplication } from "@/lib/forms";
+import { isPhoneNumber } from "@/lib/phone";
 import { cn } from "@/lib/utils";
-import useCreateApplication from "@/queries/useApplicationQuery";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ReactNode, useState } from "react";
@@ -13,16 +16,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import FileInput from "./FileInput";
+import { FormError } from "./FormError";
 import PhoneInputField from "./PhoneInputField";
 import { SuccessMessage } from "./SuccessMessage";
 
 export function ApplicationFormModal({
-	jobId,
+	jobTitle,
 	triggerLabel,
 	title,
 	children,
 }: {
-	jobId: number;
+	jobTitle: string;
 	triggerLabel?: string;
 	title?: string;
 	children?: ReactNode;
@@ -30,6 +34,7 @@ export function ApplicationFormModal({
 	const t = useTranslations("ApplicationFormModal");
 	const [open, setOpen] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
+	const [cvIsMissing, setCvIsMissing] = useState(false);
 	const [fileState, setFileState] = useState<FileState>({ selectedFile: null });
 
 	const {
@@ -40,39 +45,27 @@ export function ApplicationFormModal({
 		formState: { errors },
 	} = useForm<FormValues>();
 
-	const createApp = useCreateApplication();
+	const { submit, isPending, error } = useSubmission(sendApplication);
 
-	const onSubmit = async (data: FormValues) => {
-		try {
-			const cvFile = fileState.selectedFile;
+	const onSubmit = async ({ name, email, phone, coverText }: FormValues) => {
+		const result = await submit({ name, email, phone, coverText, jobTitle, cv: fileState.selectedFile });
+		if (!result) return;
 
-			await createApp.mutateAsync({
-				name: data.name,
-				email: data.email,
-				phone: data.phone,
-				coverText: data.coverText,
-				job: jobId,
-				cvFile,
-			});
-
-			setIsSubmitted(true);
-			reset();
-			setFileState({ selectedFile: null });
-
-			setTimeout(() => {
-				setIsSubmitted(false);
-				setOpen(false);
-			}, 3000);
-		} catch (e) {
-			console.error(e);
-		}
+		reset();
+		setFileState({ selectedFile: null });
+		setCvIsMissing(result.cvDelivered === false);
+		setIsSubmitted(true);
 	};
 
-	const isPending = createApp.isPending;
+	const handleOpenChange = (isOpen: boolean) => {
+		setOpen(isOpen);
+		if (!isOpen) setIsSubmitted(false);
+	};
+
 	const fieldClassName = "rounded-2xl border bg-white px-5 text-primary-foreground placeholder:text-primary-foreground shadow-none";
 
 	return (
-		<Dialog open={open} onOpenChange={setOpen}>
+		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				{children ? children : <Button className="mt-2">{triggerLabel || t("triggerLabel")}</Button>}
 			</DialogTrigger>
@@ -87,7 +80,14 @@ export function ApplicationFormModal({
 				)}
 
 				{isSubmitted ? (
-					<SuccessMessage translationKey="ApplicationFormModal" className="py-10" />
+					<div className="py-10">
+						<SuccessMessage translationKey="ApplicationFormModal" />
+						{cvIsMissing ? (
+							<p role="alert" className="text-center !text-destructive">
+								{t("cvNotDelivered", { email: siteContact.email })}
+							</p>
+						) : null}
+					</div>
 				) : (
 					<form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-center gap-4 ">
 						<Input
@@ -101,6 +101,7 @@ export function ApplicationFormModal({
 									? "border-destructive focus:ring-2 focus:ring-destructive/30"
 									: "border-border focus:ring-2 focus:ring-ring/20"
 							)}
+							maxLength={200}
 							{...register("name", { required: t("nameError") })}
 						/>
 						{errors.name && (
@@ -114,7 +115,7 @@ export function ApplicationFormModal({
 							control={control}
 							rules={{
 								required: t("phoneErrorRequired"),
-								validate: (value) => (value && value.length >= 10) || t("phoneErrorPattern"),
+								validate: async (value) => (await isPhoneNumber(value)) || t("phoneErrorPattern"),
 							}}
 							render={({ field }) => (
 								<PhoneInputField
@@ -167,6 +168,7 @@ export function ApplicationFormModal({
 									? "border-destructive focus:ring-2 focus:ring-destructive/30"
 									: "border-border focus:ring-2 focus:ring-ring/20"
 							)}
+							maxLength={5000}
 							{...register("coverText", { required: t("coverError") })}
 						/>
 						{errors.coverText && (
@@ -226,17 +228,13 @@ export function ApplicationFormModal({
 							</p>
 						)}
 
+						{error ? <FormError error={error} /> : null}
+
 						<Button type="submit" disabled={isPending} variant="secondary" className="mx-auto mt-4">
 							{isPending ? t("sendingButton") : t("submitButton")}
 							<ArrowRight className="size-4" />
 						</Button>
 					</form>
-				)}
-
-				{createApp.isError && (
-					<p className="text-destructive mt-2">
-						{t("errorMessage")} {(createApp.error as Error)?.message}
-					</p>
 				)}
 			</DialogContent>
 		</Dialog>
@@ -248,7 +246,6 @@ interface FormValues {
 	email: string;
 	phone: string;
 	coverText: string;
-	cv?: FileList;
 	privacyConsent: boolean;
 }
 

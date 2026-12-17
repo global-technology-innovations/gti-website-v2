@@ -10,34 +10,24 @@ import {
 	generateCanonicalUrl,
 	generatePageMetadata,
 } from "@/components";
-import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { DETAIL_CONTENT_CLASSNAMES } from "@/lib/detailContentClassNames";
-import { generateDynamicHreflangUrls } from "@/lib/localizedSeo";
+import { getContent, getStaticSlugs } from "@/lib/content";
+import { generateEntryHreflang } from "@/lib/entryPaths";
 import renderRichText from "@/lib/renderRichText";
-import { getServiceBySlug, getServices, type Service } from "@/lib/services/services";
 import { ArrowRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-export async function generateStaticParams() {
-	const paramsByLocale = await Promise.all(
-		routing.locales.map(async (locale) => {
-			const services = await getServices(locale);
+export const dynamicParams = false;
 
-			return services.map((service) => ({
-				locale,
-				slug: service.slug,
-			}));
-		})
-	);
+export const generateStaticParams = () => getStaticSlugs("services");
 
-	return paramsByLocale.flat();
-}
+const findService = (locale: string, slug: string) => getContent(locale).services.find((service) => service.slug === slug);
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
 	const { locale, slug } = await params;
-	const service = await getServiceBySlug(slug, locale);
+	const service = findService(locale, slug);
 
 	if (!service) {
 		return {
@@ -52,22 +42,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 		title: service.title,
 		description: service.shortDescription,
 		canonicalUrl: generateCanonicalUrl(locale, `/our-services/${service.slug}`),
-		hreflang: generateDynamicHreflangUrls({
-			kind: "service",
-			currentLocale: locale,
-			currentSlug: service.slug,
-			currentId: service.id,
-			currentTitle: service.title,
-			localizations: service.localizations,
-		}),
+		hreflang: generateEntryHreflang("/our-services", service.translations),
 		locale,
 	});
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
 	const { locale, slug } = await params;
-	const [service, tNav, tServices] = await Promise.all([
-		getServiceBySlug(slug, locale),
+	setRequestLocale(locale);
+
+	const service = findService(locale, slug);
+	const [tNav, tServices] = await Promise.all([
 		getTranslations({ locale, namespace: "Header.nav" }),
 		getTranslations({ locale, namespace: "OurServicesPage" }),
 	]);
@@ -116,7 +101,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 	);
 }
 
-function ServiceBreadcrumb({ title, homeLabel, servicesLabel }: { title: Service["title"]; homeLabel: string; servicesLabel: string }) {
+function ServiceBreadcrumb({ title, homeLabel, servicesLabel }: { title: string; homeLabel: string; servicesLabel: string }) {
 	return (
 		<Breadcrumb>
 			<BreadcrumbList className="text-[14px] font-medium text-primary-foreground/60">

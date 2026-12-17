@@ -2,29 +2,29 @@
 
 import { FilterChips } from "@/components/ui/filter-chips";
 import { SharedPagination } from "@/components/shared/SharedPagination";
-import type { ProjectStatusFilter } from "@/lib/services/projects";
-import { StrapiProject } from "@/types/strapi";
+import type { Project, ProjectStatus } from "@/types/content";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ProjectCard } from "./ProjectCard";
+import { STATUS_KEYS } from "./projectStatus";
 
 const PROJECTS_PER_PAGE = 9;
 
 interface PortfolioListSectionProps {
-	projects: StrapiProject[];
+	projects: Project[];
 }
 
 export function PortfolioListSection({ projects }: PortfolioListSectionProps) {
 	const t = useTranslations("PortfolioPage");
 	const locale = useLocale();
-	const [activeStatus, setActiveStatus] = useState<"all" | ProjectStatusFilter>("all");
+	const [activeStatus, setActiveStatus] = useState<"all" | ProjectStatus>("all");
 	const [currentPage, setCurrentPage] = useState(1);
 	const filteredProjects = useMemo(() => {
 		if (activeStatus === "all") {
 			return projects;
 		}
 
-		return projects.filter((project) => project.attributes.status === activeStatus);
+		return projects.filter((project) => project.status === activeStatus);
 	}, [activeStatus, projects]);
 	const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE));
 
@@ -33,54 +33,23 @@ export function PortfolioListSection({ projects }: PortfolioListSectionProps) {
 		return filteredProjects.slice(start, start + PROJECTS_PER_PAGE);
 	}, [currentPage, filteredProjects]);
 
-	useEffect(() => {
-		if (currentPage > totalPages) {
-			setCurrentPage(totalPages);
-		}
-	}, [currentPage, totalPages]);
-
-	const statusFilters = [
-		{
-			id: "all",
-			label: t("allProjects"),
-			isActive: activeStatus === "all",
-			onClick: () => {
-				setActiveStatus("all");
-				setCurrentPage(1);
-			},
+	// Показуємо лише ті фільтри, за якими щось знайдеться.
+	const statuses = (Object.keys(STATUS_KEYS) as ProjectStatus[]).filter((status) =>
+		projects.some((project) => project.status === status)
+	);
+	const statusFilters = (["all", ...statuses] as const).map((status) => ({
+		id: status,
+		label: status === "all" ? t("allProjects") : t(`ProjectCard.status.${STATUS_KEYS[status]}`),
+		isActive: activeStatus === status,
+		onClick: () => {
+			setActiveStatus(status);
+			setCurrentPage(1);
 		},
-		{
-			id: "planned",
-			label: t("ProjectCard.status.planned"),
-			isActive: activeStatus === "planned",
-			onClick: () => {
-				setActiveStatus("planned");
-				setCurrentPage(1);
-			},
-		},
-		{
-			id: "in-progress",
-			label: t("ProjectCard.status.inProgress"),
-			isActive: activeStatus === "in-progress",
-			onClick: () => {
-				setActiveStatus("in-progress");
-				setCurrentPage(1);
-			},
-		},
-		{
-			id: "completed",
-			label: t("ProjectCard.status.completed"),
-			isActive: activeStatus === "completed",
-			onClick: () => {
-				setActiveStatus("completed");
-				setCurrentPage(1);
-			},
-		},
-	];
+	}));
 
 	return (
 		<div className="container mx-auto px-4 pt-6 lg:pt-16">
-			<FilterChips options={statusFilters} />
+			{statuses.length > 1 ? <FilterChips options={statusFilters} /> : null}
 
 			{filteredProjects.length > 0 ? (
 				<>

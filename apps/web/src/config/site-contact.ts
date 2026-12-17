@@ -20,3 +20,7 @@ export const siteContact = {
 		},
 	],
 } as const;
+
+export const phoneHref = (phone: string) => `tel:${phone.replace(/\s+/g, "")}`;
+
+export const mapHref = `https://maps.google.com/?q=${encodeURIComponent(siteContact.address)}`;

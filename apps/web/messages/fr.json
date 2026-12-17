@@ -35,11 +35,11 @@
 	"Footer": {
 		"privacy": "Politique de confidentialité",
 		"cookies": "Politique des cookies",
-		"rights": "© 2025 Global Technology Innovations. Tous droits réservés."
+		"rights": "© {year} Global Technology Innovations. Tous droits réservés."
 	},
 	"Layout": {
 		"meta": {
-			"description": "Global Technology Innovations propose des services de construction, rénovation, fit-out, exécution de projets et outstaffing pour des espaces résidentiels et commerciaux en Slovaquie et en Europe."
+			"description": "Entreprise de construction à cycle complet"
 		}
 	},
 	"HomePage": {
@@ -162,7 +162,11 @@
 			"headingHighlight": "espaces,",
 			"headingEnd": "auxquels on fait confiance",
 			"descriptionFull": "Global Technology Innovations est une entreprise de construction à cycle complet. Depuis 2009, nous réalisons des projets résidentiels, commerciaux et industriels en garantissant une qualité constante, la sécurité et le respect des délais.",
-			"badges": ["Solutions clés en main", "Contrôle qualité à chaque étape", "Efficacité dans chaque projet"]
+			"badges": [
+				"Solutions clés en main",
+				"Contrôle qualité à chaque étape",
+				"Efficacité dans chaque projet"
+			]
 		},
 		"OurValues": {
 			"description": "Nos valeurs fondamentales façonnent la culture d'entreprise et déterminent la qualité de nos services.",
@@ -241,7 +245,8 @@
 			"title": "Carrières - Travaillez avec nous",
 			"description": "Vous cherchez un emploi dans la construction? Consultez les postes actuellement ouverts chez Global Technology Innovations et rejoignez notre équipe.",
 			"keywords": "carrières, emplois, postes vacants, construction, travail"
-		}
+		},
+		"salary": "Salaire de base"
 	},
 	"BlogPage": {
 		"title": "Articles de construction",
@@ -355,7 +360,7 @@
 		"namePlaceholder": "Votre nom *",
 		"nameError": "Le nom est obligatoire",
 		"phoneErrorRequired": "Le téléphone est obligatoire",
-		"phoneErrorPattern": "Format de numéro invalide",
+		"phoneErrorPattern": "Numéro invalide. Choisissez un pays ou commencez par l'indicatif, par exemple +33",
 		"emailPlaceholder": "E-mail *",
 		"emailErrorRequired": "L'e-mail est requis",
 		"emailError": "Format d'e-mail invalide",
@@ -379,16 +384,16 @@
 		"namePlaceholder": "Votre nom *",
 		"nameError": "Le nom est obligatoire",
 		"phoneErrorRequired": "Le téléphone est obligatoire",
-		"phoneErrorPattern": "Format de numéro invalide",
+		"phoneErrorPattern": "Numéro invalide. Choisissez un pays ou commencez par l'indicatif, par exemple +33",
 		"emailPlaceholder": "E-mail",
 		"emailError": "Format d'e-mail invalide",
 		"coverPlaceholder": "Lettre de motivation *",
 		"coverError": "La lettre de motivation est obligatoire",
 		"fileInput": {
-			"dragDropText": "Glissez-déposez votre CV ici ou cliquez pour parcourir",
+			"dragDropText": "Glissez-déposez votre CV ici ou cliquez pour le choisir (PDF, 5 Mo maximum)",
 			"fileSelected": "Fichier sélectionné : {fileName}",
-			"fileTooLarge": "Le fichier est trop volumineux (max 10MB)",
-			"invalidFileType": "Veuillez sélectionner un fichier PDF, DOC ou DOCX"
+			"fileTooLarge": "Le fichier est trop volumineux (5 Mo maximum)",
+			"invalidFileType": "Veuillez sélectionner un fichier PDF"
 		},
 		"privacyConsentStart": "J'accepte le traitement de mes données personnelles conformément à la",
 		"privacyConsentEnd": "",
@@ -396,12 +401,12 @@
 		"privacyError": "Vous devez accepter la politique de confidentialité",
 		"submitButton": "Soumettre la candidature",
 		"sendingButton": "Envoi en cours...",
-		"errorMessage": "Échec de la candidature :",
 		"success": {
 			"title": "Candidature envoyée !",
 			"message": "Merci pour votre candidature. Nous vous contacterons bientôt."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"phonePlaceholder": "+___ __ ___ __ __",
+		"cvNotDelivered": "Nous avons reçu votre candidature, mais le fichier du CV n'est pas arrivé. Envoyez-le, s'il vous plaît, à {email}."
 	},
 	"CookiesPage": {
 		"Hero": {
@@ -488,8 +493,8 @@
 	},
 	"PrivacyPolicy": {
 		"title": "Politique de confidentialité",
-		"updated": "Mis à jour : 19 août 2025",
-		"intro": "Cette Politique de confidentialité décrit comment Global Technology Innovations s. r. o., ID : 57 066 566, située à Jenisejská 45A, 040 12 Košice-Nad Jazerom (ci-après 'Société', 'nous'), traite les données personnelles des visiteurs du site innovations.sk conformément au Règlement général sur la protection des données (RGPD).",
+		"updated": "Mis à jour : 17 décembre 2026",
+		"intro": "Cette Politique de confidentialité décrit comment Global Technology Innovations s. r. o., ID : 57 066 566, située à Jenisejská 45A, 040 12 Košice-Nad Jazerom (ci-après 'Société', 'nous'), traite les données personnelles des visiteurs du site www.global-technology-innovations.com conformément au Règlement général sur la protection des données (RGPD).",
 		"sections": {
 			"1": {
 				"title": "1. Qui nous sommes et contacts",
@@ -499,9 +504,9 @@
 				"title": "2. Quelles données nous collectons",
 				"list": [
 					"Données de formulaires (contact/demande de devis/commande d'appel) : nom, e-mail, téléphone, contenu du message et métadonnées associées.",
-					"Données des candidats (formulaire 'Carrière') : CV/portfolio, expérience, coordonnées.",
+					"Données des candidats (formulaire 'Carrière') : nom, téléphone, e-mail, lettre de motivation et CV. Le site n'enregistre pas le fichier du CV, il arrive directement dans notre messagerie.",
 					"Données techniques : adresse IP, type/version du navigateur, paramètres de langue, pages, heure d'accès, cookies.",
-					"Analytique : statistiques de visite anonymisées (ex. Google Analytics, Plausible, etc.)."
+					"Analytique : statistiques de visite, uniquement si vous avez accepté les cookies analytiques."
 				]
 			},
 			"3": {
@@ -509,7 +514,7 @@
 				"list": [
 					"Réponses aux demandes/devis — exécution du contrat ou étapes vers sa conclusion (art. 6(1)(b) RGPD), ainsi que notre intérêt légitime à une communication efficace (art. 6(1)(f)).",
 					"Recrutement de personnel — intérêt légitime (art. 6(1)(f)) ; si nous demandons des données supplémentaires — avec consentement (art. 6(1)(a)).",
-					"Analytique et amélioration du site — intérêt légitime (art. 6(1)(f)) ; pour les cookies marketing/non-essentiels — consentement (art. 6(1)(a)).",
+					"Analytique et marketing : uniquement avec votre consentement (art. 6(1)(a)).",
 					"Obligations légales — exécution d'obligations légales (art. 6(1)(c))."
 				]
 			},
@@ -520,19 +525,19 @@
 			"5": {
 				"title": "5. Avec qui nous partageons les données",
 				"list": [
-					"Prestataires de services IT (hébergement, e-mail, CRM, analytique) agissant comme sous-traitants selon des contrats de traitement.",
+					"Prestataires informatiques qui traitent les données pour notre compte : DigitalOcean (hébergement, base de données et fichiers, serveurs dans l'UE), Resend (envoi des messages des formulaires), Namecheap (messagerie).",
 					"Partenaires/sous-traitants si nécessaire pour la préparation de devis ou l'exécution de travaux (nous ne fournissons que les données minimalement nécessaires).",
 					"Autorités publiques si requis par la loi."
 				]
 			},
 			"6": {
 				"title": "6. Transferts internationaux",
-				"text": "Si les données sont transférées hors EEE, nous assurerons des garanties appropriées (ex. Clauses contractuelles types de la CE)."
+				"text": "Certains de nos prestataires ont leur siège aux États-Unis. Si des données sont transférées hors EEE, nous nous appuyons sur des garanties appropriées, notamment les clauses contractuelles types de la CE."
 			},
 			"7": {
 				"title": "7. Durée de conservation",
 				"list": [
-					"Demandes de formulaires : jusqu'à 12 mois ou plus longtemps lors d'un dialogue/contrat actif.",
+					"Demandes de formulaires : jusqu'à 6 mois, ou plus longtemps si nous avons signé un contrat ou poursuivons nos échanges.",
 					"Données des candidats : jusqu'à 6 mois (ou plus longtemps avec consentement séparé).",
 					"Données contractuelles/comptables : selon les exigences légales (5-10 ans selon le type de document).",
 					"Analytique : selon la rétention du service (ex. 14-26 mois)."
@@ -713,11 +718,6 @@
 			"keywords": "portfolio, projets de construction, projets réalisés, bâtiments résidentiels, installations commerciales"
 		}
 	},
-	"Layout": {
-		"meta": {
-			"description": "Entreprise de construction à cycle complet"
-		}
-	},
 	"Common": {
 		"accessibility": {
 			"close": "Fermer",
@@ -771,5 +771,16 @@
 		"contactPage": {
 			"contactType": "service client"
 		}
+	},
+	"FormError": {
+		"failed": "L'envoi a échoué. Votre texte est toujours dans le formulaire, réessayez ou contactez-nous directement :",
+		"tooMany": "Trop de tentatives d'affilée. Patientez 10 minutes ou contactez-nous directement :",
+		"invalid": "Vérifiez le numéro de téléphone et l'e-mail. Si tout est correct, contactez-nous directement :"
+	},
+	"NotFoundPage": {
+		"title": "Page introuvable",
+		"description": "Elle a peut-être été déplacée ou l'adresse contient une erreur. Revenez à l'accueil ou écrivez-nous.",
+		"home": "Accueil",
+		"contact": "Contact"
 	}
 }

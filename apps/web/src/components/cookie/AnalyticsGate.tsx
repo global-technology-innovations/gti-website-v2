@@ -18,8 +18,10 @@ export function AnalyticsGate() {
 		if (!consent?.analytics) return;
 
 		window.dataLayer = window.dataLayer || [];
-		window.gtag = (...args: unknown[]) => {
-			window.dataLayer!.push(args);
+		// Google читає саме об'єкт arguments, звичайний масив він ігнорує.
+		window.gtag = function () {
+			// eslint-disable-next-line prefer-rest-params
+			window.dataLayer!.push(arguments);
 		};
 
 		// 1) підключаємо скрипт

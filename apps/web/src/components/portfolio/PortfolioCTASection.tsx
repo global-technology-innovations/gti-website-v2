@@ -6,13 +6,9 @@ import { siteContact } from "@/config/site-contact";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
-interface PortfolioCTASectionProps {
-	locale: string;
-}
-
-export function PortfolioCTASection({ locale }: PortfolioCTASectionProps) {
+export function PortfolioCTASection() {
 	const t = useTranslations("PortfolioPage.CTA");
 
 	const contactMethods = [
@@ -21,7 +17,7 @@ export function PortfolioCTASection({ locale }: PortfolioCTASectionProps) {
 			title: t("contactMethods.phone.title"),
 			description: t("contactMethods.phone.description"),
 			action: t("contactMethods.phone.action"),
-			href: `tel:${siteContact.phones.ua.replace(/\s+/g, "")}`,
+			href: `tel:${siteContact.phones.sk.replace(/\s+/g, "")}`,
 		},
 		{
 			icon: "/icons/inbox.svg",
@@ -35,7 +31,7 @@ export function PortfolioCTASection({ locale }: PortfolioCTASectionProps) {
 			title: t("contactMethods.meeting.title"),
 			description: t("contactMethods.meeting.description"),
 			action: t("contactMethods.meeting.action"),
-			href: `/${locale}/contact`,
+			href: "/contact",
 		},
 	];
 

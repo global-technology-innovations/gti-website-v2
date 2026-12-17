@@ -11,7 +11,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { BarChart3, Megaphone, Settings, Shield } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
@@ -27,7 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 	});
 }
 
-export default function CookiePolicyPage() {
+export default async function CookiePolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+	setRequestLocale((await params).locale);
+
+	return <CookiePolicyContent />;
+}
+
+function CookiePolicyContent() {
 	const t = useTranslations("CookiesPage");
 	const baseCardClassName = "rounded-[28px] border-border/40 p-0 shadow-none";
 	const baseContentClassName = "p-8 md:p-10";

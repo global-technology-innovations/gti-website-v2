@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const uploads = join(here, "../apps/cms/public/uploads");
+const photos = join(here, "photos");
 const LOCALES = ["uk", "sk", "cs", "en", "de", "fr"];
 const HEADINGS = {
 	uk: ["Що ми робимо", "Корисно знати"],
@@ -15,7 +15,7 @@ const HEADINGS = {
 	de: ["Das übernehmen wir", "Gut zu wissen"],
 	fr: ["Ce que nous faisons", "Bon à savoir"],
 };
-// Фото з apps/cms/public/uploads. Чи можна їх публікувати: docs/audit/05-photo-rights.md (не в git).
+// Фото з content/photos. Чи можна їх публікувати: docs/audit/05-photo-rights.md (не в git).
 const IMAGES = {
 	putty: "shpaklevla_dlya_sten_eddaa9f1f1_1021bf0898.webp",
 	plaster: "9be225d4133dc1eaed2231fc71bcec3a4e2f77c2_41bef1406d.png",
@@ -98,7 +98,7 @@ for (const locale of LOCALES) {
 
 const services = ids.map((id, index) => {
 	const file = IMAGES[id];
-	if (!existsSync(join(uploads, file))) throw new Error(`Немає фото ${file}`);
+	if (!existsSync(join(photos, file))) throw new Error(`Немає фото ${file}`);
 	return {
 		id,
 		image: file,

@@ -1,10 +1,11 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ProjectGallery, type ProjectGalleryMediaItem } from "./ProjectGallery";
+import type { MediaFile } from "@/types/content";
+import { ProjectGallery } from "./ProjectGallery";
 
 interface ProjectDetailGallerySectionProps {
-	images: ProjectGalleryMediaItem[];
+	images: MediaFile[];
 	title: string;
 	heading: string;
 	headingHighlight: string;

@@ -9,7 +9,8 @@
     "dev": "node ./scripts/with-node.cjs turbo dev",
     "build": "node ./scripts/with-node.cjs turbo build",
     "lint": "node ./scripts/with-node.cjs turbo lint",
-    "typecheck": "node ./scripts/with-node.cjs turbo typecheck"
+    "typecheck": "node ./scripts/with-node.cjs turbo typecheck",
+    "test": "node ./scripts/with-node.cjs turbo test"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

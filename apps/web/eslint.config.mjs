@@ -1,16 +1,17 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
+import prettier from "eslint-plugin-prettier/recommended";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-	baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-	...compat.extends("next/core-web-vitals", "next/typescript", "plugin:prettier/recommended"),
+const config = [
+	{ ignores: [".next/**", "out/**", ".content/**", "next-env.d.ts"] },
+	...nextCoreWebVitals,
+	...nextTypescript,
+	prettier,
+	{
+		// Згоду читаємо з localStorage, а це можливо лише після завантаження сторінки.
+		files: ["src/components/cookie/**"],
+		rules: { "react-hooks/set-state-in-effect": "off" },
+	},
 ];
 
-export default eslintConfig;
+export default config;

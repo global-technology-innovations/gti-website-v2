@@ -1,9 +1,9 @@
 "use client";
 
 import { SharedPagination } from "@/components/shared/SharedPagination";
-import type { Job } from "@/lib/services/jobs";
+import type { Job } from "@/types/content";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { JobCard } from "./JobCard";
 
 const JOBS_PER_PAGE = 6;
@@ -21,12 +21,6 @@ export function JobsList({ jobs }: JobsListProps) {
 		const start = (page - 1) * JOBS_PER_PAGE;
 		return jobs.slice(start, start + JOBS_PER_PAGE);
 	}, [jobs, page]);
-
-	useEffect(() => {
-		if (page > totalPages) {
-			setPage(Math.max(totalPages, 1));
-		}
-	}, [page, totalPages]);
 
 	if (jobs.length === 0) {
 		return (

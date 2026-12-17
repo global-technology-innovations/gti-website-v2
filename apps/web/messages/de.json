@@ -35,11 +35,11 @@
 	"Footer": {
 		"privacy": "Datenschutzrichtlinie",
 		"cookies": "Cookie-Richtlinie",
-		"rights": "© 2025 Global Technology Innovations. Alle Rechte vorbehalten."
+		"rights": "© {year} Global Technology Innovations. Alle Rechte vorbehalten."
 	},
 	"Layout": {
 		"meta": {
-			"description": "Global Technology Innovations bietet Bauleistungen, Renovierungen, Fit-out, Projektumsetzung und Outstaffing für Wohn- und Gewerbeprojekte in der Slowakei und in Europa."
+			"description": "Bauunternehmen mit vollständigem Leistungsspektrum"
 		}
 	},
 	"HomePage": {
@@ -162,7 +162,11 @@
 			"headingHighlight": "Räume,",
 			"headingEnd": "denen man vertraut",
 			"descriptionFull": "Global Technology Innovations ist ein Bauunternehmen mit vollständigem Leistungsspektrum. Seit 2009 realisieren wir Wohn-, Gewerbe- und Industrieprojekte und sichern dabei konstante Qualität, Sicherheit und Termintreue.",
-			"badges": ["Schlüsselfertige Komplettlösungen", "Qualitätskontrolle in jeder Phase", "Effizienz in jedem Projekt"]
+			"badges": [
+				"Schlüsselfertige Komplettlösungen",
+				"Qualitätskontrolle in jeder Phase",
+				"Effizienz in jedem Projekt"
+			]
 		},
 		"OurValues": {
 			"description": "Unsere Grundwerte prägen die Unternehmenskultur und bestimmen die Qualität unserer Dienstleistungen.",
@@ -241,7 +245,8 @@
 			"title": "Karriere - Arbeiten Sie mit uns",
 			"description": "Suchen Sie eine Arbeit im Bauwesen? Sehen Sie sich die aktuellen offenen Stellen bei Global Technology Innovations an und werden Sie Teil unseres Teams.",
 			"keywords": "karriere, jobs, stellenangebote, bauwesen, beschäftigung"
-		}
+		},
+		"salary": "Grundgehalt"
 	},
 	"BlogPage": {
 		"title": "Bauartikel",
@@ -355,7 +360,7 @@
 		"namePlaceholder": "Ihr Name *",
 		"nameError": "Name ist erforderlich",
 		"phoneErrorRequired": "Telefonnummer ist erforderlich",
-		"phoneErrorPattern": "Ungültiges Telefonnummernformat",
+		"phoneErrorPattern": "Ungültige Nummer. Wählen Sie ein Land oder beginnen Sie mit der Vorwahl, zum Beispiel +49",
 		"emailPlaceholder": "E-Mail *",
 		"emailErrorRequired": "E-Mail ist erforderlich",
 		"emailError": "Ungültiges E-Mail-Format",
@@ -379,16 +384,16 @@
 		"namePlaceholder": "Ihr Name *",
 		"nameError": "Name ist erforderlich",
 		"phoneErrorRequired": "Telefonnummer ist erforderlich",
-		"phoneErrorPattern": "Ungültiges Telefonnummernformat",
+		"phoneErrorPattern": "Ungültige Nummer. Wählen Sie ein Land oder beginnen Sie mit der Vorwahl, zum Beispiel +49",
 		"emailPlaceholder": "E-Mail",
 		"emailError": "Ungültiges E-Mail-Format",
 		"coverPlaceholder": "Anschreiben *",
 		"coverError": "Anschreiben ist erforderlich",
 		"fileInput": {
-			"dragDropText": "Ziehen Sie Ihren Lebenslauf hierher oder klicken Sie zum Durchsuchen",
+			"dragDropText": "Ziehen Sie Ihren Lebenslauf hierher oder klicken Sie zur Auswahl (PDF, bis 5 MB)",
 			"fileSelected": "Datei ausgewählt: {fileName}",
-			"fileTooLarge": "Datei ist zu groß (max. 10MB)",
-			"invalidFileType": "Bitte wählen Sie eine PDF-, DOC- oder DOCX-Datei"
+			"fileTooLarge": "Datei ist zu groß (bis 5 MB)",
+			"invalidFileType": "Bitte wählen Sie eine PDF-Datei"
 		},
 		"privacyConsentStart": "Ich stimme der Verarbeitung meiner personenbezogenen Daten gemäß der",
 		"privacyConsentEnd": "zu",
@@ -396,12 +401,12 @@
 		"privacyError": "Sie müssen der Datenschutzrichtlinie zustimmen",
 		"submitButton": "Bewerbung einreichen",
 		"sendingButton": "Wird gesendet...",
-		"errorMessage": "Bewerbung fehlgeschlagen:",
 		"success": {
 			"title": "Bewerbung gesendet!",
 			"message": "Vielen Dank für Ihre Bewerbung. Wir werden uns bald bei Ihnen melden."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"phonePlaceholder": "+___ __ ___ __ __",
+		"cvNotDelivered": "Ihre Bewerbung ist angekommen, die Datei mit dem Lebenslauf jedoch nicht. Bitte senden Sie sie an {email}."
 	},
 	"CookiesPage": {
 		"Hero": {
@@ -488,8 +493,8 @@
 	},
 	"PrivacyPolicy": {
 		"title": "Datenschutzrichtlinie",
-		"updated": "Aktualisiert: 19. August 2025",
-		"intro": "Diese Datenschutzrichtlinie beschreibt, wie Global Technology Innovations s. r. o., ID: 57 066 566, mit Sitz in Jenisejská 45A, 040 12 Košice-Nad Jazerom (im Folgenden 'Unternehmen', 'wir'), personenbezogene Daten von Website-Besuchern innovations.sk gemäß der Datenschutz-Grundverordnung (DSGVO) verarbeitet.",
+		"updated": "Aktualisiert: 17. Dezember 2026",
+		"intro": "Diese Datenschutzrichtlinie beschreibt, wie Global Technology Innovations s. r. o., ID: 57 066 566, mit Sitz in Jenisejská 45A, 040 12 Košice-Nad Jazerom (im Folgenden 'Unternehmen', 'wir'), personenbezogene Daten von Website-Besuchern www.global-technology-innovations.com gemäß der Datenschutz-Grundverordnung (DSGVO) verarbeitet.",
 		"sections": {
 			"1": {
 				"title": "1. Wer wir sind und Kontakte",
@@ -499,9 +504,9 @@
 				"title": "2. Welche Daten wir sammeln",
 				"list": [
 					"Formulardaten (Kontakt/Kostenvoranschlag/Anrufbestellung): Name, E-Mail, Telefon, Nachrichteninhalt und zugehörige Metadaten.",
-					"Bewerberdaten (Karriereformular): Lebenslauf/Portfolio, Erfahrung, Kontaktdaten.",
+					"Bewerberdaten (Karriereformular): Name, Telefon, E-Mail, Anschreiben und Lebenslauf. Die Datei mit dem Lebenslauf speichert die Website nicht, sie geht direkt an unser Postfach.",
 					"Technische Daten: IP-Adresse, Browser-Typ/-Version, Spracheinstellungen, Seiten, Zugriffszeit, Cookies.",
-					"Analytik: Anonymisierte Besuchsstatistiken (z.B. Google Analytics, Plausible usw.)."
+					"Analytik: Besuchsstatistiken, nur wenn Sie Analyse-Cookies zugestimmt haben."
 				]
 			},
 			"3": {
@@ -509,7 +514,7 @@
 				"list": [
 					"Beantwortung von Anfragen/Kostenvoranschlägen — Vertragserfüllung oder Schritte zu dessen Abschluss (Art. 6(1)(b) DSGVO) sowie unser berechtigtes Interesse an effektiver Kommunikation (Art. 6(1)(f)).",
 					"Personalrekrutierung — berechtigtes Interesse (Art. 6(1)(f)); bei Anfrage zusätzlicher Daten — mit Einwilligung (Art. 6(1)(a)).",
-					"Analytik und Website-Verbesserung — berechtigtes Interesse (Art. 6(1)(f)); für Marketing-/nicht-wesentliche Cookies — Einwilligung (Art. 6(1)(a)).",
+					"Analytik und Marketing: nur mit Ihrer Einwilligung (Art. 6(1)(a)).",
 					"Rechtliche Verpflichtungen — Erfüllung gesetzlicher Verpflichtungen (Art. 6(1)(c))."
 				]
 			},
@@ -520,19 +525,19 @@
 			"5": {
 				"title": "5. Mit wem wir Daten teilen",
 				"list": [
-					"IT-Dienstleister (Hosting, E-Mail, CRM, Analytik), die als Auftragsverarbeiter nach Verarbeitungsverträgen handeln.",
+					"IT-Dienstleister, die Daten in unserem Auftrag verarbeiten: DigitalOcean (Hosting, Datenbank und Dateien, Server in der EU), Resend (Versand der Nachrichten aus Formularen), Namecheap (E-Mail-Postfach).",
 					"Partner/Subunternehmer, falls für Kostenvoranschlagserstellung oder Arbeitsausführung erforderlich (wir geben nur minimal notwendige Daten weiter).",
 					"Behörden, falls gesetzlich vorgeschrieben."
 				]
 			},
 			"6": {
 				"title": "6. Internationale Übertragungen",
-				"text": "Falls Daten außerhalb des EWR übertragen werden, stellen wir angemessene Garantien sicher (z.B. EU-Standardvertragsklauseln)."
+				"text": "Einige unserer Dienstleister haben ihren Sitz in den USA. Werden Daten außerhalb des EWR übertragen, stützen wir uns auf angemessene Garantien, insbesondere die EU-Standardvertragsklauseln."
 			},
 			"7": {
 				"title": "7. Speicherdauer",
 				"list": [
-					"Formularanfragen: bis zu 12 Monate oder länger bei aktivem Dialog/Vertrag.",
+					"Formularanfragen: bis zu 6 Monate oder länger, wenn wir einen Vertrag geschlossen haben oder weiter in Kontakt stehen.",
 					"Bewerberdaten: bis zu 6 Monate (oder länger mit separater Einwilligung).",
 					"Vertrags-/Buchhaltungsdaten: nach gesetzlichen Anforderungen (5-10 Jahre je nach Dokumenttyp).",
 					"Analytik: nach Service-Retention (z.B. 14-26 Monate)."
@@ -713,11 +718,6 @@
 			"keywords": "portfolio, bauprojekte, realisierte projekte, wohngebäude, gewerbeobjekte"
 		}
 	},
-	"Layout": {
-		"meta": {
-			"description": "Bauunternehmen mit vollständigem Leistungsspektrum"
-		}
-	},
 	"Common": {
 		"accessibility": {
 			"close": "Schließen",
@@ -771,5 +771,16 @@
 		"contactPage": {
 			"contactType": "Kundendienst"
 		}
+	},
+	"FormError": {
+		"failed": "Senden fehlgeschlagen. Ihr Text steht noch im Formular. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt:",
+		"tooMany": "Zu viele Versuche hintereinander. Bitte warten Sie 10 Minuten oder kontaktieren Sie uns direkt:",
+		"invalid": "Bitte prüfen Sie Telefonnummer und E-Mail. Wenn alles stimmt, kontaktieren Sie uns direkt:"
+	},
+	"NotFoundPage": {
+		"title": "Seite nicht gefunden",
+		"description": "Vielleicht wurde sie verschoben oder die Adresse enthält einen Fehler. Gehen Sie zur Startseite oder schreiben Sie uns.",
+		"home": "Zur Startseite",
+		"contact": "Kontakt"
 	}
 }

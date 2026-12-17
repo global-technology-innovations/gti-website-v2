@@ -8,7 +8,7 @@ import {
 	generatePageMetadata,
 } from "@/components";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
@@ -24,7 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 	});
 }
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+	setRequestLocale((await params).locale);
+
+	return <PrivacyPolicyContent />;
+}
+
+function PrivacyPolicyContent() {
 	const t = useTranslations("PrivacyPolicy");
 
 	const sections = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];

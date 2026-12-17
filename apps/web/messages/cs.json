@@ -35,11 +35,11 @@
 	"Footer": {
 		"privacy": "Zásady ochrany osobních údajů",
 		"cookies": "Zásady cookies",
-		"rights": "© 2025 Global Technology Innovations. Všechna práva vyhrazena."
+		"rights": "© {year} Global Technology Innovations. Všechna práva vyhrazena."
 	},
 	"Layout": {
 		"meta": {
-			"description": "Global Technology Innovations poskytuje stavební práce, rekonstrukce, fit-out, realizaci projektů a outstaffing pro rezidenční i komerční prostory na Slovensku a v celé Evropě."
+			"description": "Stavební společnost s kompletním cyklem služeb"
 		}
 	},
 	"HomePage": {
@@ -162,7 +162,11 @@
 			"headingHighlight": "prostory,",
 			"headingEnd": "kterým lidé důvěřují",
 			"descriptionFull": "Global Technology Innovations je stavební společnost s kompletním cyklem služeb. Od roku 2009 realizujeme rezidenční, komerční i průmyslové projekty a zajišťujeme stabilní kvalitu, bezpečnost a dodržování termínů.",
-			"badges": ["Komplexní řešení na klíč", "Kontrola kvality v každé fázi", "Efektivita v každém projektu"]
+			"badges": [
+				"Komplexní řešení na klíč",
+				"Kontrola kvality v každé fázi",
+				"Efektivita v každém projektu"
+			]
 		},
 		"OurValues": {
 			"description": "Naše základní hodnoty formují firemní kulturu a určují kvalitu našich služeb.",
@@ -241,7 +245,8 @@
 			"title": "Kariéra - Pracujte s námi",
 			"description": "Hledáte práci ve stavebnictví? Podívejte se na aktuální volné pozice v Global Technology Innovations a staňte se součástí našeho týmu.",
 			"keywords": "kariéra, práce, volné pozice, stavebnictví, zaměstnání"
-		}
+		},
+		"salary": "Základní mzda"
 	},
 	"BlogPage": {
 		"title": "Stavební články",
@@ -355,7 +360,7 @@
 		"namePlaceholder": "Vaše jméno *",
 		"nameError": "Jméno je povinné",
 		"phoneErrorRequired": "Telefon je povinný",
-		"phoneErrorPattern": "Neplatný formát telefonního čísla",
+		"phoneErrorPattern": "Neplatné číslo. Vyberte zemi nebo začněte předvolbou, například +420",
 		"emailPlaceholder": "E-mail *",
 		"emailErrorRequired": "Email je povinný",
 		"emailError": "Neplatný formát e-mailu",
@@ -379,16 +384,16 @@
 		"namePlaceholder": "Vaše jméno *",
 		"nameError": "Jméno je povinné",
 		"phoneErrorRequired": "Telefon je povinný",
-		"phoneErrorPattern": "Neplatný formát telefonního čísla",
+		"phoneErrorPattern": "Neplatné číslo. Vyberte zemi nebo začněte předvolbou, například +420",
 		"emailPlaceholder": "E-mail",
 		"emailError": "Neplatný formát e-mailu",
 		"coverPlaceholder": "Motivační dopis *",
 		"coverError": "Motivační dopis je povinný",
 		"fileInput": {
-			"dragDropText": "Přetáhněte svůj životopis sem nebo klikněte pro procházení",
+			"dragDropText": "Přetáhněte svůj životopis sem nebo klikněte pro výběr (PDF, do 5 MB)",
 			"fileSelected": "Soubor vybrán: {fileName}",
-			"fileTooLarge": "Soubor je příliš velký (max 10MB)",
-			"invalidFileType": "Prosím vyberte soubor PDF, DOC nebo DOCX"
+			"fileTooLarge": "Soubor je příliš velký (do 5 MB)",
+			"invalidFileType": "Prosím vyberte soubor PDF"
 		},
 		"privacyConsentStart": "Souhlasím se zpracováním mých osobních údajů v souladu s",
 		"privacyConsentEnd": "",
@@ -396,12 +401,12 @@
 		"privacyError": "Musíte souhlasit se zásadami ochrany osobních údajů",
 		"submitButton": "Odeslat přihlášku",
 		"sendingButton": "Odesílání...",
-		"errorMessage": "Přihláška selhala:",
 		"success": {
 			"title": "Přihláška odeslána!",
 			"message": "Děkujeme za vaši přihlášku. Brzy vás budeme kontaktovat."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"phonePlaceholder": "+___ __ ___ __ __",
+		"cvNotDelivered": "Žádost jsme přijali, ale soubor se životopisem nedorazil. Pošlete ho prosím na {email}."
 	},
 	"CookiesPage": {
 		"Hero": {
@@ -488,8 +493,8 @@
 	},
 	"PrivacyPolicy": {
 		"title": "Zásady ochrany osobních údajů",
-		"updated": "Aktualizováno: 19. srpna 2025",
-		"intro": "Tyto Zásady ochrany osobních údajů popisují, jak Global Technology Innovations s. r. o., IČO: 57 066 566, se sídlem Jenisejská 45A, 040 12 Košice-Nad Jazerom (dále jen 'Společnost', 'my'), zpracovává osobní údaje návštěvníků stránky innovations.sk v souladu s Obecným nařízením o ochraně údajů (GDPR).",
+		"updated": "Aktualizováno: 17. prosince 2026",
+		"intro": "Tyto Zásady ochrany osobních údajů popisují, jak Global Technology Innovations s. r. o., IČO: 57 066 566, se sídlem Jenisejská 45A, 040 12 Košice-Nad Jazerom (dále jen 'Společnost', 'my'), zpracovává osobní údaje návštěvníků stránky www.global-technology-innovations.com v souladu s Obecným nařízením o ochraně údajů (GDPR).",
 		"sections": {
 			"1": {
 				"title": "1. Kdo jsme a kontakty",
@@ -499,9 +504,9 @@
 				"title": "2. Jaké údaje sbíráme",
 				"list": [
 					"Údaje z formulářů (kontakt/žádost o odhad/objednávka hovoru): jméno, e-mail, telefon, obsah zprávy a související metadata.",
-					"Údaje kandidátů (formulář 'Kariéra'): životopis/portfolio, zkušenosti, kontaktní údaje.",
+					"Údaje kandidátů (formulář 'Kariéra'): jméno, telefon, e-mail, průvodní dopis a životopis. Soubor se životopisem stránka neukládá, přijde přímo na náš e-mail.",
 					"Technické údaje: IP adresa, typ/verze prohlížeče, jazykové nastavení, stránky, čas přístupu, cookies.",
-					"Analytika: anonymizovaná statistika návštěvnosti (např. Google Analytics, Plausible apod.)."
+					"Analytika: statistika návštěvnosti, pouze pokud jste souhlasili s analytickými cookies."
 				]
 			},
 			"3": {
@@ -509,7 +514,7 @@
 				"list": [
 					"Odpovědi na dotazy/odhady — plnění smlouvy nebo kroky k jejímu uzavření (čl. 6(1)(b) GDPR), jakož i náš oprávněný zájem na efektivní komunikaci (čl. 6(1)(f)).",
 					"Výběr personálu — oprávněný zájem (čl. 6(1)(f)); pokud žádáme dodatečné údaje — se souhlasem (čl. 6(1)(a)).",
-					"Analytika a zlepšování stránky — oprávněný zájem (čl. 6(1)(f)); pro marketingové/nepovinné cookies — souhlas (čl. 6(1)(a)).",
+					"Analytika a marketing: pouze s Vaším souhlasem (čl. 6(1)(a)).",
 					"Právní povinnosti — plnění zákonných povinností (čl. 6(1)(c))."
 				]
 			},
@@ -520,19 +525,19 @@
 			"5": {
 				"title": "5. S kým sdílíme údaje",
 				"list": [
-					"Poskytovatelé IT služeb (hosting, e-mail, CRM, analytika), kteří jednají jako zpracovatelé podle smluv o zpracování.",
+					"Poskytovatelé IT služeb, kteří zpracovávají údaje naším jménem: DigitalOcean (hosting, databáze a soubory, servery v EU), Resend (odesílání zpráv z formulářů), Namecheap (e-mailová schránka).",
 					"Partneři/subdodavatelé, pokud je to potřebné pro přípravu odhadu nebo provedení prací (poskytujeme pouze minimálně nutné údaje).",
 					"Státní orgány, pokud to vyžaduje zákon."
 				]
 			},
 			"6": {
 				"title": "6. Mezinárodní přenosy",
-				"text": "Pokud se údaje přenášejí mimo EHP, zajistíme odpovídající záruky (např. Standardní smluvní doložky EK)."
+				"text": "Část našich poskytovatelů sídlí v USA. Pokud se údaje přenášejí mimo EHP, opíráme se o odpovídající záruky, zejména Standardní smluvní doložky EK."
 			},
 			"7": {
 				"title": "7. Doba uchovávání",
 				"list": [
-					"Dotazy z formulářů: do 12 měsíců nebo déle při aktivním dialogu/kontraktu.",
+					"Dotazy z formulářů: do 6 měsíců nebo déle, pokud jsme uzavřeli smlouvu nebo pokračujeme v komunikaci.",
 					"Údaje kandidátů: do 6 měsíců (nebo déle se samostatným souhlasem).",
 					"Smluvní/účetní údaje: podle zákonných požadavků (5-10 let v závislosti na typu dokumentu).",
 					"Analytika: podle retention ve službě (např. 14-26 měsíců)."
@@ -713,11 +718,6 @@
 			"keywords": "portfolio, stavební projekty, realizované projekty, bytové domy, komerční objekty"
 		}
 	},
-	"Layout": {
-		"meta": {
-			"description": "Stavební společnost s kompletním cyklem služeb"
-		}
-	},
 	"Common": {
 		"accessibility": {
 			"close": "Zavřít",
@@ -771,5 +771,16 @@
 		"contactPage": {
 			"contactType": "zákaznická podpora"
 		}
+	},
+	"FormError": {
+		"failed": "Odeslání se nezdařilo. Text zůstal ve formuláři, zkuste to znovu nebo nás kontaktujte přímo:",
+		"tooMany": "Příliš mnoho pokusů za sebou. Počkejte 10 minut nebo nás kontaktujte přímo:",
+		"invalid": "Zkontrolujte prosím telefonní číslo a e-mail. Pokud je vše správně, kontaktujte nás přímo:"
+	},
+	"NotFoundPage": {
+		"title": "Stránka nebyla nalezena",
+		"description": "Možná byla přesunuta nebo je v adrese chyba. Přejděte na úvodní stránku nebo nám napište.",
+		"home": "Na úvod",
+		"contact": "Kontakt"
 	}
 }

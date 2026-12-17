@@ -13,16 +13,15 @@ import {
 	generatePageMetadata,
 } from "@/components";
 import { siteContact } from "@/config/site-contact";
-import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { generateDynamicHreflangUrls } from "@/lib/localizedSeo";
-import { getBlogArticleBySlug, getBlogArticles, getRelatedBlogArticles } from "@/lib/services/blog";
+import { getContent, getStaticSlugs } from "@/lib/content";
+import { formatDay } from "@/lib/dates";
+import { generateEntryHreflang } from "@/lib/entryPaths";
+import { getShareImage } from "@/lib/media";
 import { DETAIL_CONTENT_CLASSNAMES } from "@/lib/detailContentClassNames";
 import renderRichText from "@/lib/renderRichText";
-import { StrapiFetchError } from "@/lib/strapi";
-import { format } from "date-fns";
-import { cs, de, enUS, fr, sk, uk } from "date-fns/locale";
-import { getTranslations } from "next-intl/server";
+import type { BlogArticle } from "@/types/content";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { FaFacebook, FaTiktok, FaWhatsapp } from "react-icons/fa";
 
@@ -32,42 +31,22 @@ const socialIcons = {
 	tiktok: FaTiktok,
 };
 
-const localeMap = {
-	uk,
-	sk,
-	cs,
-	en: enUS,
-	fr,
-	de,
-};
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-	const paramsByLocale = await Promise.all(
-		routing.locales.map(async (locale) => {
-			try {
-				const articles = await getBlogArticles(locale);
+export const generateStaticParams = () => getStaticSlugs("articles");
 
-				return articles.map((article) => ({
-					locale,
-					slug: article.slug,
-				}));
-			} catch (error) {
-				if (error instanceof StrapiFetchError && error.status >= 500) {
-					console.error(`Skipping blog static params generation for locale "${locale}" because Strapi returned ${error.status}.`);
-					return [];
-				}
+const findArticle = (locale: string, slug: string) => getContent(locale).articles.find((article) => article.slug === slug);
 
-				throw error;
-			}
-		})
-	);
-
-	return paramsByLocale.flat();
-}
+/** Спершу статті з тієї самої категорії, потім решта. */
+const getRelatedArticles = (current: BlogArticle, locale: string) =>
+	getContent(locale)
+		.articles.filter((article) => article.id !== current.id)
+		.sort((a, b) => Number(b.category?.id === current.category?.id) - Number(a.category?.id === current.category?.id))
+		.slice(0, 6);
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
 	const { locale, slug } = await params;
-	const article = await getBlogArticleBySlug(slug, locale);
+	const article = findArticle(locale, slug);
 
 	if (!article) {
 		return {
@@ -82,27 +61,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 		title: article.title,
 		description: article.excerpt,
 		canonicalUrl: generateCanonicalUrl(locale, `/blog/${article.slug}`),
-		hreflang: generateDynamicHreflangUrls({
-			kind: "blog",
-			currentLocale: locale,
-			currentSlug: article.slug,
-			currentId: article.id,
-			currentTitle: article.title,
-			localizations: article.localizations,
-		}),
+		hreflang: generateEntryHreflang("/blog", article.translations),
 		locale,
-		ogImage: article.image || "/opengraph-image",
+		ogImage: getShareImage(article.image),
 		openGraphType: "article",
-		publishedTime: article.publishedAt,
+		publishedTime: article.date,
 		modifiedTime: article.updatedAt,
 	});
 }
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
 	const { locale, slug } = await params;
-	const [article, allArticles, tNav, tContact] = await Promise.all([
-		getBlogArticleBySlug(slug, locale),
-		getBlogArticles(locale),
+	setRequestLocale(locale);
+
+	const article = findArticle(locale, slug);
+	const [tNav, tContact] = await Promise.all([
 		getTranslations({ locale, namespace: "Header.nav" }),
 		getTranslations({ locale, namespace: "ContactPage.contacts" }),
 	]);
@@ -111,12 +84,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
 		notFound();
 	}
 
-	const publishedAt = article.publishedAt
-		? format(new Date(article.publishedAt), "d MMMM yyyy", {
-				locale: localeMap[locale as keyof typeof localeMap] || uk,
-			})
-		: "";
-	const relatedArticles = getRelatedBlogArticles(allArticles, article.slug, article.category?.id);
 	const canonicalUrl = generateCanonicalUrl(locale, `/blog/${article.slug}`);
 
 	return (
@@ -126,8 +93,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
 					title: article.title,
 					description: article.excerpt,
 					url: canonicalUrl,
-					image: article.image || undefined,
-					publishedAt: article.publishedAt,
+					image: getShareImage(article.image),
+					publishedAt: article.date,
 					modifiedAt: article.updatedAt,
 					category: article.category?.name || undefined,
 				}}
@@ -162,7 +129,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
 					<div className="mt-6 flex flex-col items-center justify-between gap-6 sm:flex-row">
 						<div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-2">
 							{article.category ? <Badge variant="secondaryDark">{article.category.name}</Badge> : null}
-							{publishedAt ? <Badge variant="white">{publishedAt}</Badge> : null}
+							<Badge variant="white">{formatDay(article.date, locale)}</Badge>
 						</div>
 						<div className="flex items-center gap-3">
 							{siteContact.socials.map((social) => {
@@ -194,7 +161,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
 				</section>
 			) : null}
 
-			<BlogRelatedSection articles={relatedArticles} />
+			<BlogRelatedSection articles={getRelatedArticles(article, locale)} />
 		</>
 	);
 }

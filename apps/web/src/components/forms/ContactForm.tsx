@@ -5,14 +5,17 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "@/i18n/navigation";
+import type { SubmissionError } from "@/hooks/useSubmission";
+import { isPhoneNumber } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { FormError } from "./FormError";
 import PhoneInputField from "./PhoneInputField";
 
-export function ContactForm({ onSubmitAction, isSubmitting, className = "", variant = "default" }: ContactFormProps) {
+export function ContactForm({ onSubmitAction, isSubmitting, error, className = "", variant = "default" }: ContactFormProps) {
 	const t = useTranslations("ContactForm");
 	const privacyId = useId();
 	const isApplicationVariant = variant === "application";
@@ -63,6 +66,7 @@ export function ContactForm({ onSubmitAction, isSubmitting, className = "", vari
 				id="contact-name"
 				placeholder={t("namePlaceholder")}
 				aria-invalid={!!errors.name}
+				maxLength={200}
 				{...register("name", { required: t("nameError") })}
 				className={cn(fieldClassName, fieldStateClassName(!!errors.name))}
 			/>
@@ -78,7 +82,7 @@ export function ContactForm({ onSubmitAction, isSubmitting, className = "", vari
 				control={control}
 				rules={{
 					required: t("phoneErrorRequired"),
-					validate: (value) => (value && value.length >= 10) || t("phoneErrorPattern"),
+					validate: async (value) => (await isPhoneNumber(value)) || t("phoneErrorPattern"),
 				}}
 				render={({ field }) => (
 					<PhoneInputField
@@ -124,6 +128,7 @@ export function ContactForm({ onSubmitAction, isSubmitting, className = "", vari
 				id="contact-message"
 				placeholder={t("messagePlaceholder")}
 				aria-invalid={!!errors.message}
+				maxLength={5000}
 				{...register("message", { required: t("messageError") })}
 				className={cn(
 					isApplicationVariant
@@ -187,6 +192,8 @@ export function ContactForm({ onSubmitAction, isSubmitting, className = "", vari
 				</p>
 			)}
 
+			{error ? <FormError error={error} /> : null}
+
 			{/* Submit */}
 			<Button
 				variant="secondary"
@@ -204,6 +211,7 @@ export function ContactForm({ onSubmitAction, isSubmitting, className = "", vari
 interface ContactFormProps {
 	onSubmitAction: (data: FormData, reset: () => void) => void;
 	isSubmitting?: boolean;
+	error?: SubmissionError | null;
 	className?: string;
 	variant?: "default" | "application";
 }

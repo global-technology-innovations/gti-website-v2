@@ -1,6 +1,6 @@
 import { BlogArchiveSection, CallToActionSection, generateCanonicalUrl, generateHreflangUrls, generatePageMetadata } from "@/components";
-import { getBlogArticles, getBlogCategories } from "@/lib/services/blog";
-import { getTranslations } from "next-intl/server";
+import { getContent, getFilledSections } from "@/lib/content";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
@@ -12,17 +12,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 		keywords: t("keywords"),
 		canonicalUrl: generateCanonicalUrl(locale, "/blog"),
 		hreflang: generateHreflangUrls("/blog"),
+		noIndex: !getFilledSections(locale).blog,
 		locale,
 	});
 }
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
-	const [t, articles, categories] = await Promise.all([
-		getTranslations({ locale, namespace: "BlogPage" }),
-		getBlogArticles(locale),
-		getBlogCategories(locale),
-	]);
+	setRequestLocale(locale);
+
+	const t = await getTranslations({ locale, namespace: "BlogPage" });
+	const { articles } = getContent(locale);
 
 	return (
 		<>
@@ -34,7 +34,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 					<p className="mt-4 text-center text-primary-foreground">{t("description")}</p>
 				</div>
 			</div>
-			<BlogArchiveSection articles={articles} categories={categories} />
+			<BlogArchiveSection articles={articles} />
 			<CallToActionSection />
 		</>
 	);

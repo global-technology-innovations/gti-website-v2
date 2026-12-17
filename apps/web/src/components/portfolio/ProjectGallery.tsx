@@ -1,10 +1,10 @@
 "use client";
 
-import { STRAPI_API_URL } from "@/lib/api";
+import { CmsImage } from "@/components/ui/cms-image";
 import { cn } from "@/lib/utils";
+import type { MediaFile } from "@/types/content";
 import { Play, ZoomIn } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { useState } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -15,25 +15,10 @@ import Lightbox from "yet-another-react-lightbox";
 import Video from "yet-another-react-lightbox/plugins/video";
 import "yet-another-react-lightbox/styles.css";
 
-export interface ProjectGalleryMediaItem {
-	id: number;
-	attributes: {
-		url: string;
-		alternativeText?: string;
-		width: number;
-		height: number;
-		mime: string;
-		formats?: {
-			large?: { url: string };
-			medium?: { url: string };
-			small?: { url: string };
-			thumbnail?: { url: string };
-		};
-	};
-}
+const isVideo = (item: MediaFile) => item.mime.startsWith("video/");
 
 interface ProjectGalleryProps {
-	images: ProjectGalleryMediaItem[];
+	images: MediaFile[];
 	title: string;
 	navigationPrevEl: string;
 	navigationNextEl: string;
@@ -44,54 +29,31 @@ export function ProjectGallery({ images, title, navigationPrevEl, navigationNext
 	const [index, setIndex] = useState(0);
 	const tMedia = useTranslations("Media");
 
-	const getMediaDimensions = (image: ProjectGalleryMediaItem) => ({
-		width: image.attributes.width || 1280,
-		height: image.attributes.height || 720,
-	});
-
-	const getImageUrl = (image: ProjectGalleryMediaItem, size: "full" | "large" | "medium" = "medium") => {
-		let url = image.attributes.url;
-
-		if (size === "large" && image.attributes.formats?.large) {
-			url = image.attributes.formats.large.url;
-		} else if (size === "medium" && image.attributes.formats?.medium) {
-			url = image.attributes.formats.medium.url;
-		}
-
-		return url.startsWith("http") ? url : `${STRAPI_API_URL.replace("/api", "")}${url}`;
-	};
-
 	if (!images || images.length === 0) {
 		return null;
 	}
 
 	// Prepare slides for lightbox (images and videos)
-	const slides = images.map((image) => {
-		const isVideo = image.attributes.mime.startsWith("video/");
-		const fullUrl = getImageUrl(image, "full");
-		const { width, height } = getMediaDimensions(image);
-
-		if (isVideo) {
-			return {
-				type: "video" as const,
-				width,
-				height,
-				sources: [
-					{
-						src: fullUrl,
-						type: image.attributes.mime,
-					},
-				],
-			};
-		}
-
-		return {
-			src: fullUrl,
-			alt: image.attributes.alternativeText || title,
-			width: image.attributes.width,
-			height: image.attributes.height,
-		};
-	});
+	const slides = images.map((item) =>
+		isVideo(item)
+			? {
+					type: "video" as const,
+					width: item.width ?? 1280,
+					height: item.height ?? 720,
+					sources: [{ src: item.src, type: item.mime }],
+				}
+			: {
+					src: item.src,
+					alt: item.alt || title,
+					width: item.width ?? undefined,
+					height: item.height ?? undefined,
+					srcSet: item.sources.map(({ src, width }) => ({
+						src,
+						width,
+						height: Math.round((width * (item.height ?? 1)) / (item.width ?? 1)),
+					})),
+				}
+	);
 
 	return (
 		<>
@@ -107,9 +69,6 @@ export function ProjectGallery({ images, title, navigationPrevEl, navigationNext
 				className="!overflow-visible !pb-10 [&_.swiper-pagination]:!bottom-0 md:[&_.swiper-pagination]:hidden [&_.swiper-pagination-bullet]:!mx-1 [&_.swiper-pagination-bullet]:!h-1.5 [&_.swiper-pagination-bullet]:!w-1.5 [&_.swiper-pagination-bullet]:!bg-primary [&_.swiper-pagination-bullet]:!opacity-30 [&_.swiper-pagination-bullet-active]:!opacity-100"
 			>
 				{images.map((image, i) => {
-					const imageUrl = getImageUrl(image, "medium");
-					const isVideo = image.attributes.mime.startsWith("video/");
-
 					return (
 						<SwiperSlide key={image.id} className="!h-auto !w-[86vw] sm:!w-[62vw] lg:!w-[492px]">
 							<button
@@ -121,30 +80,30 @@ export function ProjectGallery({ images, title, navigationPrevEl, navigationNext
 									setIndex(i);
 									setOpen(true);
 								}}
-								aria-label={image.attributes.alternativeText || tMedia("mediaThumbnail", { index: i + 1 })}
+								aria-label={image.alt || tMedia("mediaThumbnail", { index: i + 1 })}
 							>
 								<div className="relative aspect-[492/320] w-full">
-									{isVideo ? (
+									{isVideo(image) ? (
 										<video
-											src={imageUrl}
+											src={`${image.src}#t=0.1`}
 											className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
 											muted
 											playsInline
 											preload="metadata"
 										/>
 									) : (
-										<Image
-											src={imageUrl}
-											alt={image.attributes.alternativeText || `${title} - ${tMedia("thumbnail", { index: i + 1 })}`}
+										<CmsImage
+											image={image}
+											alt={`${title} - ${tMedia("thumbnail", { index: i + 1 })}`}
 											fill
-											className="object-cover transition-transform duration-500 group-hover:scale-105"
 											sizes="(max-width: 640px) 86vw, (max-width: 1024px) 62vw, 492px"
+											className="object-cover transition-transform duration-500 group-hover:scale-105"
 										/>
 									)}
 								</div>
 
 								<div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-primary/0 transition-colors duration-300 group-hover:bg-primary/10">
-									{isVideo ? (
+									{isVideo(image) ? (
 										<div className="flex size-16 items-center justify-center rounded-full bg-card/85 text-secondary shadow-sm">
 											<Play className="ml-1 size-7 fill-current" />
 										</div>

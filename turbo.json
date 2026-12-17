@@ -6,13 +6,23 @@
       "persistent": true
     },
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": [".next/**", "dist/**", "build/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "out/**",
+        "dist/**"
+      ],
+      "cache": false
     },
     "lint": {
       "outputs": []
     },
     "typecheck": {
+      "outputs": []
+    },
+    "test": {
+      "cache": false,
       "outputs": []
     }
   }

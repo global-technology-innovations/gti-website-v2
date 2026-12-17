@@ -4,7 +4,8 @@ import { ContactForm, type FormData } from "@/components/forms/ContactForm";
 import { SuccessMessage } from "@/components/forms/SuccessMessage";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { useSendContactForm } from "@/queries/useSendContactForm";
+import { useSubmission } from "@/hooks/useSubmission";
+import { sendContactForm } from "@/lib/forms";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -15,20 +16,17 @@ export default function ContactModal({ triggerText, className }: ContactModalPro
 	const [open, setOpen] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
 
-	const mutation = useSendContactForm();
+	const { submit, isPending, error } = useSubmission(sendContactForm);
 
-	const handleSubmit = (data: FormData, reset: () => void) => {
-		mutation.mutate(data, {
-			onSuccess: () => {
-				reset();
-				setIsSubmitted(true);
+	const handleSubmit = async (data: FormData, reset: () => void) => {
+		if (!(await submit(data))) return;
 
-				setTimeout(() => {
-					setIsSubmitted(false);
-					setOpen(false);
-				}, 6000);
-			},
-		});
+		reset();
+		setIsSubmitted(true);
+		setTimeout(() => {
+			setIsSubmitted(false);
+			setOpen(false);
+		}, 6000);
 	};
 
 	return (
@@ -51,7 +49,8 @@ export default function ContactModal({ triggerText, className }: ContactModalPro
 				) : (
 					<ContactForm
 						onSubmitAction={handleSubmit}
-						isSubmitting={mutation.isPending}
+						isSubmitting={isPending}
+						error={error}
 						variant="application"
 						className="max-w-none rounded-none border-0 bg-white p-0 shadow-none"
 					/>

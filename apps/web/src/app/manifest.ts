@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
 	return {
 		name: siteConfig.name,
@@ -13,12 +15,12 @@ export default function manifest(): MetadataRoute.Manifest {
 		lang: siteConfig.defaultLocale,
 		icons: [
 			{
-				src: "/icon",
+				src: "/icon.png",
 				sizes: "512x512",
 				type: "image/png",
 			},
 			{
-				src: "/apple-icon",
+				src: "/apple-icon.png",
 				sizes: "180x180",
 				type: "image/png",
 			},

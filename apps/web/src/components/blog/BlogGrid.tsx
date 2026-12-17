@@ -1,4 +1,4 @@
-import type { BlogArticle } from "@/queries";
+import type { BlogArticle } from "@/types/content";
 import { BlogCard } from "./BlogCard";
 
 export function BlogGrid({ articles }: Props) {

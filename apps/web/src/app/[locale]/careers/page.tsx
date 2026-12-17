@@ -1,6 +1,6 @@
 import { JobsList, generateCanonicalUrl, generateHreflangUrls, generatePageMetadata } from "@/components";
-import { getJobs } from "@/lib/services/jobs";
-import { getTranslations } from "next-intl/server";
+import { getContent, getFilledSections } from "@/lib/content";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
@@ -12,13 +12,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 		keywords: t("keywords"),
 		canonicalUrl: generateCanonicalUrl(locale, "/careers"),
 		hreflang: generateHreflangUrls("/careers"),
+		noIndex: !getFilledSections(locale).careers,
 		locale,
 	});
 }
 
 export default async function CareersPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params;
-	const [t, jobs] = await Promise.all([getTranslations({ locale, namespace: "CareersPage" }), getJobs(locale)]);
+	setRequestLocale(locale);
+
+	const t = await getTranslations({ locale, namespace: "CareersPage" });
+	const { jobs } = getContent(locale);
 
 	return (
 		<>
