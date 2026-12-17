@@ -30,7 +30,7 @@ module.exports = ({ env }) => {
         database: env('DATABASE_NAME', 'strapi'),
         user: env('DATABASE_USERNAME', 'strapi'),
         password: env('DATABASE_PASSWORD'),
-        ssl: env.bool('DATABASE_SSL', production) ? { ca: env('DATABASE_CA'), rejectUnauthorized: true } : false,
+        ssl: env.bool('DATABASE_SSL', !['localhost', '127.0.0.1'].includes(host)) ? { ca: env('DATABASE_CA'), rejectUnauthorized: true } : false,
       },
       // Найменша база DigitalOcean дозволяє близько 22 з'єднань.
       pool: { min: 0, max: env.int('DATABASE_POOL_MAX', 8) },

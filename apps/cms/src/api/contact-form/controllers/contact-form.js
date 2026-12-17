@@ -20,6 +20,10 @@ module.exports = {
       await deliver(strapi, MESSAGES, item);
       return { ok: true };
     } catch (error) {
+      if (error.name === 'ValidationError') {
+        ctx.status = 400;
+        return { ok: false, error: 'invalid' };
+      }
       strapi.log.error(`Contact form: ${error.stack}`);
       ctx.status = 500;
       return { ok: false, error: 'server' };

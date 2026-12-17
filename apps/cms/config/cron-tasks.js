@@ -1,4 +1,8 @@
 module.exports = {
+  retrySiteRebuild: {
+    task: ({ strapi }) => strapi.siteRebuilder.retry(),
+    options: { rule: '*/10 * * * *' },
+  },
   resendFormMail: {
     task: ({ strapi }) => require('../src/utils/submissions').resendUnsent(strapi),
     options: { rule: '*/10 * * * *' },

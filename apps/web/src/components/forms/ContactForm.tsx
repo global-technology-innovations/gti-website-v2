@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "@/i18n/navigation";
 import type { SubmissionError } from "@/hooks/useSubmission";
+import { EMAIL_PATTERN } from "@/lib/email";
 import { isPhoneNumber } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
@@ -110,7 +111,7 @@ export function ContactForm({ onSubmitAction, isSubmitting, error, className = "
 				{...register("email", {
 					required: t("emailErrorRequired"),
 					pattern: {
-						value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+						value: EMAIL_PATTERN,
 						message: t("emailError"),
 					},
 				})}

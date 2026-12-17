@@ -2,7 +2,7 @@
 
 /**
  * Перше наповнення CMS: 17 послуг шістьма мовами і чернетки об'єктів портфоліо з фото.
- * Можна запускати повторно: записи, які вже є, скрипт не чіпає.
+ * Можна запускати повторно: перерваний імпорт продовжиться, а завершені записи скрипт більше не чіпає.
  *
  *   pnpm --filter cms-gti import-content
  *
@@ -59,62 +59,107 @@ const createUploader = (strapi) => {
   };
 };
 
+/** Позначки про завершені записи: перерваний імпорт можна продовжити, а правки клієнта лишаються недоторканими. */
+const createProgress = (strapi, name) => {
+  const store = strapi.store({ type: 'core', name: 'gti-imported', key: name });
+  let done;
+
+  return {
+    has: async (id) => {
+      done ??= (await store.get()) ?? [];
+      return done.includes(id);
+    },
+    add: async (id) => {
+      done.push(id);
+      await store.set({ value: done });
+    },
+  };
+};
+
 const importServices = async (strapi, upload) => {
   const documents = strapi.documents(SERVICE);
-  let created = 0;
+  const progress = createProgress(strapi, 'services');
+  let completed = 0;
 
-  for (const { image, locales } of readJson('content/services.json')) {
+  for (const { id, image, locales } of readJson('content/services.json')) {
+    if (await progress.has(id)) continue;
+
     const { [DEFAULT_LOCALE]: main, ...translations } = locales;
-    const existing = await documents.findFirst({ locale: DEFAULT_LOCALE, filters: { slug: main.slug } });
-    if (existing) continue;
-
     const imageId = await upload(image, main.title);
-    const { documentId } = await documents.create({ locale: DEFAULT_LOCALE, data: { ...main, image: imageId } });
+    const existing = await documents.findFirst({ locale: DEFAULT_LOCALE, filters: { slug: main.slug } });
+    const { documentId } =
+      existing ?? (await documents.create({ locale: DEFAULT_LOCALE, data: { ...main, image: imageId } }));
+
     for (const [locale, data] of Object.entries(translations)) {
-      await documents.update({ documentId, locale, data: { ...data, image: imageId } });
+      const draft = await documents.findOne({ documentId, locale });
+      if (!draft) await documents.update({ documentId, locale, data: { ...data, image: imageId } });
     }
     await documents.publish({ documentId, locale: '*' });
-    created += 1;
+    await progress.add(id);
+    completed += 1;
   }
 
-  strapi.log.info(`Послуги: додано ${created}.`);
+  strapi.log.info(`Послуги: завантажено ${completed}.`);
 };
 
 const importProjects = async (strapi, upload) => {
   if (!fs.existsSync(path.join(ROOT, 'content/projects.json'))) return;
 
   const documents = strapi.documents(PROJECT);
-  let created = 0;
+  const progress = createProgress(strapi, 'projects');
+  let completed = 0;
 
   for (const project of readJson('content/projects.json').projects) {
+    if (await progress.has(project.id)) continue;
+
     const existing = await documents.findFirst({ locale: DEFAULT_LOCALE, filters: { slug: project.id } });
-    if (existing) continue;
+    if (!existing) {
+      const media = [];
+      for (const file of [...project.photos, ...project.videos]) {
+        const id = await upload(file, project.title);
+        if (id) media.push(id);
+      }
 
-    const media = [];
-    for (const file of [...project.photos, ...project.videos]) {
-      const id = await upload(file, project.title);
-      if (id) media.push(id);
+      await documents.create({
+        locale: DEFAULT_LOCALE,
+        data: {
+          title: project.title,
+          slug: project.id,
+          shortDescription: project.shortDescription,
+          location: project.location,
+          projectStatus: 'completed',
+          mainImage: project.photos.length ? media[0] : null,
+          images: media,
+        },
+      });
+      completed += 1;
     }
-
-    await documents.create({
-      locale: DEFAULT_LOCALE,
-      data: {
-        title: project.title,
-        slug: project.id,
-        shortDescription: project.shortDescription,
-        location: project.location,
-        projectStatus: 'completed',
-        mainImage: project.photos.length ? media[0] : null,
-        images: media,
-      },
-    });
-    created += 1;
+    await progress.add(project.id);
   }
 
-  strapi.log.info(`Об'єкти: додано ${created} чернеток.`);
+  strapi.log.info(`Об'єкти: завантажено ${completed} чернеток.`);
+};
+
+/** Скрипт працює поруч із робочою CMS, тому не повинен робити за неї нічого, крім завантаження контенту. */
+const prepareEnvironment = () => {
+  if (process.env.DATABASE_HOST && !process.env.SPACES_BUCKET) {
+    throw new Error('Задайте SPACES_*: інакше фото лишаться на цьому комп\'ютері, а не у сховищі сайту.');
+  }
+
+  Object.assign(process.env, {
+    CRON_ENABLED: 'false',
+    SITE_API_TOKEN: '',
+    DO_API_TOKEN: '',
+    STRAPI_TELEMETRY_DISABLED: 'true',
+  });
+  for (const name of ['APP_KEYS', 'API_TOKEN_SALT', 'ADMIN_JWT_SECRET', 'TRANSFER_TOKEN_SALT']) {
+    process.env[name] ||= 'import-only';
+  }
 };
 
 const main = async () => {
+  prepareEnvironment();
+
   const appDir = path.join(__dirname, '..');
   const strapi = await createStrapi({ appDir, distDir: appDir }).load();
   const upload = createUploader(strapi);
@@ -124,10 +169,14 @@ const main = async () => {
   await strapi.destroy();
 };
 
-main().then(
-  () => process.exit(0),
-  (error) => {
-    console.error(error);
-    process.exit(1);
-  }
-);
+module.exports = { importProjects, importServices };
+
+if (require.main === module) {
+  main().then(
+    () => process.exit(0),
+    (error) => {
+      console.error(error);
+      process.exit(1);
+    }
+  );
+}

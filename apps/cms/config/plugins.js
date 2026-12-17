@@ -11,7 +11,10 @@ module.exports = ({ env }) => {
     upload: {
       config: {
         sizeLimit: 100 * MEGABYTE,
-        security: { allowedTypes: ['image/*', 'video/*'], deniedTypes: ['image/svg+xml'] },
+        // Лише те, що показують усі браузери. HEIC з iPhone і MOV треба спершу перетворити.
+        security: {
+          allowedTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif', 'video/mp4', 'video/webm'],
+        },
         ...(bucket && {
           provider: 'aws-s3',
           providerOptions: {

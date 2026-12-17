@@ -17,6 +17,7 @@
   "dependencies": {
     "@strapi/provider-upload-aws-s3": "5.67.0",
     "@strapi/strapi": "5.67.0",
+    "@strapi/utils": "5.67.0",
     "better-sqlite3": "12.11.1",
     "pg": "8.23.1",
     "react": "^18.3.1",

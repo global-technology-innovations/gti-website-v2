@@ -1,22 +1,26 @@
 'use strict';
 
+const { isIPv6 } = require('node:net');
 const { createLimiter } = require('../utils/limiter');
 
-const TEN_MINUTES = 10 * 60 * 1000;
+const allow = createLimiter({ max: 10, windowMs: 10 * 60 * 1000 });
 
-const perVisitor = createLimiter({ max: 5, windowMs: TEN_MINUTES });
-// Запобіжник, якщо спам іде з багатьох адрес: щоб не вичерпати ліміт листів.
-const overall = createLimiter({ max: 100, windowMs: 60 * 60 * 1000 });
+// Одному користувачеві IPv6 належить ціла мережа /64, тому рахуємо її як одну адресу.
+const toNetwork = (address) => {
+  if (!isIPv6(address) || address.startsWith('::ffff:')) return address;
+
+  const [head, tail = ''] = address.split('::');
+  const start = head.split(':').filter(Boolean);
+  const end = tail.split(':').filter(Boolean);
+  const groups = [...start, ...Array(Math.max(0, 8 - start.length - end.length)).fill('0'), ...end];
+  return groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(':');
+};
 
 module.exports = () => async (ctx, next) => {
   // App Platform передає справжню адресу відвідувача в цьому заголовку.
-  const visitor = ctx.get('do-connecting-ip') || ctx.ip;
+  if (allow(toNetwork(ctx.get('do-connecting-ip') || ctx.ip))) return next();
 
-  if (!perVisitor(visitor) || !overall('all')) {
-    ctx.status = 429;
-    ctx.body = { ok: false, error: 'too_many' };
-    return undefined;
-  }
-
-  return next();
+  ctx.status = 429;
+  ctx.body = { ok: false, error: 'too_many' };
+  return undefined;
 };

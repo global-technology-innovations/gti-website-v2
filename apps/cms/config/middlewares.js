@@ -32,6 +32,7 @@ module.exports = ({ env }) => {
     'strapi::query',
     'global::request-size',
     { name: 'strapi::body', config: { formidable: { maxFileSize: 100 * MEGABYTE } } },
+    'global::temp-files',
     'strapi::session',
     'strapi::favicon',
     'strapi::public',

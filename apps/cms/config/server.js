@@ -12,6 +12,7 @@ module.exports = ({ env }) => {
     port: env.int('PORT', 1337),
     url,
     proxy: { koa: true },
+    dirs: { public: env('PUBLIC_DIR', './public') },
     app: {
       keys: env.array('APP_KEYS'),
     },

@@ -1,12 +1,18 @@
 'use strict';
 
+const { createLimiter } = require('./limiter');
+
 const MESSAGES = 'api::contact-message.contact-message';
 const APPLICATIONS = 'api::application.application';
 
-const EMAIL = /^[\p{L}\p{N}._%+'-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+$/u;
+// Лише латиниця: «ján@…» майже завжди описка на словацькій розкладці. Таке саме правило в lib/email.ts сайту.
+const EMAIL = /^[\w%+'-]+(?:\.[\w%+'-]+)*@(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z][a-z\d-]*[a-z\d]$/i;
 const PHONE = /^\+?[\d\s()./-]{5,39}$/;
 const KEEP_MONTHS = 6;
 const RESEND_AFTER_MS = 2 * 60 * 1000;
+
+// Запобіжник від спаму: решта листів піде пізніше, за розкладом. Самі заявки зберігаються завжди.
+const withinMailBudget = createLimiter({ max: 100, windowMs: 60 * 60 * 1000 });
 
 const text = (value, max) => {
   if (value === undefined || value === null || value === '') return undefined;
@@ -83,18 +89,26 @@ const mailFor = {
 
 /** Надсилає збережену заявку. Помилка пошти не скасовує заявку, її надішле resendUnsent. */
 const deliver = async (strapi, uid, item, cv) => {
+  if (!withinMailBudget('all')) return false;
+
+  const { send } = strapi.plugin('email').provider;
+  const mail = { to: strapi.config.get('gti.mail.to'), ...mailFor[uid](item, cv) };
+  const update = (data) => strapi.documents(uid).update({ documentId: item.documentId, data });
+
   try {
-    await strapi.plugin('email').provider.send({
-      to: strapi.config.get('gti.mail.to'),
-      replyTo: item.email ?? undefined,
-      ...mailFor[uid](item, cv),
+    const sent = await send({ ...mail, replyTo: item.email ?? undefined }).catch((error) => {
+      // Поштовий сервіс міг не прийняти адресу відвідувача. Вона є й у тексті листа.
+      if (item.email && error.status >= 400 && error.status < 500 && error.status !== 429) return send(mail);
+      throw error;
     });
+    if (!sent) return false;
   } catch (error) {
     strapi.log.error(`Submission ${item.documentId} is stored but not mailed: ${error.message}`);
+    await update({ mailAttempts: (item.mailAttempts ?? 0) + 1 });
     return false;
   }
 
-  await strapi.documents(uid).update({ documentId: item.documentId, data: { emailSent: true } });
+  await update({ emailSent: true });
   return true;
 };
 
@@ -102,7 +116,8 @@ const resendUnsent = async (strapi, now = new Date()) => {
   for (const uid of [MESSAGES, APPLICATIONS]) {
     const items = await strapi.documents(uid).findMany({
       filters: { emailSent: false, createdAt: { $lt: new Date(now.getTime() - RESEND_AFTER_MS) } },
-      sort: 'createdAt:asc',
+      // Листи, які вперто не йдуть, не повинні затримувати нові.
+      sort: ['mailAttempts:asc', 'createdAt:asc'],
       limit: 50,
     });
     for (const item of items) await deliver(strapi, uid, item);

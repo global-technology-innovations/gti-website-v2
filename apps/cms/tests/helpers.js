@@ -7,7 +7,7 @@ const SITE_TOKEN = 'site-token-for-tests-only-0123456789abcdef';
 
 // Приймає листи замість Resend і запити на перезбірку замість DigitalOcean.
 const startOutside = async () => {
-  const state = { mails: [], rebuilds: 0, mailDown: false };
+  const state = { mails: [], rebuilds: 0, mailDown: false, refuseReplyTo: null };
   const server = http.createServer((request, response) => {
     let body = '';
     request.on('data', (chunk) => (body += chunk));
@@ -17,7 +17,12 @@ const startOutside = async () => {
           response.statusCode = 503;
           return response.end('{"message":"down"}');
         }
-        state.mails.push(JSON.parse(body));
+        const mail = JSON.parse(body);
+        if (state.refuseReplyTo && mail.reply_to === state.refuseReplyTo) {
+          response.statusCode = 422;
+          return response.end('{"message":"invalid reply_to"}');
+        }
+        state.mails.push(mail);
       } else {
         state.rebuilds += 1;
       }
@@ -31,6 +36,7 @@ const startOutside = async () => {
 const startCms = async (extra = {}) => {
   const outside = await startOutside();
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gti-cms-'));
+  fs.mkdirSync(path.join(directory, 'public/uploads'), { recursive: true });
   const port = 20000 + Math.floor(Math.random() * 20000);
 
   Object.assign(process.env, {
@@ -44,6 +50,7 @@ const startCms = async (extra = {}) => {
     TRANSFER_TOKEN_SALT: 'salt',
     ENCRYPTION_KEY: '0123456789abcdef0123456789abcdef',
     DATABASE_FILENAME: path.relative(path.join(__dirname, '..'), path.join(directory, 'test.db')),
+    PUBLIC_DIR: path.join(directory, 'public'),
     CRON_ENABLED: 'false',
     STRAPI_TELEMETRY_DISABLED: 'true',
     SITE_API_TOKEN: SITE_TOKEN,

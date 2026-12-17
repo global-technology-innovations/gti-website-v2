@@ -4,6 +4,7 @@ import { siteContact } from "@/config/site-contact";
 import { useSubmission } from "@/hooks/useSubmission";
 import { Link } from "@/i18n/navigation";
 import { sendApplication } from "@/lib/forms";
+import { EMAIL_PATTERN } from "@/lib/email";
 import { isPhoneNumber } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
@@ -148,7 +149,7 @@ export function ApplicationFormModal({
 									: "border-border focus:ring-2 focus:ring-ring/20"
 							)}
 							{...register("email", {
-								pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("emailError") },
+								pattern: { value: EMAIL_PATTERN, message: t("emailError") },
 							})}
 						/>
 						{errors.email && (

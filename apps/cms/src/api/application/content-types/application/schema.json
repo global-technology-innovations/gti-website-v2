@@ -40,6 +40,10 @@
     "emailSent": {
       "type": "boolean",
       "default": false
+    },
+    "mailAttempts": {
+      "type": "integer",
+      "default": 0
     }
   }
 }

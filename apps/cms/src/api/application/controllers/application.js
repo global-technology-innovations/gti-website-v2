@@ -44,6 +44,10 @@ module.exports = {
       const delivered = await deliver(strapi, APPLICATIONS, item, cv);
       return { ok: true, cvDelivered: cv ? delivered : null };
     } catch (error) {
+      if (error.name === 'ValidationError') {
+        ctx.status = 400;
+        return { ok: false, error: 'invalid' };
+      }
       strapi.log.error(`Application form: ${error.stack}`);
       ctx.status = 500;
       return { ok: false, error: 'server' };
