@@ -3,14 +3,14 @@
 	"version": "0.1.0",
 	"private": true,
 	"engines": {
-		"node": ">=20 <21"
+		"node": ">=24 <25"
 	},
 	"scripts": {
-		"dev": "node ../../scripts/with-node20.cjs next dev",
-		"dev:webpack": "node ../../scripts/with-node20.cjs next dev",
-		"build": "node ../../scripts/with-node20.cjs next build",
-		"start": "node ../../scripts/with-node20.cjs next start",
-		"lint": "node ../../scripts/with-node20.cjs next lint"
+		"dev": "node ../../scripts/with-node.cjs next dev",
+		"dev:webpack": "node ../../scripts/with-node.cjs next dev",
+		"build": "node ../../scripts/with-node.cjs next build",
+		"start": "node ../../scripts/with-node.cjs next start",
+		"lint": "node ../../scripts/with-node.cjs next lint"
 	},
 	"dependencies": {
 		"@radix-ui/react-accordion": "^1.2.11",

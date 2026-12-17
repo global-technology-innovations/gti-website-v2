@@ -1,9 +1,13 @@
 'use strict';
 
-/**
- * application router
- */
-
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::application.application');
+// Лише приймання заявок: стандартних маршрутів немає, тому прочитати заявки через API не можна.
+module.exports = {
+  routes: [
+    {
+      method: 'POST',
+      path: '/applications',
+      handler: 'application.submit',
+      config: { auth: false, middlewares: ['global::form-limit'] },
+    },
+  ],
+};

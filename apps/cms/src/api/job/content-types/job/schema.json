@@ -4,7 +4,8 @@
   "info": {
     "singularName": "job",
     "pluralName": "jobs",
-    "displayName": "Job"
+    "displayName": "Job",
+    "description": "Словацький закон вимагає вказувати основну зарплату в оголошенні."
   },
   "options": {
     "draftAndPublish": true
@@ -33,6 +34,15 @@
       "type": "string",
       "required": true
     },
+    "salary": {
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "type": "string",
+      "required": true
+    },
     "shortDescription": {
       "pluginOptions": {
         "i18n": {
@@ -41,12 +51,6 @@
       },
       "type": "text",
       "required": true
-    },
-    "applications": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::application.application",
-      "mappedBy": "job"
     }
   }
 }

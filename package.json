@@ -3,13 +3,13 @@
   "private": true,
   "packageManager": "pnpm@9.15.0",
   "engines": {
-    "node": ">=20 <21"
+    "node": ">=24 <25"
   },
   "scripts": {
-    "dev": "node ./scripts/with-node20.cjs turbo dev",
-    "build": "node ./scripts/with-node20.cjs turbo build",
-    "lint": "node ./scripts/with-node20.cjs turbo lint",
-    "typecheck": "node ./scripts/with-node20.cjs turbo typecheck"
+    "dev": "node ./scripts/with-node.cjs turbo dev",
+    "build": "node ./scripts/with-node.cjs turbo build",
+    "lint": "node ./scripts/with-node.cjs turbo lint",
+    "typecheck": "node ./scripts/with-node.cjs turbo typecheck"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

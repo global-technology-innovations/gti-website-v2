@@ -4,42 +4,42 @@
   "info": {
     "singularName": "application",
     "pluralName": "applications",
-    "displayName": "Application"
+    "displayName": "Заявка на вакансію",
+    "description": "Надходить із форми. CV не зберігається, воно йде вкладенням на пошту."
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
     "name": {
       "type": "string",
-      "required": true
-    },
-    "email": {
-      "type": "email",
-      "required": false
+      "required": true,
+      "maxLength": 200
     },
     "phone": {
       "type": "string",
-      "required": true
+      "required": true,
+      "maxLength": 40
+    },
+    "email": {
+      "type": "email"
     },
     "coverText": {
       "type": "text",
-      "required": true
+      "required": true,
+      "maxLength": 5000
     },
-    "cv": {
-      "allowedTypes": [
-        "files"
-      ],
-      "type": "media",
-      "multiple": false
+    "jobTitle": {
+      "type": "string"
     },
-    "job": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::job.job",
-      "inversedBy": "applications",
-      "required": true
+    "hadCv": {
+      "type": "boolean",
+      "default": false
+    },
+    "emailSent": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

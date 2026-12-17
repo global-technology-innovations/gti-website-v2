@@ -1,16 +1,12 @@
-"use strict";
+'use strict';
 
 module.exports = {
   routes: [
     {
-      method: "POST",
-      path: "/contact-form",
-      handler: "contact-form.handleSubmit",
-      config: {
-        auth: false,
-        policies: [],
-        middlewares: [],
-      },
+      method: 'POST',
+      path: '/contact-form',
+      handler: 'contact-form.handleSubmit',
+      config: { auth: false, middlewares: ['global::form-limit'] },
     },
   ],
 };

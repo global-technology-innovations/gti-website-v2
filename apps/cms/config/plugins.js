@@ -1,33 +1,33 @@
-module.exports = ({ env }) => ({
-  i18n: {
-    enabled: true,
-    config: {
-      locales: ["en", "uk", "cs", "de", "fr", "sk"],
-      defaultLocale: "uk",
-    },
-  },
+const MEGABYTE = 1024 * 1024;
 
-  "translate-from-locale": {
-    enabled: true,
-    resolve: "./src/plugins/translate-from-locale",
-  },
+module.exports = ({ env }) => {
+  const bucket = env('SPACES_BUCKET');
 
-  email: {
-    config: {
-      provider: "nodemailer",
-      providerOptions: {
-        host: env("SMTP_HOST", "mail.privateemail.com"),
-        port: env.int("SMTP_PORT", 465),
-        secure: true,
-        auth: {
-          user: env("SMTP_USERNAME"),
-          pass: env("SMTP_PASSWORD"),
-        },
-      },
-      settings: {
-        defaultFrom: "info@global-technology-innovations.com",
-        defaultReplyTo: "info@global-technology-innovations.com",
+  if (!bucket && env('NODE_ENV') === 'production') {
+    throw new Error('SPACES_BUCKET is required in production: files on the container disk disappear on every deploy.');
+  }
+
+  return {
+    upload: {
+      config: {
+        sizeLimit: 100 * MEGABYTE,
+        security: { allowedTypes: ['image/*', 'video/*'], deniedTypes: ['image/svg+xml'] },
+        ...(bucket && {
+          provider: 'aws-s3',
+          providerOptions: {
+            baseUrl: env('SPACES_CDN_URL'),
+            s3Options: {
+              credentials: {
+                accessKeyId: env('SPACES_KEY'),
+                secretAccessKey: env('SPACES_SECRET'),
+              },
+              endpoint: env('SPACES_ENDPOINT'),
+              region: env('SPACES_REGION', 'fra1'),
+              params: { ACL: 'public-read', Bucket: bucket },
+            },
+          },
+        }),
       },
     },
-  },
-});
+  };
+};

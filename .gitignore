@@ -36,3 +36,17 @@ yarn-error.log*
 # IDE
 .vscode
 .idea
+
+# Бекапи та вивантажені персональні дані (GDPR — не комітити)
+backups/
+*.tar.gz.enc
+*.mbox
+*.eml
+
+# Strapi: генерується під час збірки
+apps/cms/.strapi/
+apps/cms/types/
+
+# Внутрішні матеріали: репозиторій публічний
+docs/audit/
+content/projects.json

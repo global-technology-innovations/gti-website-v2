@@ -1,10 +1,20 @@
-module.exports = ({ env }) => ({
-  host: env('HOST', '0.0.0.0'),
-  port: env.int('PORT', 1337),
-  app: {
-    keys: env.array('APP_KEYS'),
-  },
-  webhooks: {
-    populateRelations: env.bool('WEBHOOKS_POPULATE_RELATIONS', false),
-  },
-});
+const cronTasks = require('./cron-tasks');
+
+module.exports = ({ env }) => {
+  const url = env('PUBLIC_URL');
+
+  if (!url && env('NODE_ENV') === 'production') {
+    throw new Error('PUBLIC_URL is required in production: admin password reset links are built from it.');
+  }
+
+  return {
+    host: env('HOST', '0.0.0.0'),
+    port: env.int('PORT', 1337),
+    url,
+    proxy: { koa: true },
+    app: {
+      keys: env.array('APP_KEYS'),
+    },
+    cron: { enabled: env.bool('CRON_ENABLED', true), tasks: cronTasks },
+  };
+};
