@@ -132,3 +132,15 @@ test("links to /uk/ lead to the root, other links stay as they are", async () =>
 		["/about/", "/", "https://www.example.test/blog/", "/ukraine/", "/sk/about/", "https://example.test/a"]
 	);
 });
+
+test("a small original is offered too: otherwise phones get a 500 px copy of a 640 px photo", async () => {
+	const small = { ...image, url: "/uploads/b.webp", width: 640, formats: { small: { url: "/uploads/small_b.webp", width: 500 } } };
+	const { content, url } = await withCms(ukServices([service(1, { image: small })]), async (client, url) => ({
+		content: await collectContent(client),
+		url,
+	}));
+	assert.deepEqual(content.locales.uk.services[0].image.sources, [
+		{ src: `${url}/uploads/small_b.webp`, width: 500 },
+		{ src: `${url}/uploads/b.webp`, width: 640 },
+	]);
+});

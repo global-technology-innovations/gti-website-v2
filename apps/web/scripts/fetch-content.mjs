@@ -58,11 +58,19 @@ export function createClient({ url, token, attempts = 4, retryMs = 3000, timeout
 	};
 }
 
+/** Ширший оригінал буває дуже важким, його показує лише перегляд на весь екран. */
+const MAX_ORIGINAL_WIDTH = 1600;
+
 const toMedia = (file, absolute) => {
 	if (!file?.url) return null;
 
 	const formats = FORMAT_ORDER.map((name) => file.formats?.[name]).filter((format) => format?.url && format.width);
 	const isImage = !file.mime?.startsWith("video/");
+	const sources = formats.map((format) => ({ src: absolute(format.url), width: format.width }));
+	// Невеликий оригінал теж потрібен: інакше телефон отримує копію 500 px замість фото 640 px.
+	if (file.width > (sources.at(-1)?.width ?? 0) && file.width <= MAX_ORIGINAL_WIDTH) {
+		sources.push({ src: absolute(file.url), width: file.width });
+	}
 
 	return {
 		id: String(file.documentId ?? file.id),
@@ -71,8 +79,7 @@ const toMedia = (file, absolute) => {
 		width: file.width || null,
 		height: file.height || null,
 		mime: file.mime ?? "image/jpeg",
-		// Оригінал у srcSet не потрапляє: він буває дуже великим, а large (1000 px) вистачає всюди.
-		sources: isImage ? formats.map((format) => ({ src: absolute(format.url), width: format.width })) : [],
+		sources: isImage ? sources : [],
 	};
 };
 
