@@ -69,7 +69,7 @@ security add-generic-password -U -a gti -s gti-cloudflare -w
    Якщо назва зайнята, візьміть іншу і змініть `SPACES_BUCKET` та `SPACES_CDN_URL`.
 3. **Spaces → Access Keys**: ключ лише для цього сховища, права Read/Write/Delete.
 4. **Resend → Domains**: додати `global-technology-innovations.com`, регіон Ireland (`eu-west-1`), і внести показані записи
-   в Cloudflare як **DNS only**. Вони стосуються `send` і `resend._domainkey`, тож записи скриньки `info@` не міняти.
+   в Cloudflare як **DNS only**. Вони стосуються `send`, `rsend` і `resend._domainkey`, тож записи скриньки `info@` не міняти.
    Додати TXT `_dmarc` зі значенням `v=DMARC1; p=none;`, якщо його ще немає.
    Дочекатися статусу Verified і створити API-ключ із правом Sending access.
 
