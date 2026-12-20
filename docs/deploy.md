@@ -17,9 +17,49 @@
    Сам сайт там далі працює.
 4. Злити код у гілку `main`.
 5. Акаунт Resend на пошту клієнта.
-6. Namecheap → Advanced DNS: зробити знімок усіх записів. Він знадобиться, якщо треба буде повернутися.
-7. Скринька `info@` має працювати: на неї приходять усі заявки, і вона вказана на сайті. Перевірити, що підписка
+6. Скринька `info@` має працювати: на неї приходять усі заявки, і вона вказана на сайті. Перевірити, що підписка
    Private Email чинна, увімкнути автопродовження, надіслати й отримати тестовий лист.
+7. Перенести DNS у Cloudflare (нижче). Робити заздалегідь: зміна серверів імен може тривати до двох діб.
+
+### DNS у Cloudflare
+
+Домен лишається в Namecheap, у Cloudflare переїжджають лише записи. Тариф Free.
+
+1. Зберегти всі наявні записи. Вони знадобляться і для перенесення, і якщо треба буде повернутися.
+2. Cloudflare → додати домен, тариф Free. Сервери імен поки **не міняти**.
+3. Звірити записи. Автоматичний пошук Cloudflare знаходить не все, найчастіше губляться TXT і SRV. Мають бути:
+
+   | Тип | Name | Значення |
+   |---|---|---|
+   | A, CNAME | `@`, `www` | поточні адреси Vercel |
+   | TXT | `_vercel` | перевірка домену Vercel |
+   | MX | `@` | `mx1.privateemail.com` і `mx2.privateemail.com`, priority 10 |
+   | TXT | `@` | `v=spf1 include:spf.privateemail.com ~all` |
+   | TXT | `privateemail._domainkey` | DKIM із панелі Private Email (для підписок до 02.06.2026 — `default._domainkey`) |
+   | CNAME | `mail`, `autoconfig`, `autodiscover` | `privateemail.com` |
+   | SRV | `_autodiscover._tcp` | `0 0 443 privateemail.com` |
+
+4. Усі записи перемкнути на **DNS only** (сіра хмарка). Помаранчева тут шкодить: App Platform уже має свою CDN,
+   через чужий проксі не перевіряється домен, ламається пошта, а обмеження частоти заявок бачить адресу
+   Cloudflare замість адреси відвідувача.
+5. Namecheap → Domain → Nameservers → **Custom DNS**: вписати два сервери, які дав Cloudflare. DNSSEC має бути вимкнений.
+6. Дочекатися статусу Active, перевірити сайт і пошту. Далі записи міняються лише в Cloudflare, Advanced DNS у Namecheap не діє.
+
+### Ключі
+
+Ключі не пишуть у чат, листи чи репозиторій. На Mac їх зберігає Keychain; команда сама попросить вставити значення:
+
+```bash
+security add-generic-password -U -a gti -s gti-cloudflare -w
+```
+
+| Назва | Що це |
+|---|---|
+| `gti-cloudflare` | Cloudflare API token, шаблон Edit zone DNS, лише цей домен |
+| `gti-digitalocean` | DigitalOcean token, Full Access, строк 30 днів |
+| `gti-resend` | Resend API key, Full access: щоб додати домен і створити окремий ключ лише для надсилання |
+
+Після запуску всі три видалити і в сервісах, і в Keychain.
 
 ## 2. База, файли, пошта
 
@@ -28,31 +68,19 @@
 2. **Spaces → Create**: Frankfurt, назва `gti-media`, CDN увімкнути, список файлів закрити (Restrict File Listing).
    Якщо назва зайнята, візьміть іншу і змініть `SPACES_BUCKET` та `SPACES_CDN_URL`.
 3. **Spaces → Access Keys**: ключ лише для цього сховища, права Read/Write/Delete.
-4. **Resend → Domains**: додати `global-technology-innovations.com` і внести показані записи в Namecheap.
-
-   > **Увага, тут можна зупинити пошту `info@`.** Для запису MX від Resend Namecheap просить перемкнути
-   > Mail Settings на **Custom MX**. Якщо зараз там стоїть **Private Email**, записи скриньки після цього зникнуть.
-   > Одразу додайте їх вручну:
-   >
-   > | Тип | Host | Значення | Priority |
-   > |---|---|---|---|
-   > | MX | `@` | `mx1.privateemail.com` | 10 |
-   > | MX | `@` | `mx2.privateemail.com` | 10 |
-   > | TXT | `@` | `v=spf1 include:spf.privateemail.com ~all` | |
-   >
-   > а також запис DKIM скриньки, якщо він був на знімку. MX від Resend має Host `send`.
-   > Потім надішліть лист на `info@` зі сторонньої пошти й переконайтеся, що він дійшов.
-
+4. **Resend → Domains**: додати `global-technology-innovations.com`, регіон Ireland (`eu-west-1`), і внести показані записи
+   в Cloudflare як **DNS only**. Вони стосуються `send` і `resend._domainkey`, тож записи скриньки `info@` не міняти.
+   Додати TXT `_dmarc` зі значенням `v=DMARC1; p=none;`, якщо його ще немає.
    Дочекатися статусу Verified і створити API-ключ із правом Sending access.
 
 ## 3. CMS
 
-1. Встановити `doctl` і ввійти (токен тимчасовий, з повними правами, потім видалити):
+1. Встановити `doctl` і дати йому токен на час роботи в цьому терміналі:
    ```bash
    brew install doctl
    ```
    ```bash
-   doctl auth init
+   export DIGITALOCEAN_ACCESS_TOKEN="$(security find-generic-password -a gti -s gti-digitalocean -w)"
    ```
 2. У панелі DigitalOcean почати Create App → GitHub, дати доступ лише до цього репозиторію і закрити створення.
 3. Згенерувати секрети. Для `APP_KEYS` потрібні два значення через кому, для решти по одному:
@@ -104,7 +132,7 @@
    ```
 4. Змінити текст будь-якої послуги, натиснути Publish і дочекатися, поки **новий текст з'явиться на сайті**.
    Самого запуску збірки недостатньо.
-5. Видалити копії файлів із секретами й тимчасовий токен `doctl`.
+5. Видалити копії файлів із секретами. Тимчасові ключі видалити після зміни домену.
 
 ## 6. Перевірка до зміни домену
 
@@ -120,11 +148,11 @@
 
 ## 7. Домен
 
-1. За день до зміни зменшити TTL записів `@` і `www` до 5 хвилин.
+1. Заздалегідь поставити в Cloudflare TTL записів `@` і `www` 5 хвилин.
 2. У кожному застосунку **Networking → Domains**: для CMS `cms.…`, для сайту `www.…` (основний) і адреса без `www`.
    Адреса без `www` має перенаправляти на `www`: це перше правило `ingress` у `.do/site.app.yaml`.
-3. У Namecheap замінити записи Vercel для `@` і `www` на ті, які покаже App Platform, і додати `cms`.
-   `www` і `cms` — CNAME, корінь — A-записи. DNSSEC має бути вимкнений. Записи MX і TXT не чіпати.
+3. У Cloudflare замінити записи Vercel для `@` і `www` на адресу, яку покаже App Platform, і додати `cms`.
+   Усі три — CNAME і **DNS only**; корінь Cloudflare сам перетворить на A-запис. Записи MX, TXT і SRV не чіпати.
    Якщо є записи CAA, вони мають дозволяти `letsencrypt.org` і `pki.goog` (17.12.2026 їх не було).
 4. Кілька хвилин, доки видаються сертифікати, сайт може не відкриватися. Робіть це ввечері.
 5. Повернути в `PUBLIC_URL`, `SITE_URL` і `NEXT_PUBLIC_CMS_URL` постійні адреси і перезібрати обидва застосунки.
