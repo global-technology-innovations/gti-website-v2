@@ -1,59 +1,43 @@
 "use client";
 
-import { ContactForm, type FormData } from "@/components/forms/ContactForm";
-import { SuccessMessage } from "@/components/forms/SuccessMessage";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { ContactSuccess } from "@/components/forms/ContactSuccess";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { useSubmission } from "@/hooks/useSubmission";
-import { sendContactForm } from "@/lib/forms";
+import { useContactRequest } from "@/hooks/useContactRequest";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export default function ContactModal({ triggerText, className }: ContactModalProps) {
 	const t = useTranslations("HomePage.HeroSection");
 	const tContactForm = useTranslations("ContactForm");
-
 	const [open, setOpen] = useState(false);
-	const [isSubmitted, setIsSubmitted] = useState(false);
+	const { sentPhone, startAgain, formProps } = useContactRequest();
 
-	const { submit, isPending, error } = useSubmission(sendContactForm);
-
-	const handleSubmit = async (data: FormData, reset: () => void) => {
-		if (!(await submit(data))) return;
-
-		reset();
-		setIsSubmitted(true);
-		setTimeout(() => {
-			setIsSubmitted(false);
-			setOpen(false);
-		}, 6000);
+	const handleOpenChange = (isOpen: boolean) => {
+		setOpen(isOpen);
+		if (isOpen) startAgain();
 	};
 
 	return (
-		<Dialog open={open} onOpenChange={setOpen}>
+		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				<Button variant="default" className={className}>
 					{triggerText || t("button")}
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="w-full rounded-[24px] border-border bg-white shadow-none">
-				{!isSubmitted && (
-					<DialogHeader className="mb-4">
-						<DialogTitle className="h4 text-center font-bold uppercase leading-none text-primary">
-							{tContactForm("title")}
-						</DialogTitle>
-					</DialogHeader>
-				)}
-				{isSubmitted ? (
-					<SuccessMessage className="py-10" />
+			<DialogContent aria-describedby={undefined} className="w-full rounded-[24px] border-border bg-white shadow-none">
+				{/* Після надсилання заголовок має сама подяка, цей лишається для екранних дикторів. */}
+				<DialogHeader className={cn("px-8", sentPhone && "sr-only")}>
+					<DialogTitle className="text-center !text-[22px] font-bold !leading-7 text-primary">
+						{tContactForm("title")}
+					</DialogTitle>
+				</DialogHeader>
+				{sentPhone ? (
+					<ContactSuccess phone={sentPhone} onSendAnother={startAgain} className="px-0 md:px-0" />
 				) : (
-					<ContactForm
-						onSubmitAction={handleSubmit}
-						isSubmitting={isPending}
-						error={error}
-						variant="application"
-						className="max-w-none rounded-none border-0 bg-white p-0 shadow-none"
-					/>
+					<ContactForm {...formProps} className="rounded-none border-0 p-0 md:p-0" />
 				)}
 			</DialogContent>
 		</Dialog>

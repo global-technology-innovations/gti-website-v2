@@ -6,7 +6,6 @@ import { Link } from "@/i18n/navigation";
 import { sendApplication } from "@/lib/forms";
 import { EMAIL_PATTERN } from "@/lib/email";
 import { isPhoneNumber } from "@/lib/phone";
-import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ReactNode, useState } from "react";
@@ -18,6 +17,7 @@ import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import FileInput from "./FileInput";
 import { FormError } from "./FormError";
+import { fieldErrorProps, FormField } from "./FormField";
 import PhoneInputField from "./PhoneInputField";
 import { SuccessMessage } from "./SuccessMessage";
 
@@ -33,6 +33,7 @@ export function ApplicationFormModal({
 	children?: ReactNode;
 }) {
 	const t = useTranslations("ApplicationFormModal");
+	const tPhone = useTranslations("PhoneField");
 	const [open, setOpen] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
 	const [cvIsMissing, setCvIsMissing] = useState(false);
@@ -63,8 +64,6 @@ export function ApplicationFormModal({
 		if (!isOpen) setIsSubmitted(false);
 	};
 
-	const fieldClassName = "rounded-2xl border bg-white px-5 text-primary-foreground placeholder:text-primary-foreground shadow-none";
-
 	return (
 		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
@@ -82,7 +81,7 @@ export function ApplicationFormModal({
 
 				{isSubmitted ? (
 					<div className="py-10">
-						<SuccessMessage translationKey="ApplicationFormModal" />
+						<SuccessMessage />
 						{cvIsMissing ? (
 							<p role="alert" className="text-center !text-destructive">
 								{t("cvNotDelivered", { email: siteContact.email })}
@@ -91,92 +90,56 @@ export function ApplicationFormModal({
 					</div>
 				) : (
 					<form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-center gap-4 ">
-						<Input
-							id="application-name"
-							placeholder={t("namePlaceholder")}
-							aria-invalid={!!errors.name}
-							aria-describedby={errors.name ? "name-error" : undefined}
-							className={cn(
-								fieldClassName,
-								errors.name
-									? "border-destructive focus:ring-2 focus:ring-destructive/30"
-									: "border-border focus:ring-2 focus:ring-ring/20"
-							)}
-							maxLength={200}
-							{...register("name", { required: t("nameError") })}
-						/>
-						{errors.name && (
-							<p id="name-error" role="status" aria-live="polite" className="!text-xs !text-destructive mt-1 mb-0">
-								{t("nameError")}
-							</p>
-						)}
+						<FormField id="application-name" label={t("nameLabel")} error={errors.name?.message}>
+							<Input
+								id="application-name"
+								autoComplete="name"
+								maxLength={200}
+								{...fieldErrorProps("application-name", errors.name)}
+								{...register("name", { required: t("nameError") })}
+							/>
+						</FormField>
 
-						<Controller
-							name="phone"
-							control={control}
-							rules={{
-								required: t("phoneErrorRequired"),
-								validate: async (value) => (await isPhoneNumber(value)) || t("phoneErrorPattern"),
-							}}
-							render={({ field }) => (
-								<PhoneInputField
-									{...field}
-									hasError={!!errors.phone}
-									aria-invalid={!!errors.phone}
-									aria-describedby={errors.phone ? "phone-error" : undefined}
-									id="application-phone"
-									placeholder={t("phonePlaceholder")}
-									className="border-border bg-white px-5 text-primary-foreground placeholder:text-primary-foreground"
-								/>
-							)}
-						/>
-						{errors.phone && (
-							<p id="phone-error" role="status" aria-live="polite" className="!text-xs !text-destructive mt-1 mb-0">
-								{errors.phone.message}
-							</p>
-						)}
+						<FormField id="application-phone" label={tPhone("label")} error={errors.phone?.message}>
+							<Controller
+								name="phone"
+								control={control}
+								rules={{
+									required: t("phoneErrorRequired"),
+									validate: async (value) => (await isPhoneNumber(value)) || t("phoneErrorPattern"),
+								}}
+								render={({ field: { value, onChange, onBlur } }) => (
+									<PhoneInputField
+										id="application-phone"
+										value={value}
+										onChange={onChange}
+										onBlur={onBlur}
+										{...fieldErrorProps("application-phone", errors.phone)}
+									/>
+								)}
+							/>
+						</FormField>
 
-						<Input
-							id="application-email"
-							type="email"
-							placeholder={t("emailPlaceholder")}
-							aria-invalid={!!errors.email}
-							aria-describedby={errors.email ? "email-error" : undefined}
-							className={cn(
-								fieldClassName,
-								errors.email
-									? "border-destructive focus:ring-2 focus:ring-destructive/30"
-									: "border-border focus:ring-2 focus:ring-ring/20"
-							)}
-							{...register("email", {
-								pattern: { value: EMAIL_PATTERN, message: t("emailError") },
-							})}
-						/>
-						{errors.email && (
-							<p id="email-error" role="status" aria-live="polite" className="!text-xs !text-destructive mt-1 mb-0">
-								{t("emailError")}
-							</p>
-						)}
+						<FormField id="application-email" label={t("emailLabel")} error={errors.email?.message}>
+							<Input
+								id="application-email"
+								type="email"
+								autoComplete="email"
+								{...fieldErrorProps("application-email", errors.email)}
+								{...register("email", {
+									pattern: { value: EMAIL_PATTERN, message: t("emailError") },
+								})}
+							/>
+						</FormField>
 
-						<Textarea
-							id="application-cover"
-							placeholder={t("coverPlaceholder")}
-							aria-invalid={!!errors.coverText}
-							aria-describedby={errors.coverText ? "cover-error" : undefined}
-							className={cn(
-								"min-h-[122px] rounded-[20px] border bg-white px-5 py-5 text-[18px] text-primary-foreground placeholder:text-primary-foreground shadow-none resize-none",
-								errors.coverText
-									? "border-destructive focus:ring-2 focus:ring-destructive/30"
-									: "border-border focus:ring-2 focus:ring-ring/20"
-							)}
-							maxLength={5000}
-							{...register("coverText", { required: t("coverError") })}
-						/>
-						{errors.coverText && (
-							<p id="cover-error" role="status" aria-live="polite" className="!text-xs !text-destructive mt-1 mb-0">
-								{t("coverError")}
-							</p>
-						)}
+						<FormField id="application-cover" label={t("coverLabel")} error={errors.coverText?.message}>
+							<Textarea
+								id="application-cover"
+								maxLength={5000}
+								{...fieldErrorProps("application-cover", errors.coverText)}
+								{...register("coverText", { required: t("coverError") })}
+							/>
+						</FormField>
 
 						<FileInput
 							onFileSelect={(file) => setFileState({ selectedFile: file })}

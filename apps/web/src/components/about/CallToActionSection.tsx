@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui";
-import { ArrowRight } from "lucide-react";
+import { contactFormId } from "@/config/site-contact";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -7,17 +8,18 @@ export function CallToActionSection({
 	title,
 	description,
 	buttonText,
-	sectionId,
+	hasFormOnPage = false,
 }: {
 	title?: string;
 	description?: string;
 	buttonText?: string;
-	sectionId?: string;
+	/** Форма є нижче на цій самій сторінці, тож прокручуємо до неї. */
+	hasFormOnPage?: boolean;
 }) {
 	const t = useTranslations("AboutPage.CallToAction");
 
 	return (
-		<section id={sectionId} className="relative mx-4 overflow-hidden rounded-3xl bg-secondary py-10 lg:py-16 px-4">
+		<section className="relative mx-4 overflow-hidden rounded-3xl bg-secondary py-10 lg:py-16 px-4">
 			<div
 				aria-hidden="true"
 				className="absolute top-0 left-0 w-[45%] max-w-[480px] h-full z-0 pointer-events-none animate-slide-up bg-[url('/call-to-action-right-bg.svg')] bg-contain bg-left-top bg-no-repeat"
@@ -39,9 +41,15 @@ export function CallToActionSection({
 					)}
 				</p>
 				<Button asChild variant="white" className="mt-8 text-secondary">
-					<Link href="/contact">
-						{buttonText || t("button")} <ArrowRight className="w-4 h-4" />
-					</Link>
+					{hasFormOnPage ? (
+						<a href={`#${contactFormId}`}>
+							{buttonText || t("button")} <ArrowDown className="size-4" />
+						</a>
+					) : (
+						<Link href="/contact">
+							{buttonText || t("button")} <ArrowRight className="size-4" />
+						</Link>
+					)}
 				</Button>
 			</div>
 		</section>

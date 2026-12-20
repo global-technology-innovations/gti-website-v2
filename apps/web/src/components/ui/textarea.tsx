@@ -1,15 +1,13 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { fieldClassName } from "./input";
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
 	return (
 		<textarea
 			data-slot="textarea"
-			className={cn(
-				"border-input text-primary-foreground placeholder:text-sm placeholder:text-primary-foreground focus:ring-1 focus:ring-blue-500 flex field-sizing-content min-h-16 w-full rounded-2xl border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mb-0",
-				className
-			)}
+			className={cn(fieldClassName, "flex field-sizing-content min-h-28 resize-none", className)}
 			{...props}
 		/>
 	);

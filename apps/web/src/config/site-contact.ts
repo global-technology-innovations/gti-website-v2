@@ -1,3 +1,5 @@
+export const whatsappHref = "https://wa.me/421917089618";
+
 export const siteContact = {
 	email: "info@global-technology-innovations.com",
 	address: "Jenisejská 45A, 040 12 Košice-Nad Jazerom",
@@ -8,7 +10,7 @@ export const siteContact = {
 	socials: [
 		{
 			key: "whatsapp",
-			href: "https://wa.me/421917089618",
+			href: whatsappHref,
 		},
 		{
 			key: "facebook",
@@ -24,3 +26,6 @@ export const siteContact = {
 export const phoneHref = (phone: string) => `tel:${phone.replace(/\s+/g, "")}`;
 
 export const mapHref = `https://maps.google.com/?q=${encodeURIComponent(siteContact.address)}`;
+
+/** Сюди прокручують кнопки «Заявка» та «Залишити заявку». */
+export const contactFormId = "contact-form";

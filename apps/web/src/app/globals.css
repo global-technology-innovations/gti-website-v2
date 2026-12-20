@@ -47,119 +47,38 @@ body {
 }
 
 /* Scroll reveal animations */
-@keyframes slideInLeftMobile {
+/*
+ * Поява під час прокручування. Клас animate-wait ставить ScrollAnimationProvider, і лише тому, що нижче екрана.
+ * Перший екран видно одразу, а якщо скрипт не запустився, видно всю сторінку.
+ */
+.animate-wait {
+	opacity: 0;
+}
+
+.animate-in-view {
+	animation: slideIn 0.4s ease-out;
+}
+
+.animate-slide-left {
+	--slide-from: translateX(-24px);
+}
+
+.animate-slide-right {
+	--slide-from: translateX(24px);
+}
+
+.animate-slide-up {
+	--slide-from: translateY(-24px);
+}
+
+.animate-slide-bottom {
+	--slide-from: translateY(24px);
+}
+
+@keyframes slideIn {
 	from {
 		opacity: 0;
-		transform: translateX(-30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes slideInRightMobile {
-	from {
-		opacity: 0;
-		transform: translateX(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes slideInLeft {
-	from {
-		opacity: 0;
-		transform: translateX(-100px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes slideInBottom {
-	from {
-		opacity: 0;
-		transform: translateY(100px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes slideInUp {
-	from {
-		opacity: 0;
-		transform: translateY(-100px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes slideInRight {
-	from {
-		opacity: 0;
-		transform: translateX(100px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-/* Без скриптів анімація не запуститься, тому текст не ховаємо. */
-@media (scripting: enabled) {
-	.animate-slide-left,
-	.animate-slide-up,
-	.animate-slide-bottom,
-	.animate-slide-right {
-		opacity: 0;
-		will-change: opacity, transform;
-	}
-}
-
-.animate-slide-left.animate-in-view {
-	animation: slideInLeftMobile 0.6s ease-out forwards;
-}
-
-@media (min-width: 768px) {
-	.animate-slide-left.animate-in-view {
-		animation: slideInLeft 0.6s ease-out forwards;
-	}
-}
-
-.animate-slide-up.animate-in-view {
-	animation: slideInUp 0.6s ease-out 0.2s forwards;
-}
-
-.animate-slide-bottom.animate-in-view {
-	animation: slideInBottom 0.6s ease-out 0.2s forwards;
-}
-
-.animate-slide-right.animate-in-view {
-	animation: slideInRightMobile 0.6s ease-out 0.4s forwards;
-}
-
-@media (min-width: 768px) {
-	.animate-slide-right.animate-in-view {
-		animation: slideInRight 0.6s ease-out 0.4s forwards;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.animate-slide-left,
-	.animate-slide-up,
-	.animate-slide-bottom,
-	.animate-slide-right {
-		opacity: 1;
-		transform: none;
-		animation: none !important;
+		transform: var(--slide-from);
 	}
 }
 
@@ -283,7 +202,7 @@ body {
 }
 
 h1 {
-	@apply text-[32px] md:text-[40px] lg:text-[64px] leading-[36px] md:leading-[48px] lg:leading-[74px] font-bold;
+	@apply text-[28px] min-[360px]:text-[32px] md:text-[40px] lg:text-[64px] leading-[36px] md:leading-[48px] lg:leading-[74px] font-bold;
 }
 .h1 {
 	@apply text-[24px] sm:text-[32px] md:text-[40px] lg:text-[64px] leading-[74px] font-bold;

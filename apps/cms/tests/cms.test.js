@@ -102,7 +102,6 @@ test('invalid messages are refused', async () => {
   const nested = `${Array.from({ length: 3000 }, (_, i) => `g${i}`).join(':')}:u@ex.co`;
   const invalid = [
     { ...message, name: '' },
-    { ...message, message: '   ' },
     { ...message, name: 'x'.repeat(201) },
     { ...message, message: 'x'.repeat(5001) },
     { ...message, email: 'not-an-email' },
@@ -120,6 +119,15 @@ test('invalid messages are refused', async () => {
     assert.deepEqual(await response.json(), { ok: false, error: 'invalid' });
   }
   assert.equal(cms.outside.mails.length, 0);
+});
+
+test('a message without a text or e-mail is accepted', async () => {
+  const response = await postContact({ name: 'Len telefón', phone: message.phone, email: '', message: '  ' });
+  assert.equal(response.status, 200);
+
+  const stored = await cms.strapi.documents(MESSAGES).findFirst({ filters: { name: 'Len telefón' } });
+  assert.equal(stored.message, 'Без повідомлення, просить передзвонити.');
+  assert.match(cms.outside.mails[0].text, /просить передзвонити/);
 });
 
 test('a line break in the name cannot add a mail header', async () => {

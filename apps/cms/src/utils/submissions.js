@@ -40,9 +40,10 @@ const parseMessage = (body) => {
       phone: matching(body.phone, 40, PHONE),
       message: text(body.message, 5000),
     },
-    ['name', 'message']
+    ['name']
   );
-  return fields && (fields.email || fields.phone) ? fields : null;
+  if (!fields || !(fields.email || fields.phone)) return null;
+  return { ...fields, message: fields.message ?? 'Без повідомлення, просить передзвонити.' };
 };
 
 const parseApplication = (body) =>

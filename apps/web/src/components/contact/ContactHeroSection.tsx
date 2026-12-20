@@ -1,73 +1,97 @@
 import { Button, Card } from "@/components/ui";
+import { phoneHref, siteContact, whatsappHref } from "@/config/site-contact";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
-const quickContactLinks = [
-	{
-		key: "phone",
-		iconSrc: "/icons/phone-calling.svg",
-		href: "tel:+421917089618",
-		external: false,
-	},
-	{
-		key: "whatsapp",
-		iconSrc: "/icons/whatsapp.svg",
-		href: "https://wa.me/421917089618",
-		external: true,
-	},
-	{
-		key: "facebook",
-		iconSrc: "/icons/facebook.svg",
-		href: "https://www.facebook.com/share/19oenjwYPz/",
-		external: true,
-	},
-	{
-		key: "email",
-		iconSrc: "/icons/inbox.svg",
-		href: "mailto:info@global-technology-innovations.com",
-		external: false,
-	},
-] as const;
-
 export function ContactHeroSection() {
 	const t = useTranslations("ContactPage");
+	const tContact = useTranslations("ContactFormSection");
+
+	const quickContacts: QuickContact[] = [
+		{
+			key: "phone",
+			iconSrc: "/icons/phone-calling.svg",
+			value: siteContact.phones.sk,
+			note: tContact("hours"),
+			href: phoneHref(siteContact.phones.sk),
+			isPrimary: true,
+		},
+		{ key: "whatsapp", iconSrc: "/icons/whatsapp.svg", value: siteContact.phones.sk, href: whatsappHref, isPrimary: true },
+		{
+			key: "facebook",
+			iconSrc: "/icons/facebook.svg",
+			value: t("QuickContacts.items.facebook.value"),
+			href: siteContact.socials.find(({ key }) => key === "facebook")!.href,
+		},
+		{ key: "email", iconSrc: "/icons/inbox.svg", value: siteContact.email, href: `mailto:${siteContact.email}` },
+	];
 
 	return (
-		<section className="py-10 md:py-20">
+		<section className="pt-6 pb-8 md:py-20">
 			<div className="container mx-auto px-4">
-				<div className="mx-auto max-w-[1080px] text-center animate-slide-bottom">
+				<div className="mx-auto max-w-[1080px] text-center">
 					<h1 className="text-primary uppercase h2">
 						{t.rich("Hero.title", {
 							highlight: (chunks) => <span className="text-secondary">{chunks}</span>,
 						})}
 					</h1>
-					<p className="mx-auto mt-6 max-w-[760px] text-primary-foreground">{t("Hero.description")}</p>
+					<p className="mx-auto mt-3 max-w-[760px] text-primary-foreground md:mt-6">{t("Hero.description")}</p>
 				</div>
 
-				<div className="mt-6 lg:mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-					{quickContactLinks.map((item) => (
-						<Card
-							key={item.key}
-							variant="outline"
-							className="flex flex-col items-center justify-between p-6 md:p-8 animate-slide-bottom"
-						>
-							<Image src={item.iconSrc} alt="" width={30} height={30} className="size-[30px]" aria-hidden />
-							<h3 className="mt-3 md:mt-6 card-title text-primary">{t(`QuickContacts.items.${item.key}.title`)}</h3>
-							<Button asChild variant="secondary" className="mt-3 md:mt-6 w-full sm:w-fit">
-								<a
-									href={item.href}
-									target={item.external ? "_blank" : undefined}
-									rel={item.external ? "noopener noreferrer" : undefined}
+				{/* На телефоні чотири невисокі рядки, щоб форма була ближче. */}
+				<div className="mt-5 grid gap-2.5 md:mt-12 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
+					{quickContacts.map((item) => {
+						const isExternal = item.href.startsWith("http");
+
+						return (
+							<Card
+								key={item.key}
+								variant="outline"
+								className="flex-row items-center gap-3 rounded-2xl px-3.5 py-3 md:flex-col md:gap-0 md:rounded-3xl md:p-8 md:text-center"
+							>
+								<Image src={item.iconSrc} alt="" width={30} height={30} className="size-7 md:size-[30px]" aria-hidden />
+								<div className="min-w-0 flex-1 md:mt-5">
+									<h2 className="!text-[15px] !leading-5 text-primary md:!text-lg md:uppercase">
+										{t(`QuickContacts.items.${item.key}.title`)}
+									</h2>
+									<p className="!text-[13.5px] !leading-5 text-primary-foreground [overflow-wrap:anywhere] md:mt-2 md:!text-base md:!font-semibold md:text-primary">
+										{item.value}
+									</p>
+									{item.note ? <p className="hidden !text-sm text-primary-foreground md:block">{item.note}</p> : null}
+								</div>
+								<Button
+									asChild
+									variant="secondary"
+									className={
+										item.isPrimary
+											? "shrink-0 px-4 py-2.5 text-sm md:mt-5 md:px-7 md:py-3.5 md:text-[17px]"
+											: "shrink-0 border-transparent bg-secondary/10 px-4 py-2.5 text-sm text-secondary shadow-none md:mt-5 md:px-7 md:py-3.5 md:text-[17px]"
+									}
 								>
-									{t(`QuickContacts.items.${item.key}.action`)}
-									<ArrowRight className="size-4 shrink-0" />
-								</a>
-							</Button>
-						</Card>
-					))}
+									<a
+										href={item.href}
+										target={isExternal ? "_blank" : undefined}
+										rel={isExternal ? "noopener noreferrer" : undefined}
+									>
+										{t(`QuickContacts.items.${item.key}.action`)}
+										<ArrowRight className="size-4 shrink-0 max-md:hidden" />
+									</a>
+								</Button>
+							</Card>
+						);
+					})}
 				</div>
 			</div>
 		</section>
 	);
+}
+
+interface QuickContact {
+	key: "phone" | "whatsapp" | "facebook" | "email";
+	iconSrc: string;
+	value: string;
+	note?: string;
+	href: string;
+	isPrimary?: boolean;
 }

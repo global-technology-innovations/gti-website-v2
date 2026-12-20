@@ -1,6 +1,12 @@
-/** Перевіряє довжину номера для його країни. Довідник країн великий, тому вантажимо його лише під час перевірки. */
-export async function isPhoneNumber(value: string | undefined) {
-	const { isPossiblePhoneNumber } = await import("react-phone-number-input");
+// Довідник країн великий, тому вантажимо його лише тоді, коли він потрібен.
+const loadPhoneLibrary = () => import("react-phone-number-input");
 
-	return isPossiblePhoneNumber(value ?? "");
+/** Перевіряє довжину номера для його країни. */
+export async function isPhoneNumber(value: string | undefined) {
+	return (await loadPhoneLibrary()).isPossiblePhoneNumber(value ?? "");
+}
+
+/** +421917089618 → +421 917 089 618 */
+export async function formatPhone(value: string) {
+	return (await loadPhoneLibrary()).formatPhoneNumberIntl(value) || value;
 }

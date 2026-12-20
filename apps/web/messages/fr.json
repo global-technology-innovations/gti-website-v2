@@ -7,7 +7,7 @@
 			"services": "Services",
 			"portfolio": "Portfolio",
 			"careers": "Carrière",
-			"outstaffing": "Externalisation",
+			"outstaffing": "Équipes de chantier",
 			"blog": "Blog",
 			"contact": "Contact"
 		},
@@ -119,41 +119,7 @@
 			"headingStart": "Cycle complet de travaux",
 			"headingHighlight": "clés en main",
 			"description": "De l’idée et de la conception jusqu’à la réalisation et au support, nous assumons la responsabilité du résultat.",
-			"button": "Tous les services",
-			"items": {
-				"plastering": {
-					"title": "Plâtrerie",
-					"description": "Nous réalisons des travaux de plâtrerie intérieure et extérieure avec des surfaces lisses et régulières."
-				},
-				"putty": {
-					"title": "Enduits",
-					"description": "Nivellement professionnel des murs et plafonds avant peinture ou pose de papier peint."
-				},
-				"monolithic": {
-					"title": "Travaux monolithiques",
-					"description": "Travaux monolithiques des fondations aux dalles, conformément aux normes techniques."
-				},
-				"drywall": {
-					"title": "Travaux en plaques de plâtre",
-					"description": "Installation de plafonds, cloisons et structures décoratives en plaques de plâtre."
-				},
-				"paving": {
-					"title": "Pose de pavés",
-					"description": "Pose de pavés de haute qualité pour cours, allées et parkings."
-				},
-				"flooring": {
-					"title": "Pose de revêtements de sol",
-					"description": "Installation de tous types de revêtements de sol avec une finition soignée."
-				},
-				"painting": {
-					"title": "Travaux de peinture",
-					"description": "Peinture des murs, plafonds et façades avec un rendu uniforme."
-				},
-				"facade": {
-					"title": "Travaux de façade",
-					"description": "Travaux complets de façade incluant l’isolation et les finitions extérieures."
-				}
-			}
+			"button": "Tous les services ({count})"
 		}
 	},
 	"AboutPage": {
@@ -271,8 +237,6 @@
 	},
 	"OurServicesPage": {
 		"order": "Commander le service",
-		"showMore": "Plus de services",
-		"showLess": "Réduire la liste",
 		"Hero": {
 			"description": "Du concept et du design à l’exécution et au service — nous prenons la responsabilité du résultat.",
 			"headingStart": "Cycle complet de travaux",
@@ -283,12 +247,18 @@
 			"description": "Nous offrons une large gamme de services de construction de la conception à la réalisation. Projets résidentiels, commerciaux et spécialisés clés en main.",
 			"keywords": "services de construction, rénovations, nouvelles constructions, gestion de projet, travaux de construction"
 		},
-		"loadError": "Impossible de charger les services"
+		"loadError": "Impossible de charger les services",
+		"more": "En savoir plus",
+		"CallToAction": {
+			"title": "Nous chiffrons vos travaux",
+			"description": "Décrivez votre besoin : surface, ville, date de début souhaitée. La première évaluation est gratuite."
+		},
+		"related": "Souvent commandés <highlight>ensemble</highlight>"
 	},
 	"ContactPage": {
 		"Hero": {
-			"title": "Contactez-nous — <highlight>en quelques secondes</highlight>",
-			"description": "Nous sommes toujours prêts à répondre à vos questions et à fournir une consultation professionnelle"
+			"title": "Contactez<highlight>-nous</highlight>",
+			"description": "Appelez-nous, écrivez-nous sur WhatsApp ou laissez une demande."
 		},
 		"QuickContacts": {
 			"items": {
@@ -298,43 +268,22 @@
 				},
 				"whatsapp": {
 					"title": "WhatsApp",
-					"action": "Ouvrir"
+					"action": "Écrire"
 				},
 				"facebook": {
 					"title": "Facebook",
-					"action": "Ouvrir"
+					"action": "Ouvrir",
+					"value": "Page de l'entreprise"
 				},
 				"email": {
 					"title": "Email",
-					"action": "Ouvrir"
+					"action": "Écrire"
 				}
 			}
 		},
 		"FormSection": {
 			"title": "Remplissez le formulaire de contact",
-			"description": "Remplissez le formulaire et notre responsable vous contactera pendant la journée ouvrable pour une consultation détaillée. Vous recevrez une réponse rapide, un conseil professionnel et une évaluation gratuite du projet.",
-			"details": {
-				"phoneUa": {
-					"label": "Téléphone mobile",
-					"value": "+380 97 373 72 40"
-				},
-				"phoneSk": {
-					"label": "Téléphone mobile",
-					"value": "+421 917 089 618"
-				},
-				"email": {
-					"label": "Email",
-					"value": "info@global-technology-innovations.com"
-				},
-				"address": {
-					"label": "Adresse",
-					"value": "Jenisejská 45A, Košice"
-				},
-				"hours": {
-					"label": "Heures de travail",
-					"value": "Nous travaillons lun–ven : 09:00–18:00. Week-end : sam–dim."
-				}
-			}
+			"description": "Laissez votre numéro et nous vous rappellerons. La consultation et la première évaluation du projet sont gratuites."
 		},
 		"contacts": {
 			"whatsapp": "WhatsApp",
@@ -348,46 +297,52 @@
 		}
 	},
 	"ContactFormSection": {
-		"title": "VOUS AVEZ UNE <highlight>QUESTION OU UNE</highlight> PROPOSITION ?",
+		"title": "Parlez-nous <highlight>de votre projet</highlight>",
 		"description": "Pour poser une question, demander une consultation ou simplement faire connaissance, contactez-nous via les coordonnées fournies ou remplissez le formulaire pour que nous puissions vous recontacter.",
-		"phoneLabel": "Téléphone portable",
 		"emailLabel": "E-mail",
 		"addressLabel": "Adresse",
-		"address": "Jenisejská 45A, Košice"
+		"address": "Jenisejská 45A, Košice",
+		"phoneSkLabel": "Slovaquie, appels et WhatsApp",
+		"phoneUaLabel": "Ukraine",
+		"hoursLabel": "Horaires",
+		"hours": "lun.–ven., 9 h–18 h"
 	},
 	"ContactForm": {
-		"title": "Indiquez vos coordonnées pour un retour",
-		"namePlaceholder": "Votre nom *",
+		"title": "Laissez vos coordonnées, nous vous rappelons",
+		"namePlaceholder": "ex. Jean Dupont",
 		"nameError": "Le nom est obligatoire",
 		"phoneErrorRequired": "Le téléphone est obligatoire",
 		"phoneErrorPattern": "Numéro invalide. Choisissez un pays ou commencez par l'indicatif, par exemple +33",
 		"emailPlaceholder": "E-mail *",
-		"emailErrorRequired": "L'e-mail est requis",
 		"emailError": "Format d'e-mail invalide",
-		"messagePlaceholder": "Texte du message *",
-		"messageError": "Le message est obligatoire",
+		"messagePlaceholder": "Surface, ville, date de début souhaitée",
 		"privacyConsentStart": "J'accepte le traitement des données personnelles conformément à la",
 		"privacyConsentEnd": "",
 		"privacyConsentLink": "Politique de confidentialité",
 		"privacyError": "Vous devez consentir au traitement des données personnelles",
 		"submitButton": "Obtenir une consultation",
 		"success": {
-			"title": "Merci de nous avoir contactés !",
-			"message": "Votre message a été envoyé avec succès. Notre manager vous contactera bientôt."
+			"title": "Merci, votre demande est bien reçue",
+			"message": "Nous vous appellerons au <number></number> sous un jour ouvré (lun.–ven., 9 h–18 h).",
+			"call": "Urgent ? Appelez-nous",
+			"again": "Envoyer une autre demande"
 		},
 		"sendingButton": "Envoi...",
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"nameLabel": "Votre nom *",
+		"emailLabel": "E-mail (facultatif)",
+		"messageLabel": "Quels travaux sont à prévoir ? (facultatif)",
+		"replyTerm": "Nous répondons sous un jour ouvré (lun.–ven., 9 h–18 h)."
 	},
 	"ApplicationFormModal": {
 		"title": "Postuler à l'emploi",
 		"triggerLabel": "Postuler",
-		"namePlaceholder": "Votre nom *",
+		"nameLabel": "Votre nom *",
 		"nameError": "Le nom est obligatoire",
 		"phoneErrorRequired": "Le téléphone est obligatoire",
 		"phoneErrorPattern": "Numéro invalide. Choisissez un pays ou commencez par l'indicatif, par exemple +33",
-		"emailPlaceholder": "E-mail",
+		"emailLabel": "E-mail",
 		"emailError": "Format d'e-mail invalide",
-		"coverPlaceholder": "Lettre de motivation *",
+		"coverLabel": "Lettre de motivation *",
 		"coverError": "La lettre de motivation est obligatoire",
 		"fileInput": {
 			"dragDropText": "Glissez-déposez votre CV ici ou cliquez pour le choisir (PDF, 5 Mo maximum)",
@@ -405,7 +360,6 @@
 			"title": "Candidature envoyée !",
 			"message": "Merci pour votre candidature. Nous vous contacterons bientôt."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __",
 		"cvNotDelivered": "Nous avons reçu votre candidature, mais le fichier du CV n'est pas arrivé. Envoyez-le, s'il vous plaît, à {email}."
 	},
 	"CookiesPage": {
@@ -579,17 +533,17 @@
 	},
 	"OutstaffingPage": {
 		"Hero": {
-			"title": "Externalisation du <highlight>personnel</highlight> pour les projets de construction",
-			"description": "Nous fournissons des spécialistes expérimentés pour votre construction sans coûts inutiles de recherche et de maintien du personnel."
+			"title": "Équipes de chantier <highlight>pour vos travaux</highlight>",
+			"description": "Vous pilotez le projet, nous fournissons maçons, carreleurs, électriciens et autres artisans pour la durée nécessaire."
 		},
 		"Experience": {
 			"title": "Une expérience qui garantit des résultats <highlight>sur chantier</highlight>",
 			"paragraphs": {
-				"first": "Pour nous, l'outstaffing ne se limite pas à fournir du personnel, c'est aussi une responsabilité pour la qualité du travail sur votre chantier. Nous comprenons les spécificités des processus de construction, l'importance des délais et la valeur d'une équipe professionnelle capable de s'intégrer immédiatement sans formation supplémentaire.",
+				"first": "Pour nous, fournir une équipe ne se limite pas à mettre du personnel à disposition, c'est aussi une responsabilité pour la qualité du travail sur votre chantier. Nous comprenons les spécificités des processus de construction, l'importance des délais et la valeur d'une équipe professionnelle capable de s'intégrer immédiatement sans formation supplémentaire.",
 				"second": "Depuis 2009, nous travaillons dans le secteur du bâtiment et avons réalisé des centaines de projets de différentes tailles. Cette expérience pratique nous permet de constituer des équipes de spécialistes adaptées aux exigences réelles des chantiers modernes."
 			},
 			"button": "Contactez-nous",
-			"imageAlt": "Ouvrier du bâtiment pour la section outstaffing"
+			"imageAlt": "Ouvrier du bâtiment sur un chantier"
 		},
 		"Specialists": {
 			"title": "Nos spécialistes",
@@ -607,7 +561,7 @@
 		},
 		"Benefits": {
 			"title": "Avantages pour le client",
-			"subtitle": "Pourquoi choisir notre externalisation pour votre projet de construction.",
+			"subtitle": "Pourquoi choisir nos artisans pour votre projet de construction.",
 			"list": {
 				"speed": {
 					"title": "Démarrage rapide",
@@ -652,14 +606,14 @@
 		"CallToAction": {
 			"title": "Besoin d'une équipe dès maintenant ?",
 			"description": "Ne perdez pas de temps à chercher et gérer le personnel. Nous sélectionnerons rapidement des spécialistes qualifiés selon votre chantier, vos délais et votre budget.",
-			"buttonText": "Obtenir une consultation"
+			"buttonText": "Laisser une demande"
 		},
 		"Contact": {
-			"title": "Avez-vous besoin d'artisans dès <highlight>demain ?</highlight>",
-			"description": "Laissez une demande et nous vous contacterons dans l'heure afin de discuter des détails et de constituer une équipe de spécialistes expérimentés avec plus de 5 ans de pratique, en proposant des conditions de coopération et de paiement flexibles."
+			"title": "Besoin d'artisans <highlight>sur votre chantier ?</highlight>",
+			"description": "Laissez une demande : nous discuterons des détails et constituerons une équipe pour votre chantier."
 		},
 		"meta": {
-			"title": "Externalisation du personnel - Location de spécialistes en construction",
+			"title": "Équipes de chantier pour vos travaux - Personnel de construction",
 			"description": "Obtenez des spécialistes expérimentés en construction sans coûts inutiles de recherche et de maintien d'employés. Solution rapide pour vos projets de construction.",
 			"keywords": "externalisation, location de personnel, spécialistes en construction, maçons, électriciens, plombiers"
 		}
@@ -787,5 +741,15 @@
 		"title": "Une erreur est survenue",
 		"description": "Rechargez la page. Si cela ne suffit pas, appelez-nous.",
 		"reload": "Recharger la page"
+	},
+	"ContactActions": {
+		"call": "Appeler",
+		"request": "Demande",
+		"barLabel": "Contact rapide"
+	},
+	"PhoneField": {
+		"label": "Téléphone *",
+		"country": "Pays du numéro",
+		"callback": "Nous vous appellerons au {phone}"
 	}
 }

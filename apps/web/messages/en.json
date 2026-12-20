@@ -7,7 +7,7 @@
 			"services": "Services",
 			"portfolio": "Portfolio",
 			"careers": "Careers",
-			"outstaffing": "Outstaffing",
+			"outstaffing": "Construction crews",
 			"blog": "Blog",
 			"contact": "Contact"
 		},
@@ -119,41 +119,7 @@
 			"headingStart": "Full-cycle work",
 			"headingHighlight": "turnkey",
 			"description": "From concept and design to execution and service support, we take responsibility for the result.",
-			"button": "All services",
-			"items": {
-				"plastering": {
-					"title": "Plastering",
-					"description": "We perform interior and exterior plastering works with smooth, even surfaces."
-				},
-				"putty": {
-					"title": "Puttying",
-					"description": "Professional leveling of walls and ceilings before painting or wallpapering."
-				},
-				"monolithic": {
-					"title": "Monolithic works",
-					"description": "Monolithic construction works from foundations to slabs in line with all required technologies."
-				},
-				"drywall": {
-					"title": "Drywall works",
-					"description": "Installation of ceilings, partitions, and decorative drywall structures."
-				},
-				"paving": {
-					"title": "Paving",
-					"description": "High-quality paving for courtyards, pathways, and parking areas."
-				},
-				"flooring": {
-					"title": "Flooring installation",
-					"description": "Installation of all types of floor coverings with careful workmanship."
-				},
-				"painting": {
-					"title": "Painting works",
-					"description": "Painting of walls, ceilings, and facades with an even finish."
-				},
-				"facade": {
-					"title": "Facade works",
-					"description": "Comprehensive facade works including insulation and exterior finishing."
-				}
-			}
+			"button": "All services ({count})"
 		}
 	},
 	"AboutPage": {
@@ -271,8 +237,6 @@
 	},
 	"OurServicesPage": {
 		"order": "Order service",
-		"showMore": "More services",
-		"showLess": "Show fewer services",
 		"Hero": {
 			"description": "From concept and design to execution and service — we take responsibility for the result.",
 			"headingStart": "Full-cycle work",
@@ -283,58 +247,43 @@
 			"description": "We offer a wide range of construction services from design to implementation. Residential, commercial and specialized turnkey projects.",
 			"keywords": "construction services, renovations, new builds, project management, construction work"
 		},
-		"loadError": "Failed to load services"
+		"loadError": "Failed to load services",
+		"more": "Learn more",
+		"CallToAction": {
+			"title": "We will estimate the cost",
+			"description": "Describe the job: area, city, preferred start date. The initial estimate is free."
+		},
+		"related": "Often ordered <highlight>together</highlight>"
 	},
 	"ContactPage": {
 		"Hero": {
-			"title": "Get in touch with us — <highlight>in seconds</highlight>",
-			"description": "We are always ready to answer your questions and provide professional consultation"
+			"title": "Get in <highlight>touch</highlight>",
+			"description": "Call us, message us on WhatsApp or leave a request."
 		},
 		"QuickContacts": {
 			"items": {
 				"phone": {
 					"title": "Phone",
-					"action": "Call now"
+					"action": "Call"
 				},
 				"whatsapp": {
 					"title": "WhatsApp",
-					"action": "Open"
+					"action": "Message"
 				},
 				"facebook": {
 					"title": "Facebook",
-					"action": "Open"
+					"action": "Open",
+					"value": "Company page"
 				},
 				"email": {
 					"title": "Email",
-					"action": "Open"
+					"action": "Write"
 				}
 			}
 		},
 		"FormSection": {
 			"title": "Fill out the contact form",
-			"description": "Fill out the form and our manager will contact you during the working day for a detailed consultation. You will receive a quick response, professional advice and a free project evaluation.",
-			"details": {
-				"phoneUa": {
-					"label": "Mobile phone",
-					"value": "+380 97 373 72 40"
-				},
-				"phoneSk": {
-					"label": "Mobile phone",
-					"value": "+421 917 089 618"
-				},
-				"email": {
-					"label": "Email",
-					"value": "info@global-technology-innovations.com"
-				},
-				"address": {
-					"label": "Address",
-					"value": "Jenisejská 45A, Košice"
-				},
-				"hours": {
-					"label": "Working hours",
-					"value": "We work Mon–Fri: 09:00–18:00. Weekends: Sat–Sun."
-				}
-			}
+			"description": "Leave your number and we will call you back. The consultation and initial project evaluation are free."
 		},
 		"contacts": {
 			"whatsapp": "WhatsApp",
@@ -348,46 +297,52 @@
 		}
 	},
 	"ContactFormSection": {
-		"title": "HAVE A <highlight>QUESTION OR</highlight> PROPOSAL?",
+		"title": "Tell us <highlight>about your project</highlight>",
 		"description": "To ask a question, request a consultation, or simply get acquainted, contact us using the provided details or fill out the form so we can get back to you.",
-		"phoneLabel": "Mobile phone",
 		"emailLabel": "Email",
 		"addressLabel": "Address",
-		"address": "Jenisejská 45A, Košice"
+		"address": "Jenisejská 45A, Košice",
+		"phoneSkLabel": "Slovakia, calls and WhatsApp",
+		"phoneUaLabel": "Ukraine",
+		"hoursLabel": "Working hours",
+		"hours": "Mon–Fri, 9:00–18:00"
 	},
 	"ContactForm": {
-		"title": "Enter your details for feedback",
-		"namePlaceholder": "Your name *",
+		"title": "Leave your details and we will call you back",
+		"namePlaceholder": "e.g. John Smith",
 		"nameError": "Name is required",
 		"phoneErrorRequired": "Phone number is required",
 		"phoneErrorPattern": "Invalid number. Choose a country or start with the code, for example +421",
 		"emailPlaceholder": "E-mail *",
-		"emailErrorRequired": "Email is required",
 		"emailError": "Invalid email format",
-		"messagePlaceholder": "Message text *",
-		"messageError": "Message is required",
+		"messagePlaceholder": "Area, city, preferred start date",
 		"privacyConsentStart": "I agree to the processing of personal data in accordance with the",
 		"privacyConsentEnd": "",
 		"privacyConsentLink": "Privacy Policy",
 		"privacyError": "You must consent to the processing of personal data",
 		"submitButton": "Get a Consultation",
 		"success": {
-			"title": "Thank you for contacting us!",
-			"message": "Your message has been sent successfully. Our manager will contact you soon."
+			"title": "Thank you, we have your request",
+			"message": "We will call you on <number></number> within one business day (Mon–Fri, 9:00–18:00).",
+			"call": "Urgent? Call us",
+			"again": "Send another request"
 		},
 		"sendingButton": "Sending...",
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"nameLabel": "Your name *",
+		"emailLabel": "E-mail (optional)",
+		"messageLabel": "What needs to be done? (optional)",
+		"replyTerm": "We reply within one business day (Mon–Fri, 9:00–18:00)."
 	},
 	"ApplicationFormModal": {
 		"title": "Apply for Job",
 		"triggerLabel": "Apply",
-		"namePlaceholder": "Your name *",
+		"nameLabel": "Your name *",
 		"nameError": "Name is required",
 		"phoneErrorRequired": "Phone number is required",
 		"phoneErrorPattern": "Invalid number. Choose a country or start with the code, for example +421",
-		"emailPlaceholder": "E-mail",
+		"emailLabel": "E-mail",
 		"emailError": "Invalid email format",
-		"coverPlaceholder": "Cover Letter *",
+		"coverLabel": "Cover Letter *",
 		"coverError": "Cover letter is required",
 		"fileInput": {
 			"dragDropText": "Drag and drop your CV here, or click to browse (PDF, up to 5 MB)",
@@ -405,7 +360,6 @@
 			"title": "Application sent!",
 			"message": "Thank you for your application. We will contact you soon."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __",
 		"cvNotDelivered": "We have received your application, but the CV file did not arrive. Please send it to {email}."
 	},
 	"CookiesPage": {
@@ -579,17 +533,17 @@
 	},
 	"OutstaffingPage": {
 		"Hero": {
-			"title": "Outstaffing <highlight>personnel</highlight> for construction projects",
-			"description": "We provide experienced specialists for your construction without unnecessary costs for searching and maintaining staff."
+			"title": "Construction crews <highlight>for your site</highlight>",
+			"description": "You run the project, we provide bricklayers, tilers, electricians and other craftsmen for as long as you need them."
 		},
 		"Experience": {
 			"title": "Experience that guarantees results <highlight>on site</highlight>",
 			"paragraphs": {
-				"first": "For us, outstaffing is not just staff supply, but responsibility for the quality of work on your site. We understand construction specifics, discipline requirements and the value of a professional team that can join the project immediately without extra onboarding.",
+				"first": "For us, providing a crew is not just supplying staff, but taking responsibility for the quality of work on your site. We understand construction specifics, discipline requirements and the value of a professional team that can join the project immediately without extra onboarding.",
 				"second": "Since 2009 we have been working in construction and have delivered hundreds of projects of different scale. This practical experience allows us to build teams of specialists that meet the real demands of modern construction sites."
 			},
 			"button": "Contact us",
-			"imageAlt": "Construction worker for the outstaffing section"
+			"imageAlt": "Construction worker on site"
 		},
 		"Specialists": {
 			"title": "Our Specialists",
@@ -607,7 +561,7 @@
 		},
 		"Benefits": {
 			"title": "Benefits for the client",
-			"subtitle": "Why choose our outstaffing for your construction project.",
+			"subtitle": "Why choose our craftsmen for your construction project.",
 			"list": {
 				"speed": {
 					"title": "Quick start",
@@ -652,14 +606,14 @@
 		"CallToAction": {
 			"title": "Need a team right now?",
 			"description": "Do not waste time on searching for and onboarding personnel. We will quickly select qualified specialists according to your site, deadlines and budget.",
-			"buttonText": "Get a consultation"
+			"buttonText": "Leave a request"
 		},
 		"Contact": {
-			"title": "Do you need craftsmen as early as <highlight>tomorrow?</highlight>",
-			"description": "Leave a request and we will contact you within an hour to discuss the details and assemble a team of experienced specialists with 5+ years of experience, offering flexible cooperation and payment terms."
+			"title": "Need craftsmen <highlight>on your site?</highlight>",
+			"description": "Leave a request: we will discuss the details and put together a crew for your site."
 		},
 		"meta": {
-			"title": "Personnel Outstaffing - Construction Specialists Rental",
+			"title": "Construction Crews for Your Site - Personnel Outstaffing",
 			"description": "Get experienced construction specialists without unnecessary costs for searching and maintaining employees. Quick solution for your construction projects.",
 			"keywords": "outstaffing, personnel rental, construction specialists, bricklayers, electricians, plumbers"
 		}
@@ -787,5 +741,15 @@
 		"title": "Something went wrong",
 		"description": "Reload the page. If that does not help, call us.",
 		"reload": "Reload the page"
+	},
+	"ContactActions": {
+		"call": "Call",
+		"request": "Request",
+		"barLabel": "Quick contact"
+	},
+	"PhoneField": {
+		"label": "Phone *",
+		"country": "Country of the number",
+		"callback": "We will call you on {phone}"
 	}
 }

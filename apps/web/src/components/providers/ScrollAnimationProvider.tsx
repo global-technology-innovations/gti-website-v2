@@ -4,68 +4,51 @@ import { useEffect } from "react";
 
 const ANIMATION_SELECTOR = ".animate-slide-left, .animate-slide-up, .animate-slide-bottom, .animate-slide-right";
 
+/** Ховає до появи лише те, що нижче екрана. Видиме не чіпає, тому перший екран не блимає. */
 export function ScrollAnimationProvider() {
 	useEffect(() => {
-		if (typeof window === "undefined") return;
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const observedElements = new WeakSet<Element>();
+		const intersectionObserver = new IntersectionObserver(
+			(entries) => {
+				for (const { isIntersecting, target } of entries) {
+					if (!isIntersecting) continue;
 
-		const intersectionObserver = reduceMotion
-			? null
-			: new IntersectionObserver(
-					(entries, observer) => {
-						entries.forEach((entry) => {
-							if (!entry.isIntersecting) return;
-
-							entry.target.classList.add("animate-in-view");
-							observer.unobserve(entry.target);
-						});
-					},
-					// Без відсотка видимої площі: блок, вищий за кілька екранів, ніколи б його не набрав.
-					{ threshold: 0, rootMargin: "0px 0px -10% 0px" }
-				);
+					target.classList.replace("animate-wait", "animate-in-view");
+					intersectionObserver.unobserve(target);
+				}
+			},
+			// Без відсотка видимої площі: блок, вищий за кілька екранів, ніколи б його не набрав.
+			{ threshold: 0, rootMargin: "0px 0px -10% 0px" }
+		);
 
 		const registerElement = (element: Element) => {
-			if (observedElements.has(element)) return;
+			if (element.matches(".animate-wait, .animate-in-view")) return;
+			if (element.getBoundingClientRect().top < window.innerHeight) return;
 
-			observedElements.add(element);
-
-			if (reduceMotion) {
-				element.classList.add("animate-in-view");
-				return;
-			}
-
-			intersectionObserver?.observe(element);
+			element.classList.add("animate-wait");
+			intersectionObserver.observe(element);
 		};
 
-		const registerTree = (root: ParentNode) => {
-			if (root instanceof Element && root.matches(ANIMATION_SELECTOR)) {
-				registerElement(root);
-			}
-
-			root.querySelectorAll?.(ANIMATION_SELECTOR).forEach(registerElement);
+		const registerTree = (root: Document | Element) => {
+			if (root instanceof Element && root.matches(ANIMATION_SELECTOR)) registerElement(root);
+			root.querySelectorAll(ANIMATION_SELECTOR).forEach(registerElement);
 		};
 
 		registerTree(document);
 
 		const mutationObserver = new MutationObserver((mutations) => {
-			mutations.forEach((mutation) => {
-				mutation.addedNodes.forEach((node) => {
-					if (!(node instanceof Element)) return;
-					registerTree(node);
-				});
-			});
+			for (const { addedNodes } of mutations) {
+				addedNodes.forEach((node) => node instanceof Element && registerTree(node));
+			}
 		});
 
-		mutationObserver.observe(document.body, {
-			childList: true,
-			subtree: true,
-		});
+		mutationObserver.observe(document.body, { childList: true, subtree: true });
 
 		return () => {
 			mutationObserver.disconnect();
-			intersectionObserver?.disconnect();
+			intersectionObserver.disconnect();
+			document.querySelectorAll(".animate-wait").forEach((element) => element.classList.remove("animate-wait"));
 		};
 	}, []);
 

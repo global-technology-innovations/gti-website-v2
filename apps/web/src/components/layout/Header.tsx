@@ -2,11 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { phoneHref, siteContact } from "@/config/site-contact";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { FilledSections } from "@/types/content";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { Menu } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
@@ -26,6 +27,7 @@ const PATHS_WITH_BACKGROUND = [
 
 export const Header = ({ sections }: { sections: FilledSections }) => {
 	const t = useTranslations("Header");
+	const tContact = useTranslations("ContactFormSection");
 	const [open, setOpen] = useState(false);
 	const pathname = usePathname();
 	const currentPath = pathname?.replace(/\/+$/, "") || "/";
@@ -41,7 +43,7 @@ export const Header = ({ sections }: { sections: FilledSections }) => {
 					</Link>
 					<Link
 						href="/"
-						className="block whitespace-pre-line md:hidden lg:block leading-[17px] text-[15px] font-semibold text-primary-foreground"
+						className="block whitespace-pre-line max-[359px]:hidden md:hidden lg:block leading-[17px] text-[15px] font-semibold text-primary-foreground"
 					>
 						{t("companyNameMultiline")}
 					</Link>
@@ -63,15 +65,26 @@ export const Header = ({ sections }: { sections: FilledSections }) => {
 						</Link>
 					))}
 				</nav>
-				<div className="hidden md:block">
+				<div className="hidden md:flex items-center gap-3">
+					<a
+						href={phoneHref(siteContact.phones.sk)}
+						aria-label={siteContact.phones.sk}
+						className="flex items-center gap-2 whitespace-nowrap text-[15px] font-bold text-primary hover:text-secondary"
+					>
+						<span className="flex size-9 items-center justify-center rounded-full bg-secondary text-white xl:hidden">
+							<Phone className="size-4" aria-hidden />
+						</span>
+						<span className="hidden xl:inline">{siteContact.phones.sk}</span>
+					</a>
 					<LanguageSwitcher />
 				</div>
 
 				{/* Mobile nav */}
-				<div className="md:hidden">
+				<div className="flex items-center md:hidden">
+					<LanguageSwitcher />
 					<Sheet open={open} onOpenChange={setOpen}>
 						<SheetTrigger asChild>
-							<Button variant="ghost" aria-label={t("mobileNavigationMenuLabel")}>
+							<Button variant="ghost" className="pr-1 pl-4" aria-label={t("mobileNavigationMenuLabel")}>
 								<Menu className="size-7" />
 							</Button>
 						</SheetTrigger>
@@ -93,7 +106,16 @@ export const Header = ({ sections }: { sections: FilledSections }) => {
 										{t(`nav.${key}`)}
 									</Link>
 								))}
-								<LanguageSwitcher />
+								<div className="mt-3 flex w-full flex-col items-center gap-3 border-t border-border px-4 pt-5">
+									{(["sk", "ua"] as const).map((country) => (
+										<a key={country} href={phoneHref(siteContact.phones[country])} className="text-center text-primary">
+											<span className="block text-lg font-bold">{siteContact.phones[country]}</span>
+											<span className="block text-sm text-primary-foreground">
+												{tContact(country === "sk" ? "phoneSkLabel" : "phoneUaLabel")}
+											</span>
+										</a>
+									))}
+								</div>
 							</nav>
 						</SheetContent>
 					</Sheet>

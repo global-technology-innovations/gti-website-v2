@@ -1,37 +1,32 @@
-"use client";
-
-import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { CmsImage } from "@/components/ui/cms-image";
 import { Link } from "@/i18n/navigation";
-import type { MediaFile } from "@/types/content";
+import type { Service } from "@/types/content";
+import { ArrowRight } from "lucide-react";
 
-export function ServiceCard({ slug, title, description, image }: ServiceCardProps) {
+/** На телефоні й планшеті невисокий рядок, щоб увесь список проглядався швидко. На комп'ютері картка з великим фото. */
+export function ServiceCard({ service }: { service: Service }) {
 	return (
 		<Link
-			href={`/our-services/${slug}`}
+			href={`/our-services/${service.slug}`}
 			prefetch={false}
-			className="group flex h-full flex-col gap-3 cursor-pointer hover:scale-[1.03] transition-all duration-300"
+			className="group flex h-full items-center gap-3 rounded-[20px] border border-[#ECECEC] p-2 transition-all duration-300 lg:flex-col lg:items-stretch lg:border-0 lg:p-0 lg:hover:scale-[1.03]"
 		>
-			<div className="relative w-full h-48 md:h-64 shrink-0 overflow-hidden rounded-3xl group-hover:grayscale-0 transition-all duration-300">
+			<div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl lg:h-64 lg:w-full lg:rounded-3xl">
 				<CmsImage
-					image={image}
-					alt={title}
+					image={service.image}
+					alt={service.title}
 					fill
-					sizes="(max-width: 1024px) 100vw, 400px"
+					sizes="(max-width: 1023px) 96px, 400px"
 					className="select-none object-cover object-center"
 				/>
 			</div>
-			<Card className="flex flex-1 flex-col px-8 py-6 transition-all duration-300 group-hover:bg-background group-hover:border-background">
-				<CardTitle>{title}</CardTitle>
-				<CardDescription className="mt-2">{description}</CardDescription>
-			</Card>
+			<div className="min-w-0 flex-1 transition-all duration-300 lg:rounded-3xl lg:border lg:border-[#ECECEC] lg:px-8 lg:py-6 lg:group-hover:bg-background">
+				<h2 className="!text-base !font-bold !leading-5 text-primary lg:!text-lg lg:!leading-6 lg:uppercase">{service.title}</h2>
+				<p className="mt-1 line-clamp-2 !text-[13px] !leading-[18px] text-muted-foreground lg:mt-2 lg:line-clamp-none lg:!text-sm">
+					{service.shortDescription}
+				</p>
+			</div>
+			<ArrowRight className="mr-1 size-5 shrink-0 text-secondary lg:hidden" aria-hidden />
 		</Link>
 	);
-}
-
-interface ServiceCardProps {
-	slug: string;
-	title: string;
-	description: string;
-	image: MediaFile;
 }

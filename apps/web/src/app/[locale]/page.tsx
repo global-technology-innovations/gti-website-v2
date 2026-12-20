@@ -10,6 +10,7 @@ import {
 	OrganizationSchema,
 	ServicesSection,
 } from "@/components";
+import { getContent } from "@/lib/content";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -61,7 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
 			<HeroSection />
 			<AboutUsSection />
-			<ServicesSection />
+			<ServicesSection services={getContent(locale).services} />
 			<FAQSection />
 			<ContactSection />
 		</>

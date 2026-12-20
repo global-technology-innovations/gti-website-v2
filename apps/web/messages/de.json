@@ -7,7 +7,7 @@
 			"services": "Leistungen",
 			"portfolio": "Portfolio",
 			"careers": "Karriere",
-			"outstaffing": "Outstaffing",
+			"outstaffing": "Bauteams",
 			"blog": "Blog",
 			"contact": "Kontakt"
 		},
@@ -44,12 +44,12 @@
 	},
 	"HomePage": {
 		"HeroSection": {
-			"title": "Umfassende schlüsselfertige Bau­lösungen",
+			"title": "Schlüsselfertig bauen und renovieren",
 			"description": "Wir bieten ein vollständiges Spektrum an Bauleistungen für Wohn-, Geschäfts- und Spezialobjekte.",
 			"button": "Kontaktieren Sie uns",
-			"headingStart": "Umfassende",
-			"headingHighlight": "Bau-",
-			"headingEnd": "Lösungen schlüsselfertig",
+			"headingStart": "Schlüsselfertig",
+			"headingHighlight": "bauen und renovieren",
+			"headingEnd": "",
 			"testimonial": {
 				"name": "Oleksandr Kovalenko",
 				"role": "CEO, Horizon Group",
@@ -119,41 +119,7 @@
 			"headingStart": "Kompletter Arbeitszyklus",
 			"headingHighlight": "schlüsselfertig",
 			"description": "Von der Idee und Planung bis zur Umsetzung und weiteren Betreuung übernehmen wir Verantwortung für das Ergebnis.",
-			"button": "Alle Leistungen",
-			"items": {
-				"plastering": {
-					"title": "Putzarbeiten",
-					"description": "Wir führen Innen- und Außenputzarbeiten mit glatten und hochwertigen Oberflächen aus."
-				},
-				"putty": {
-					"title": "Spachtelarbeiten",
-					"description": "Professionelles Glätten von Wänden und Decken vor dem Streichen oder Tapezieren."
-				},
-				"monolithic": {
-					"title": "Monolithische Arbeiten",
-					"description": "Monolithische Arbeiten vom Fundament bis zur Decke unter Einhaltung aller technischen Vorgaben."
-				},
-				"drywall": {
-					"title": "Trockenbauarbeiten",
-					"description": "Montage von Decken, Trennwänden und dekorativen Trockenbaukonstruktionen."
-				},
-				"paving": {
-					"title": "Pflasterarbeiten",
-					"description": "Hochwertige Verlegung von Pflaster für Höfe, Wege und Parkflächen."
-				},
-				"flooring": {
-					"title": "Bodenverlegung",
-					"description": "Montage aller Arten von Bodenbelägen mit präziser Ausführung."
-				},
-				"painting": {
-					"title": "Malerarbeiten",
-					"description": "Anstrich von Wänden, Decken und Fassaden mit gleichmäßigem Ergebnis."
-				},
-				"facade": {
-					"title": "Fassadenarbeiten",
-					"description": "Umfassende Fassadenarbeiten einschließlich Dämmung und Außenveredelung."
-				}
-			}
+			"button": "Alle Leistungen ({count})"
 		}
 	},
 	"AboutPage": {
@@ -271,8 +237,6 @@
 	},
 	"OurServicesPage": {
 		"order": "Service bestellen",
-		"showMore": "Mehr Leistungen",
-		"showLess": "Weniger Leistungen",
 		"Hero": {
 			"description": "Von Konzept und Planung bis Umsetzung und Service – wir übernehmen Verantwortung für das Ergebnis.",
 			"headingStart": "Kompletter Arbeitszyklus",
@@ -283,12 +247,18 @@
 			"description": "Wir bieten ein breites Spektrum an Bauleistungen vom Design bis zur Umsetzung. Wohn-, Gewerbe- und Spezialprojekte schlüsselfertig.",
 			"keywords": "baudienstleistungen, renovierungen, neubauten, projektmanagement, bauarbeiten"
 		},
-		"loadError": "Leistungen konnten nicht geladen werden"
+		"loadError": "Leistungen konnten nicht geladen werden",
+		"more": "Mehr erfahren",
+		"CallToAction": {
+			"title": "Wir kalkulieren die Kosten",
+			"description": "Beschreiben Sie die Arbeiten: Fläche, Ort, gewünschter Beginn. Die erste Einschätzung ist kostenlos."
+		},
+		"related": "Wird oft <highlight>zusammen bestellt</highlight>"
 	},
 	"ContactPage": {
 		"Hero": {
-			"title": "Kontaktieren Sie uns — <highlight>in Sekunden</highlight>",
-			"description": "Wir sind immer bereit, Ihre Fragen zu beantworten und eine professionelle Beratung zu bieten"
+			"title": "Kontaktieren <highlight>Sie uns</highlight>",
+			"description": "Rufen Sie an, schreiben Sie per WhatsApp oder senden Sie eine Anfrage."
 		},
 		"QuickContacts": {
 			"items": {
@@ -298,43 +268,22 @@
 				},
 				"whatsapp": {
 					"title": "WhatsApp",
-					"action": "Öffnen"
+					"action": "Schreiben"
 				},
 				"facebook": {
 					"title": "Facebook",
-					"action": "Öffnen"
+					"action": "Öffnen",
+					"value": "Firmenseite"
 				},
 				"email": {
 					"title": "E-Mail",
-					"action": "Öffnen"
+					"action": "Schreiben"
 				}
 			}
 		},
 		"FormSection": {
 			"title": "Kontaktformular ausfüllen",
-			"description": "Füllen Sie das Formular aus und unser Manager wird Sie innerhalb des Arbeitstages für eine detaillierte Beratung kontaktieren. Sie erhalten eine schnelle Rückmeldung, professionelle Beratung und eine kostenlose Projekteinschätzung.",
-			"details": {
-				"phoneUa": {
-					"label": "Mobiltelefon",
-					"value": "+380 97 373 72 40"
-				},
-				"phoneSk": {
-					"label": "Mobiltelefon",
-					"value": "+421 917 089 618"
-				},
-				"email": {
-					"label": "E-Mail",
-					"value": "info@global-technology-innovations.com"
-				},
-				"address": {
-					"label": "Adresse",
-					"value": "Jenisejská 45A, Košice"
-				},
-				"hours": {
-					"label": "Arbeitszeiten",
-					"value": "Wir arbeiten Mo–Fr: 09:00–18:00. Wochenende: Sa–So."
-				}
-			}
+			"description": "Hinterlassen Sie Ihre Nummer und wir rufen zurück. Beratung und erste Projekteinschätzung sind kostenlos."
 		},
 		"contacts": {
 			"whatsapp": "WhatsApp",
@@ -348,46 +297,52 @@
 		}
 	},
 	"ContactFormSection": {
-		"title": "HABEN SIE EINE <highlight>FRAGE ODER EIN</highlight> ANGEBOT?",
+		"title": "Erzählen Sie uns <highlight>von Ihrem Projekt</highlight>",
 		"description": "Um eine Frage zu stellen, eine Beratung anzufordern oder uns einfach kennenzulernen, kontaktieren Sie uns über die angegebenen Kontaktdaten oder füllen Sie das Formular aus, damit wir uns bei Ihnen melden können.",
-		"phoneLabel": "Mobiltelefon",
 		"emailLabel": "E-Mail",
 		"addressLabel": "Adresse",
-		"address": "Jenisejská 45A, Košice"
+		"address": "Jenisejská 45A, Košice",
+		"phoneSkLabel": "Slowakei, Anrufe und WhatsApp",
+		"phoneUaLabel": "Ukraine",
+		"hoursLabel": "Arbeitszeiten",
+		"hours": "Mo–Fr, 9:00–18:00 Uhr"
 	},
 	"ContactForm": {
-		"title": "Geben Sie Ihre Kontaktdaten für eine Rückmeldung an",
-		"namePlaceholder": "Ihr Name *",
+		"title": "Hinterlassen Sie Ihre Kontaktdaten, wir rufen zurück",
+		"namePlaceholder": "z. B. Max Mustermann",
 		"nameError": "Name ist erforderlich",
 		"phoneErrorRequired": "Telefonnummer ist erforderlich",
 		"phoneErrorPattern": "Ungültige Nummer. Wählen Sie ein Land oder beginnen Sie mit der Vorwahl, zum Beispiel +49",
 		"emailPlaceholder": "E-Mail *",
-		"emailErrorRequired": "E-Mail ist erforderlich",
 		"emailError": "Ungültiges E-Mail-Format",
-		"messagePlaceholder": "Nachrichtentext *",
-		"messageError": "Nachricht ist erforderlich",
+		"messagePlaceholder": "Fläche, Ort, gewünschter Beginn",
 		"privacyConsentStart": "Ich stimme der Verarbeitung personenbezogener Daten gemäß der",
 		"privacyConsentEnd": "zu",
 		"privacyConsentLink": "Datenschutzrichtlinie",
 		"privacyError": "Sie müssen der Verarbeitung personenbezogener Daten zustimmen",
 		"submitButton": "Beratung anfordern",
 		"success": {
-			"title": "Vielen Dank für Ihre Kontaktaufnahme!",
-			"message": "Ihre Nachricht wurde erfolgreich gesendet. Unser Manager wird sich bald bei Ihnen melden."
+			"title": "Danke, Ihre Anfrage ist angekommen",
+			"message": "Wir rufen Sie innerhalb eines Werktags unter <number></number> an (Mo–Fr, 9:00–18:00 Uhr).",
+			"call": "Dringend? Anrufen",
+			"again": "Weitere Anfrage senden"
 		},
 		"sendingButton": "Wird gesendet...",
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"nameLabel": "Ihr Name *",
+		"emailLabel": "E-Mail (optional)",
+		"messageLabel": "Was soll gemacht werden? (optional)",
+		"replyTerm": "Wir antworten innerhalb eines Werktags (Mo–Fr, 9:00–18:00 Uhr)."
 	},
 	"ApplicationFormModal": {
 		"title": "Sich für Stelle bewerben",
 		"triggerLabel": "Bewerben",
-		"namePlaceholder": "Ihr Name *",
+		"nameLabel": "Ihr Name *",
 		"nameError": "Name ist erforderlich",
 		"phoneErrorRequired": "Telefonnummer ist erforderlich",
 		"phoneErrorPattern": "Ungültige Nummer. Wählen Sie ein Land oder beginnen Sie mit der Vorwahl, zum Beispiel +49",
-		"emailPlaceholder": "E-Mail",
+		"emailLabel": "E-Mail",
 		"emailError": "Ungültiges E-Mail-Format",
-		"coverPlaceholder": "Anschreiben *",
+		"coverLabel": "Anschreiben *",
 		"coverError": "Anschreiben ist erforderlich",
 		"fileInput": {
 			"dragDropText": "Ziehen Sie Ihren Lebenslauf hierher oder klicken Sie zur Auswahl (PDF, bis 5 MB)",
@@ -405,7 +360,6 @@
 			"title": "Bewerbung gesendet!",
 			"message": "Vielen Dank für Ihre Bewerbung. Wir werden uns bald bei Ihnen melden."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __",
 		"cvNotDelivered": "Ihre Bewerbung ist angekommen, die Datei mit dem Lebenslauf jedoch nicht. Bitte senden Sie sie an {email}."
 	},
 	"CookiesPage": {
@@ -579,17 +533,17 @@
 	},
 	"OutstaffingPage": {
 		"Hero": {
-			"title": "Outstaffing von <highlight>Personal</highlight> für Bauprojekte",
-			"description": "Wir stellen erfahrene Spezialisten für Ihren Bau zur Verfügung ohne unnötige Kosten für Suche und Personalerhaltung."
+			"title": "Bauteams <highlight>für Ihre Baustelle</highlight>",
+			"description": "Sie leiten das Projekt, wir stellen Maurer, Fliesenleger, Elektriker und andere Fachkräfte für die benötigte Zeit."
 		},
 		"Experience": {
 			"title": "Erfahrung, die Ergebnisse <highlight>auf der Baustelle</highlight> garantiert",
 			"paragraphs": {
-				"first": "Für uns bedeutet Outstaffing nicht nur Personalbereitstellung, sondern auch Verantwortung für die Qualität der Arbeit auf Ihrer Baustelle. Wir kennen die Besonderheiten von Bauprozessen, die Bedeutung von Terminen und den Wert eines professionellen Teams, das ohne zusätzliche Einarbeitung sofort einsatzbereit ist.",
+				"first": "Ein Team zu stellen bedeutet für uns nicht nur Personalbereitstellung, sondern auch Verantwortung für die Qualität der Arbeit auf Ihrer Baustelle. Wir kennen die Besonderheiten von Bauprozessen, die Bedeutung von Terminen und den Wert eines professionellen Teams, das ohne zusätzliche Einarbeitung sofort einsatzbereit ist.",
 				"second": "Seit 2009 arbeiten wir im Bauwesen und haben Hunderte Projekte unterschiedlicher Größenordnung umgesetzt. Diese praktische Erfahrung ermöglicht es uns, Teams von Spezialisten zusammenzustellen, die den realen Anforderungen moderner Baustellen entsprechen."
 			},
 			"button": "Kontaktieren Sie uns",
-			"imageAlt": "Bauarbeiter für den Outstaffing-Bereich"
+			"imageAlt": "Bauarbeiter auf der Baustelle"
 		},
 		"Specialists": {
 			"title": "Unsere Spezialisten",
@@ -607,7 +561,7 @@
 		},
 		"Benefits": {
 			"title": "Vorteile für den Kunden",
-			"subtitle": "Warum unser Outstaffing für Ihr Bauprojekt wählen.",
+			"subtitle": "Warum Sie unsere Fachkräfte für Ihr Bauprojekt wählen sollten.",
 			"list": {
 				"speed": {
 					"title": "Schneller Start",
@@ -652,14 +606,14 @@
 		"CallToAction": {
 			"title": "Brauchen Sie jetzt sofort ein Team?",
 			"description": "Verlieren Sie keine Zeit mit der Suche und administrativen Abwicklung von Personal. Wir stellen schnell qualifizierte Spezialisten passend zu Ihrem Objekt, Zeitplan und Budget zusammen.",
-			"buttonText": "Beratung erhalten"
+			"buttonText": "Anfrage senden"
 		},
 		"Contact": {
-			"title": "Brauchen Sie Fachkräfte schon <highlight>morgen?</highlight>",
-			"description": "Hinterlassen Sie eine Anfrage und wir melden uns innerhalb einer Stunde, um die Details zu besprechen und ein Team erfahrener Spezialisten mit mehr als 5 Jahren Praxis sowie flexiblen Kooperations- und Zahlungsbedingungen zusammenzustellen."
+			"title": "Brauchen Sie Fachkräfte <highlight>auf der Baustelle?</highlight>",
+			"description": "Senden Sie uns eine Anfrage: Wir besprechen die Details und stellen ein Team für Ihre Baustelle zusammen."
 		},
 		"meta": {
-			"title": "Personal-Outstaffing - Vermietung von Bauspezialisten",
+			"title": "Bauteams für Ihre Baustelle - Personal-Outstaffing",
 			"description": "Erhalten Sie erfahrene Bauspezialisten ohne unnötige Kosten für die Suche und Wartung von Mitarbeitern. Schnelle Lösung für Ihre Bauprojekte.",
 			"keywords": "outstaffing, personalvermietung, bauspezialisten, maurer, elektriker, klempner"
 		}
@@ -787,5 +741,15 @@
 		"title": "Ein Fehler ist aufgetreten",
 		"description": "Laden Sie die Seite neu. Wenn das nicht hilft, rufen Sie uns an.",
 		"reload": "Seite neu laden"
+	},
+	"ContactActions": {
+		"call": "Anrufen",
+		"request": "Anfrage",
+		"barLabel": "Schnellkontakt"
+	},
+	"PhoneField": {
+		"label": "Telefon *",
+		"country": "Land der Telefonnummer",
+		"callback": "Wir rufen Sie unter {phone} an"
 	}
 }

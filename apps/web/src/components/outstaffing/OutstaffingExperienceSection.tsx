@@ -1,7 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui";
-import { ArrowRight } from "lucide-react";
+import { contactFormId } from "@/config/site-contact";
+import { ArrowDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -25,18 +26,18 @@ export function OutstaffingExperienceSection() {
 					<p className="mt-6 text-center md:text-left text-primary-foreground">{t("paragraphs.second")}</p>
 
 					<Button asChild className="hidden lg:inline-flex mt-10">
-						<a href="#outstaffing-cta">
+						<a href={`#${contactFormId}`}>
 							{t("button")}
-							<ArrowRight className="size-4 shrink-0" />
+							<ArrowDown className="size-4 shrink-0" />
 						</a>
 					</Button>
 				</div>
 			</div>
 			<div className="mt-10 flex justify-center lg:hidden animate-slide-bottom">
 				<Button asChild>
-					<a href="#outstaffing-cta">
+					<a href={`#${contactFormId}`}>
 						{t("button")}
-						<ArrowRight className="size-4 shrink-0" />
+						<ArrowDown className="size-4 shrink-0" />
 					</a>
 				</Button>
 			</div>

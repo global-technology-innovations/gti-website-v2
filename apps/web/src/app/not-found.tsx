@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 // Лише тексти, які потрібні цій сторінці.
-const { Common, Header, Footer, LanguageSwitcher, NotFoundPage: NotFoundTexts, ContactPage } = messages;
+const { Common, Header, Footer, LanguageSwitcher, NotFoundPage: NotFoundTexts, ContactPage, ContactFormSection } = messages;
 const pageMessages = {
 	Common,
 	Header,
@@ -19,6 +19,7 @@ const pageMessages = {
 	LanguageSwitcher,
 	NotFoundPage: NotFoundTexts,
 	ContactPage: { contacts: ContactPage.contacts },
+	ContactFormSection,
 };
 
 export default function NotFound() {

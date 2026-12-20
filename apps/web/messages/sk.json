@@ -7,7 +7,7 @@
 			"services": "Služby",
 			"portfolio": "Portfólio",
 			"careers": "Kariéra",
-			"outstaffing": "Outstaffing",
+			"outstaffing": "Stavebné tímy",
 			"blog": "Blog",
 			"contact": "Kontakt"
 		},
@@ -119,41 +119,7 @@
 			"headingStart": "Kompletný cyklus prác",
 			"headingHighlight": "na kľúč",
 			"description": "Od nápadu a projektovania až po realizáciu a servisnú podporu preberáme zodpovednosť za výsledok.",
-			"button": "Všetky služby",
-			"items": {
-				"plastering": {
-					"title": "Omietky",
-					"description": "Realizujeme vnútorné aj vonkajšie omietkárske práce s rovnými a kvalitnými povrchmi."
-				},
-				"putty": {
-					"title": "Tmelenie",
-					"description": "Profesionálne vyrovnávanie stien a stropov pred maľovaním alebo tapetovaním."
-				},
-				"monolithic": {
-					"title": "Monolitické práce",
-					"description": "Monolitické práce od základov až po stropy v súlade s technologickými normami."
-				},
-				"drywall": {
-					"title": "Sadrokartónové práce",
-					"description": "Montáž stropov, priečok a dekoratívnych sadrokartónových konštrukcií."
-				},
-				"paving": {
-					"title": "Pokládka dlažby",
-					"description": "Kvalitná pokládka dlažby pre dvory, chodníky a parkovacie plochy."
-				},
-				"flooring": {
-					"title": "Pokládka podláh",
-					"description": "Montáž všetkých typov podlahových krytín s dôrazom na precízne spracovanie."
-				},
-				"painting": {
-					"title": "Maliarske práce",
-					"description": "Maľovanie stien, stropov a fasád s rovnomerným a estetickým výsledkom."
-				},
-				"facade": {
-					"title": "Fasádne práce",
-					"description": "Komplexné fasádne práce vrátane zateplenia a finálnych úprav budov."
-				}
-			}
+			"button": "Všetky služby ({count})"
 		}
 	},
 	"AboutPage": {
@@ -271,8 +237,6 @@
 	},
 	"OurServicesPage": {
 		"order": "Objednať službu",
-		"showMore": "Viac služieb",
-		"showLess": "Menej služieb",
 		"Hero": {
 			"description": "Od konceptu a návrhu až po realizáciu a servis — preberáme zodpovednosť za výsledok.",
 			"headingStart": "Kompletný cyklus prác",
@@ -283,12 +247,18 @@
 			"description": "Ponúkame široký rozsah stavebných služieb od dizajnu po realizáciu. Rezidenčné, komerčné a špecializované projekty na kľúč.",
 			"keywords": "stavebné služby, rekonštrukcie, novostavby, projektový manažment, stavebné práce"
 		},
-		"loadError": "Nepodarilo sa načítať služby"
+		"loadError": "Nepodarilo sa načítať služby",
+		"more": "Viac",
+		"CallToAction": {
+			"title": "Vypočítame cenu prác",
+			"description": "Opíšte, čo potrebujete: plocha, mesto, kedy by ste chceli začať. Predbežné zhodnotenie je bezplatné."
+		},
+		"related": "Často sa objednáva <highlight>spolu</highlight>"
 	},
 	"ContactPage": {
 		"Hero": {
-			"title": "Spojte sa s nami — <highlight>za pár sekúnd</highlight>",
-			"description": "Vždy sme pripravení odpovedať na vaše otázky a poskytnúť odbornú konzultáciu"
+			"title": "Kontaktujte <highlight>nás</highlight>",
+			"description": "Zavolajte, napíšte cez WhatsApp alebo vyplňte formulár."
 		},
 		"QuickContacts": {
 			"items": {
@@ -298,43 +268,22 @@
 				},
 				"whatsapp": {
 					"title": "WhatsApp",
-					"action": "Otvoriť"
+					"action": "Napísať"
 				},
 				"facebook": {
 					"title": "Facebook",
-					"action": "Otvoriť"
+					"action": "Otvoriť",
+					"value": "Stránka firmy"
 				},
 				"email": {
 					"title": "Email",
-					"action": "Otvoriť"
+					"action": "Napísať"
 				}
 			}
 		},
 		"FormSection": {
 			"title": "Vyplňte kontaktný formulár",
-			"description": "Vyplňte formulár a náš manažér vás bude kontaktovať počas pracovného dňa pre detailnú konzultáciu. Dostanete rýchlu odpoveď, odborné poradenstvo a bezplatné zhodnotenie projektu.",
-			"details": {
-				"phoneUa": {
-					"label": "Mobilný telefón",
-					"value": "+380 97 373 72 40"
-				},
-				"phoneSk": {
-					"label": "Mobilný telefón",
-					"value": "+421 917 089 618"
-				},
-				"email": {
-					"label": "Email",
-					"value": "info@global-technology-innovations.com"
-				},
-				"address": {
-					"label": "Adresa",
-					"value": "Jenisejská 45A, Košice"
-				},
-				"hours": {
-					"label": "Pracovný čas",
-					"value": "Pracujeme Po–Pi: 09:00–18:00. Víkendy: So–Ne."
-				}
-			}
+			"description": "Nechajte nám číslo a my vám zavoláme. Konzultácia a predbežné zhodnotenie projektu sú bezplatné."
 		},
 		"contacts": {
 			"whatsapp": "WhatsApp",
@@ -348,46 +297,52 @@
 		}
 	},
 	"ContactFormSection": {
-		"title": "MÁTE <highlight>OTÁZKU ALEBO</highlight> PONUKU?",
+		"title": "Povedzte nám <highlight>o vašom projekte</highlight>",
 		"description": "Ak chcete položiť otázku, požiadať o konzultáciu alebo sa jednoducho zoznámiť, kontaktujte nás na uvedených kontaktoch alebo vyplňte formulár, aby sme vás mohli kontaktovať.",
-		"phoneLabel": "Mobilný telefón",
 		"emailLabel": "E-mail",
 		"addressLabel": "Adresa",
-		"address": "Jenisejská 45A, Košice"
+		"address": "Jenisejská 45A, Košice",
+		"phoneSkLabel": "Slovensko, hovory a WhatsApp",
+		"phoneUaLabel": "Ukrajina",
+		"hoursLabel": "Pracovný čas",
+		"hours": "Po–Pi, 9:00–18:00"
 	},
 	"ContactForm": {
-		"title": "Uveďte svoje údaje na spätnú väzbu",
-		"namePlaceholder": "Vaše meno *",
+		"title": "Nechajte nám kontakt, ozveme sa vám",
+		"namePlaceholder": "napr. Ján Novák",
 		"nameError": "Meno je povinné",
 		"phoneErrorRequired": "Telefón je povinný",
 		"phoneErrorPattern": "Neplatné číslo. Vyberte krajinu alebo začnite predvoľbou, napríklad +421",
 		"emailPlaceholder": "E-mail *",
-		"emailErrorRequired": "Email je povinný",
 		"emailError": "Neplatný formát e-mailu",
-		"messagePlaceholder": "Text správy *",
-		"messageError": "Správa je povinná",
+		"messagePlaceholder": "Plocha, mesto, kedy by ste chceli začať",
 		"privacyConsentStart": "Súhlasím so spracovaním osobných údajov v súlade s",
 		"privacyConsentEnd": "",
 		"privacyConsentLink": "Zásadami ochrany osobných údajov",
 		"privacyError": "Musíte súhlasiť so spracovaním osobných údajov",
 		"submitButton": "Získať konzultáciu",
 		"success": {
-			"title": "Ďakujeme za kontakt!",
-			"message": "Vaša správa bola úspešne odoslaná. Náš manažér vás bude čoskoro kontaktovať."
+			"title": "Ďakujeme, dopyt sme prijali",
+			"message": "Zavoláme vám na <number></number> do jedného pracovného dňa (Po–Pi, 9:00–18:00).",
+			"call": "Súrne? Zavolajte",
+			"again": "Odoslať ďalší dopyt"
 		},
 		"sendingButton": "Odosiela sa...",
-		"phonePlaceholder": "+___ __ ___ __ __"
+		"nameLabel": "Vaše meno *",
+		"emailLabel": "E-mail (nepovinné)",
+		"messageLabel": "Čo potrebujete urobiť? (nepovinné)",
+		"replyTerm": "Odpovieme do jedného pracovného dňa (Po–Pi, 9:00–18:00)."
 	},
 	"ApplicationFormModal": {
-		"title": "Přihlásiť sa na pozíciu",
-		"triggerLabel": "Přihlásiť sa",
-		"namePlaceholder": "Vaše meno *",
+		"title": "Prihlásiť sa na pozíciu",
+		"triggerLabel": "Prihlásiť sa",
+		"nameLabel": "Vaše meno *",
 		"nameError": "Meno je povinné",
 		"phoneErrorRequired": "Telefón je povinný",
 		"phoneErrorPattern": "Neplatné číslo. Vyberte krajinu alebo začnite predvoľbou, napríklad +421",
-		"emailPlaceholder": "E-mail",
+		"emailLabel": "E-mail",
 		"emailError": "Neplatný formát e-mailu",
-		"coverPlaceholder": "Motivačný list *",
+		"coverLabel": "Motivačný list *",
 		"coverError": "Motivačný list je povinný",
 		"fileInput": {
 			"dragDropText": "Pretiahnite svoj životopis sem alebo kliknite pre výber (PDF, do 5 MB)",
@@ -405,7 +360,6 @@
 			"title": "Prihláška odoslaná!",
 			"message": "Ďakujeme za vašu prihlášku. Čoskoro vás budeme kontaktovať."
 		},
-		"phonePlaceholder": "+___ __ ___ __ __",
 		"cvNotDelivered": "Žiadosť sme prijali, ale súbor so životopisom nedorazil. Pošlite ho, prosím, na {email}."
 	},
 	"CookiesPage": {
@@ -579,17 +533,17 @@
 	},
 	"OutstaffingPage": {
 		"Hero": {
-			"title": "Outstaffing <highlight>personálu</highlight> pre stavebné projekty",
-			"description": "Poskytujeme skúsených špecialistov pre vašu výstavbu bez zbytočných nákladov na hľadanie a udržiavanie zamestnancov."
+			"title": "Stavebné tímy <highlight>pre vašu stavbu</highlight>",
+			"description": "Projekt riadite vy, my dodáme murárov, obkladačov, elektrikárov a ďalších majstrov na potrebný čas."
 		},
 		"Experience": {
 			"title": "Skúsenosti, ktoré garantujú výsledok <highlight>na stavbe</highlight>",
 			"paragraphs": {
-				"first": "Pre nás outstaffing neznamená len poskytnutie personálu, ale aj zodpovednosť za kvalitu práce na vašej stavbe. Rozumieme špecifikám stavebných procesov, dôležitosti termínov aj hodnote profesionálneho tímu, ktorý sa dokáže okamžite zapojiť do práce bez dodatočného zaškolenia.",
+				"first": "Dodať tím pre nás neznamená len poskytnúť personál, ale aj prevziať zodpovednosť za kvalitu práce na vašej stavbe. Rozumieme špecifikám stavebných procesov, dôležitosti termínov aj hodnote profesionálneho tímu, ktorý sa dokáže okamžite zapojiť do práce bez dodatočného zaškolenia.",
 				"second": "Od roku 2009 pôsobíme v stavebníctve a realizovali sme stovky projektov rôzneho rozsahu. Práve tieto praktické skúsenosti nám umožňujú zostavovať tímy špecialistov, ktoré zodpovedajú reálnym požiadavkám moderných stavieb."
 			},
 			"button": "Kontaktujte nás",
-			"imageAlt": "Stavebný pracovník pre sekciu outstaffingu"
+			"imageAlt": "Stavebný pracovník na stavbe"
 		},
 		"Specialists": {
 			"title": "Naši špecialisti",
@@ -607,7 +561,7 @@
 		},
 		"Benefits": {
 			"title": "Výhody pre klienta",
-			"subtitle": "Prečo si vybrať náš outstaffing pre váš stavebný projekt.",
+			"subtitle": "Prečo si vybrať našich majstrov pre vašu stavbu.",
 			"list": {
 				"speed": {
 					"title": "Rýchly štart",
@@ -652,14 +606,14 @@
 		"CallToAction": {
 			"title": "Potrebujete tím už teraz?",
 			"description": "Nestrácajte čas hľadaním a administratívou okolo personálu. Rýchlo vyberieme kvalifikovaných špecialistov podľa vášho objektu, termínov a rozpočtu.",
-			"buttonText": "Získať konzultáciu"
+			"buttonText": "Odoslať dopyt"
 		},
 		"Contact": {
-			"title": "Potrebujete majstrov už <highlight>zajtra?</highlight>",
-			"description": "Zanechajte žiadosť a do hodiny sa vám ozveme, aby sme prediskutovali detaily a zostavili tím skúsených špecialistov s praxou viac ako 5 rokov a flexibilnými podmienkami spolupráce a platby."
+			"title": "Potrebujete majstrov <highlight>na stavbu?</highlight>",
+			"description": "Pošlite nám dopyt: preberieme detaily a zostavíme tím pre vašu stavbu."
 		},
 		"meta": {
-			"title": "Outstaffing personálu - Prenájom stavebných špecialistov",
+			"title": "Stavebné tímy pre vašu stavbu - Outstaffing personálu",
 			"description": "Získajte skúsených stavebných špecialistov bez zbytočných nákladov na hľadanie a udržiavanie zamestnancov. Rýchle riešenie pre vaše stavebné projekty.",
 			"keywords": "outstaffing, prenájom pracovníkov, stavební špecialist, murári, elektrikári, santechnici"
 		}
@@ -787,5 +741,15 @@
 		"title": "Nastala chyba",
 		"description": "Obnovte stránku. Ak to nepomôže, zavolajte nám.",
 		"reload": "Obnoviť stránku"
+	},
+	"ContactActions": {
+		"call": "Zavolať",
+		"request": "Dopyt",
+		"barLabel": "Rýchly kontakt"
+	},
+	"PhoneField": {
+		"label": "Telefón *",
+		"country": "Krajina čísla",
+		"callback": "Zavoláme vám na {phone}"
 	}
 }

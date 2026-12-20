@@ -42,7 +42,7 @@ export default async function OutstaffingPage({ params }: { params: Promise<{ lo
 			<BenefitsSection />
 			<SpecialistsSection />
 			<CallToActionSection
-				sectionId="outstaffing-cta"
+				hasFormOnPage
 				title={t("CallToAction.title")}
 				description={t("CallToAction.description")}
 				buttonText={t("CallToAction.buttonText")}

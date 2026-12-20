@@ -14,32 +14,22 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { FormError } from "./FormError";
+import { fieldErrorProps, FormField } from "./FormField";
 import PhoneInputField from "./PhoneInputField";
 
-export function ContactForm({ onSubmitAction, isSubmitting, error, className = "", variant = "default" }: ContactFormProps) {
+export function ContactForm({ onSubmitAction, isSubmitting, error, className }: ContactFormProps) {
 	const t = useTranslations("ContactForm");
-	const privacyId = useId();
-	const isApplicationVariant = variant === "application";
-	const fieldClassName = isApplicationVariant
-		? "border-border bg-white px-5 text-primary-foreground placeholder:text-primary-foreground shadow-none"
-		: "";
-	const fieldStateClassName = (hasError: boolean) =>
-		hasError
-			? isApplicationVariant
-				? "border-destructive focus:ring-2 focus:ring-destructive/30"
-				: "border-red-500 focus:ring-2 focus:ring-red-500"
-			: isApplicationVariant
-				? "border-border focus:ring-2 focus:ring-ring/20"
-				: "border-input focus:ring-1 focus:ring-blue-500";
-	const errorClassName = isApplicationVariant ? "!text-xs !text-destructive mt-1 mb-0" : "!text-xs !text-red-500 mt-1";
+	const tPhone = useTranslations("PhoneField");
+	// На сторінці може бути дві форми: у розділі контактів і у вікні.
+	const id = useId();
+	const ids = { name: `${id}-name`, phone: `${id}-phone`, email: `${id}-email`, message: `${id}-message`, privacy: `${id}-privacy` };
 
 	const {
 		register,
 		handleSubmit,
 		control,
 		formState: { errors },
-		reset,
-	} = useForm<FormData>({
+	} = useForm<ContactFormValues>({
 		defaultValues: {
 			name: "",
 			phone: "",
@@ -52,171 +42,110 @@ export function ContactForm({ onSubmitAction, isSubmitting, error, className = "
 
 	return (
 		<form
-			onSubmit={handleSubmit((data) => onSubmitAction(data, reset))}
-			className={cn(
-				"flex w-full flex-col gap-4 bg-white",
-				isApplicationVariant ? "items-center" : "mx-auto max-w-[650px] rounded-[24px] border border-input px-3 py-4 md:p-6",
-				className
-			)}
+			onSubmit={handleSubmit(onSubmitAction)}
+			noValidate
+			className={cn("flex w-full flex-col gap-4 rounded-3xl border border-input bg-white px-3 py-4 md:p-6", className)}
 		>
 			{/* honeypot */}
 			<input type="text" {...register("_hp")} className="hidden" tabIndex={-1} autoComplete="off" />
 
-			{/* Name */}
-			<Input
-				id="contact-name"
-				placeholder={t("namePlaceholder")}
-				aria-invalid={!!errors.name}
-				maxLength={200}
-				{...register("name", { required: t("nameError") })}
-				className={cn(fieldClassName, fieldStateClassName(!!errors.name))}
-			/>
-			{errors.name && (
-				<p id="name-error" role="status" aria-live="polite" className={errorClassName}>
-					{t("nameError")}
-				</p>
-			)}
+			<FormField id={ids.name} label={t("nameLabel")} error={errors.name?.message}>
+				<Input
+					id={ids.name}
+					placeholder={t("namePlaceholder")}
+					autoComplete="name"
+					maxLength={200}
+					{...fieldErrorProps(ids.name, errors.name)}
+					{...register("name", { validate: (value) => !!value.trim() || t("nameError") })}
+				/>
+			</FormField>
 
-			{/* Phone */}
-			<Controller
-				name="phone"
-				control={control}
-				rules={{
-					required: t("phoneErrorRequired"),
-					validate: async (value) => (await isPhoneNumber(value)) || t("phoneErrorPattern"),
-				}}
-				render={({ field }) => (
-					<PhoneInputField
-						{...field}
-						hasError={!!errors.phone}
-						aria-invalid={!!errors.phone}
-						id="contact-phone"
-						placeholder={t("phonePlaceholder")}
-						className={isApplicationVariant ? fieldClassName : undefined}
-					/>
-				)}
-			/>
-			{errors.phone && (
-				<p id="phone-error" role="status" aria-live="polite" className={errorClassName}>
-					{errors.phone.message}
-				</p>
-			)}
-
-			{/* Email */}
-			<Input
-				id="contact-email"
-				type="email"
-				placeholder={t("emailPlaceholder")}
-				aria-invalid={!!errors.email}
-				{...register("email", {
-					required: t("emailErrorRequired"),
-					pattern: {
-						value: EMAIL_PATTERN,
-						message: t("emailError"),
-					},
-				})}
-				className={cn(fieldClassName, fieldStateClassName(!!errors.email))}
-			/>
-
-			{errors.email && (
-				<p id="email-error" role="status" aria-live="polite" className={errorClassName}>
-					{errors.email.message}
-				</p>
-			)}
-
-			{/* Message */}
-			<Textarea
-				id="contact-message"
-				placeholder={t("messagePlaceholder")}
-				aria-invalid={!!errors.message}
-				maxLength={5000}
-				{...register("message", { required: t("messageError") })}
-				className={cn(
-					isApplicationVariant
-						? "min-h-[122px] border bg-white px-5 py-5 text-[18px] text-primary-foreground placeholder:text-primary-foreground shadow-none resize-none"
-						: "text-primary-foreground placeholder:text-primary-foreground",
-					fieldStateClassName(!!errors.message)
-				)}
-			/>
-			{errors.message && (
-				<p id="message-error" role="status" aria-live="polite" className={errorClassName}>
-					{t("messageError")}
-				</p>
-			)}
-
-			{/* Privacy Consent */}
-			<div className={cn("flex items-start", isApplicationVariant ? "mb-0 gap-3 pt-2" : "space-x-2")}>
+			<FormField id={ids.phone} label={tPhone("label")} error={errors.phone?.message}>
 				<Controller
-					name="privacyConsent"
+					name="phone"
 					control={control}
-					rules={{ required: t("privacyError") }}
-					render={({ field }) => (
-						<Checkbox
-							id={privacyId}
-							checked={!!field.value}
-							onCheckedChange={(val) => field.onChange(!!val)}
-							aria-invalid={!!errors.privacyConsent}
-							aria-describedby={errors.privacyConsent ? "privacy-error" : undefined}
-							className={cn(
-								"mt-1",
-								isApplicationVariant &&
-									"size-6 rounded-full border-border data-[state=checked]:border-secondary data-[state=checked]:bg-white data-[state=checked]:text-secondary"
-							)}
+					rules={{
+						required: t("phoneErrorRequired"),
+						validate: async (value) => (await isPhoneNumber(value)) || t("phoneErrorPattern"),
+					}}
+					render={({ field: { value, onChange, onBlur } }) => (
+						<PhoneInputField
+							id={ids.phone}
+							value={value}
+							onChange={onChange}
+							onBlur={onBlur}
+							{...fieldErrorProps(ids.phone, errors.phone)}
 						/>
 					)}
 				/>
-				<label
-					htmlFor={privacyId}
-					className={cn(
-						"cursor-pointer text-primary-foreground",
-						isApplicationVariant ? "text-[14px] md:text-[15px] leading-[1.45]" : "text-sm"
-					)}
-				>
-					{t("privacyConsentStart")}{" "}
-					<Link
-						href="/privacy-policy"
-						className={cn(
-							"text-secondary hover:text-secondary",
-							isApplicationVariant ? "font-medium underline underline-offset-2" : "text-sm hover:underline"
+			</FormField>
+
+			<FormField id={ids.email} label={t("emailLabel")} error={errors.email?.message}>
+				<Input
+					id={ids.email}
+					type="email"
+					placeholder="name@example.com"
+					autoComplete="email"
+					{...fieldErrorProps(ids.email, errors.email)}
+					{...register("email", { pattern: { value: EMAIL_PATTERN, message: t("emailError") } })}
+				/>
+			</FormField>
+
+			<FormField id={ids.message} label={t("messageLabel")}>
+				<Textarea id={ids.message} placeholder={t("messagePlaceholder")} maxLength={5000} {...register("message")} />
+			</FormField>
+
+			<div>
+				<div className="flex items-start gap-3">
+					<Controller
+						name="privacyConsent"
+						control={control}
+						rules={{ required: t("privacyError") }}
+						render={({ field }) => (
+							<Checkbox
+								id={ids.privacy}
+								ref={field.ref}
+								checked={field.value}
+								onCheckedChange={(value) => field.onChange(!!value)}
+								className="mt-0.5 size-5"
+								{...fieldErrorProps(ids.privacy, errors.privacyConsent)}
+							/>
 						)}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						{t("privacyConsentLink")}
-					</Link>
-					{t("privacyConsentEnd") && ` ${t("privacyConsentEnd")}`}
-				</label>
+					/>
+					<label htmlFor={ids.privacy} className="cursor-pointer text-sm text-primary-foreground">
+						{t("privacyConsentStart")}{" "}
+						<Link href="/privacy-policy" className="text-secondary underline" target="_blank" rel="noopener noreferrer">
+							{t("privacyConsentLink")}
+						</Link>
+						{t("privacyConsentEnd") && ` ${t("privacyConsentEnd")}`}
+					</label>
+				</div>
+				{errors.privacyConsent ? (
+					<p id={`${ids.privacy}-error`} role="alert" className="mt-1 !text-xs !text-destructive">
+						{t("privacyError")}
+					</p>
+				) : null}
 			</div>
-			{errors.privacyConsent && (
-				<p id="privacy-error" role="status" aria-live="polite" className={cn(errorClassName, isApplicationVariant && "w-full")}>
-					{t("privacyError")}
-				</p>
-			)}
 
 			{error ? <FormError error={error} /> : null}
 
-			{/* Submit */}
-			<Button
-				variant="secondary"
-				type="submit"
-				disabled={isSubmitting}
-				className={cn("mx-auto w-fit", isApplicationVariant ? "mt-4" : "mt-6")}
-			>
+			<Button variant="secondary" type="submit" disabled={isSubmitting} className="mx-auto mt-2 w-fit">
 				{isSubmitting ? t("sendingButton") : t("submitButton")}
-				{isApplicationVariant && <ArrowRight className="size-4" />}
+				<ArrowRight className="size-4" />
 			</Button>
+			<p className="text-center !text-sm text-primary-foreground">{t("replyTerm")}</p>
 		</form>
 	);
 }
 
 interface ContactFormProps {
-	onSubmitAction: (data: FormData, reset: () => void) => void;
+	onSubmitAction: (values: ContactFormValues) => void;
 	isSubmitting?: boolean;
 	error?: SubmissionError | null;
 	className?: string;
-	variant?: "default" | "application";
 }
-export interface FormData {
+
+export interface ContactFormValues {
 	name: string;
 	phone: string;
 	email: string;

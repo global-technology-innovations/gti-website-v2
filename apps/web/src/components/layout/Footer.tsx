@@ -1,7 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/config/site";
-import { siteContact } from "@/config/site-contact";
+import { phoneHref, siteContact } from "@/config/site-contact";
 import { Link as LocaleLink } from "@/i18n/navigation";
 import type { FilledSections } from "@/types/content";
 import { useTranslations } from "next-intl";
@@ -19,12 +19,12 @@ export const Footer = ({ sections }: { sections: FilledSections }) => {
 	const t = useTranslations("Footer");
 	const tHeader = useTranslations("Header");
 	const tContact = useTranslations("ContactPage.contacts");
-	const navigation = getNavigation(sections).filter(({ key }) => key !== "home" && key !== "outstaffing");
+	const navigation = getNavigation(sections).filter(({ key }) => key !== "home");
 	const { ico, register } = siteConfig.company;
 
 	return (
 		<footer className="relative mx-4 bg-primary rounded-3xl py-12 px-4 mt-4">
-			<div className="flex flex-col md:flex-row text-sm justify-between gap-5 container mx-auto px-6">
+			<div className="flex flex-col md:flex-row md:items-center text-sm justify-between gap-5 container mx-auto px-6">
 				{/* mobile */}
 				<div className="flex justify-around md:hidden">
 					<div className="flex flex-col items-center md:justify-around md:items-start gap-2">
@@ -56,12 +56,21 @@ export const Footer = ({ sections }: { sections: FilledSections }) => {
 				</div>
 
 				{/* desktop */}
-				<div className="hidden md:flex items-center md:justify-around md:items-start gap-8">
+				<div className="hidden md:flex flex-wrap items-start gap-x-8 gap-y-3">
 					{navigation.map(({ href, key }) => (
 						<LocaleLink key={href} href={href} className="text-white font-semibold text-[16px] underline-animate">
 							{tHeader(`nav.${key}`)}
 						</LocaleLink>
 					))}
+				</div>
+
+				<div className="flex flex-col items-center gap-2 border-t border-white/10 pt-5 text-center text-base text-white md:items-end md:border-0 md:pt-0 xl:flex-row xl:items-center xl:gap-6">
+					<a href={phoneHref(siteContact.phones.sk)} className="whitespace-nowrap font-bold">
+						{siteContact.phones.sk}
+					</a>
+					<a href={`mailto:${siteContact.email}`} className="text-[15px] hover:underline">
+						{siteContact.email}
+					</a>
 				</div>
 
 				<div className="hidden md:flex gap-4 justify-around">

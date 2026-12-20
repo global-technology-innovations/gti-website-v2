@@ -1,4 +1,13 @@
-import { AnalyticsGate, CookieBanner, CookieConsentProvider, Footer, Header, ScrollAnimationProvider } from "@/components";
+import {
+	AnalyticsGate,
+	CookieBanner,
+	CookieConsentProvider,
+	Footer,
+	Header,
+	LanguageHint,
+	MobileContactBar,
+	ScrollAnimationProvider,
+} from "@/components";
 import { generateCanonicalUrl, generateHreflangUrls } from "@/components/seo/PageMeta";
 import { siteConfig } from "@/config/site";
 import { HtmlDocument } from "@/components/layout/HtmlDocument";
@@ -73,9 +82,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 			<CookieConsentProvider>
 				<NextIntlClientProvider>
 					<ScrollAnimationProvider />
+					<LanguageHint />
 					<Header sections={sections} />
 					<main className="flex-1">{children}</main>
 					<Footer sections={sections} />
+					<MobileContactBar />
 					{hasAnalytics ? (
 						<>
 							<CookieBanner />
