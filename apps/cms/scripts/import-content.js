@@ -148,6 +148,8 @@ const prepareEnvironment = () => {
 
   Object.assign(process.env, {
     CRON_ENABLED: 'false',
+    // CMS на сервері працює в UTC: без цього дати записів зсуваються на різницю з місцевим часом.
+    TZ: 'UTC',
     SITE_API_TOKEN: '',
     DO_API_TOKEN: '',
     STRAPI_TELEMETRY_DISABLED: 'true',

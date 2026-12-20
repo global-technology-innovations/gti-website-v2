@@ -119,7 +119,8 @@ security add-generic-password -U -a gti -s gti-cloudflare -w
 ## 5. Сайт
 
 1. Скопіювати `.do/site.app.yaml` за межі репозиторію. `CMS_API_TOKEN` — те саме значення, що `SITE_API_TOKEN` у CMS,
-   `NEXT_PUBLIC_CMS_URL` — тимчасова адреса CMS. Блок `domains` і перше правило в `ingress` поки прибрати. Створити:
+   `NEXT_PUBLIC_CMS_URL` — тимчасова адреса CMS. Блок `domains`, перше правило в `ingress` і рядок `disable_email_obfuscation` поки прибрати:
+   останній платформа приймає лише разом із власним доменом. Створити:
    ```bash
    doctl apps create --spec ~/site.app.yaml
    ```
@@ -151,6 +152,7 @@ security add-generic-password -U -a gti -s gti-cloudflare -w
 1. Заздалегідь поставити в Cloudflare TTL записів `@` і `www` 5 хвилин.
 2. У кожному застосунку **Networking → Domains**: для CMS `cms.…`, для сайту `www.…` (основний) і адреса без `www`.
    Адреса без `www` має перенаправляти на `www`: це перше правило `ingress` у `.do/site.app.yaml`.
+   Разом із доменом повернути `disable_email_obfuscation: true`.
 3. У Cloudflare замінити записи Vercel для `@` і `www` на адресу, яку покаже App Platform, і додати `cms`.
    Усі три — CNAME і **DNS only**; корінь Cloudflare сам перетворить на A-запис. Записи MX, TXT і SRV не чіпати.
    Якщо є записи CAA, вони мають дозволяти `letsencrypt.org` і `pki.goog` (17.12.2026 їх не було).
