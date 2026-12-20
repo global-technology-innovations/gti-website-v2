@@ -1,16 +1,11 @@
 "use client";
 
+import { canCallBack } from "@/lib/callablePhone";
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type ComponentProps, type ComponentType, useMemo } from "react";
-import PhoneInput, {
-	type Country,
-	formatPhoneNumberIntl,
-	getCountries,
-	getCountryCallingCode,
-	isPossiblePhoneNumber,
-} from "react-phone-number-input";
+import PhoneInput, { type Country, formatPhoneNumberIntl, getCountries, getCountryCallingCode } from "react-phone-number-input/max";
 import flags from "react-phone-number-input/flags";
 import { PhoneTextInput } from "./PhoneTextInput";
 
@@ -50,7 +45,7 @@ export default function PhoneInputWithFlags({ value, className, ...props }: Phon
 			/>
 			{/* Помилку в коді країни видно одразу, а не після дзвінка не туди. */}
 			<p aria-live="polite" className="!text-[13px] !leading-5 text-primary-foreground not-empty:mt-1.5">
-				{value && isPossiblePhoneNumber(value) ? t("callback", { phone: formatPhoneNumberIntl(value) }) : null}
+				{value && canCallBack(value) ? t("callback", { phone: formatPhoneNumberIntl(value) }) : null}
 			</p>
 		</>
 	);
