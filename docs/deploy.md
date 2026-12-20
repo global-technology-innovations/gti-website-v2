@@ -32,7 +32,7 @@
    | Тип | Name | Значення |
    |---|---|---|
    | A, CNAME | `@`, `www` | поточні адреси Vercel |
-   | TXT | `_vercel` | перевірка домену Vercel |
+   | TXT | `_vercel`, `_vercel.www` | перевірка домену Vercel, потрібні до зміни домену |
    | MX | `@` | `mx1.privateemail.com` і `mx2.privateemail.com`, priority 10 |
    | TXT | `@` | `v=spf1 include:spf.privateemail.com ~all` |
    | TXT | `privateemail._domainkey` | DKIM із панелі Private Email (для підписок до 02.06.2026 — `default._domainkey`) |
@@ -157,7 +157,8 @@ security add-generic-password -U -a gti -s gti-cloudflare -w
 4. Кілька хвилин, доки видаються сертифікати, сайт може не відкриватися. Робіть це ввечері.
 5. Повернути в `PUBLIC_URL`, `SITE_URL` і `NEXT_PUBLIC_CMS_URL` постійні адреси і перезібрати обидва застосунки.
 
-Якщо щось пішло не так, поверніть записи зі знімка: сайт на Vercel лишається запасним щонайменше 2 тижні.
+Якщо щось пішло не так, поверніть записи зі знімка: старий сайт на Vercel ще працює.
+Коли новий сайт перевірено на домені, видалити проєкт у Vercel і записи `_vercel` та `_vercel.www` у Cloudflare.
 
 ## 8. Після запуску
 
